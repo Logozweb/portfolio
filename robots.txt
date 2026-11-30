@@ -1,8 +1,9 @@
+# Allow all crawlers
 User-agent: *
 Allow: /
 
+# Disallow admin
+Disallow: /icu4u/
+
 # Sitemap
 Sitemap: https://www.pauladisa.com/sitemap.xml
-
-# Crawl-delay
-Crawl-delay: 1

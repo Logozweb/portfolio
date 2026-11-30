@@ -1,0 +1,28 @@
+# Environment variables & secrets
+.env
+.env.deploy
+.env.local
+.env.*.local
+
+# Dependency directories
+node_modules/
+
+# Production build artifacts
+cpanel-deploy/
+cpanel-production-build.zip
+pauladisa-v2/dist/
+dist/
+
+# SQLite databases & temp files
+*.tmp
+tmp/
+backup/*.db
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# OS Files
+.DS_Store
+Thumbs.db

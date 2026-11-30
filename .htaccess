@@ -1,0 +1,27 @@
+# ====================================================================
+# PAUL ADISA PORTFOLIO — CPANEL SERVER CONFIGURATION
+# ====================================================================
+# Note: When using cPanel's "Setup Node.js App", cPanel automatically
+# generates its Passenger directive in this file.
+#
+# If running Node.js as a reverse proxy service on port 3000:
+# Uncomment the following block:
+#
+# <IfModule mod_rewrite.c>
+#   RewriteEngine On
+#   RewriteRule ^$ http://127.0.0.1:3000/ [P,L]
+#   RewriteCond %{REQUEST_FILENAME} !-f
+#   RewriteCond %{REQUEST_FILENAME} !-d
+#   RewriteRule ^(.*)$ http://127.0.0.1:3000/$1 [P,L]
+# </IfModule>
+
+# Security: Prevent direct web browser access to the SQLite database and environment file
+<Files "data.db">
+  Order Allow,Deny
+  Deny from all
+</Files>
+
+<Files ".env">
+  Order Allow,Deny
+  Deny from all
+</Files>

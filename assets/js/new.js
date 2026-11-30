@@ -89,19 +89,82 @@ document.addEventListener('DOMContentLoaded', () => {
   function renderPagination(total){
     if (!pager) return; const totalPages = Math.max(1, Math.ceil(total / pageSize));
     if (totalPages === 1) { pager.innerHTML = ''; return; }
-    pager.innerHTML = Array.from({ length: totalPages }, (_, i) => {
-      const n = i + 1; const active = n === currentPage ? 'is-active' : '';
-      return `<button class="${active}" data-page="${n}" aria-label="Page ${n}">${n}</button>`;
+
+    const pages = [];
+    const makeRange = (start, end) => {
+      for (let i = start; i <= end; i += 1) pages.push(i);
+    };
+
+    // Add page buttons for compact pagination
+    if (totalPages <= 7) {
+      makeRange(1, totalPages);
+    } else {
+      pages.push(1);
+
+      if (currentPage > 3) {
+        pages.push('...');
+      }
+
+      const start = Math.max(2, currentPage - 1);
+      const end = Math.min(totalPages - 1, currentPage + 1);
+      makeRange(start, end);
+
+      if (currentPage < totalPages - 2) {
+        pages.push('...');
+      }
+
+      pages.push(totalPages);
+    }
+
+    const items = [];
+    if (currentPage > 1) {
+      items.push({ type: 'prev' });
+    }
+
+    pages.forEach((item) => {
+      if (item === '...') {
+        items.push({ type: 'ellipses' });
+      } else {
+        items.push({ type: 'page', value: item });
+      }
+    });
+
+    if (currentPage < totalPages) {
+      items.push({ type: 'next' });
+    }
+
+    pager.innerHTML = items.map((item) => {
+      if (item.type === 'ellipses') {
+        return '<span class="pagination-ellipsis" aria-hidden="true">…</span>';
+      }
+      if (item.type === 'prev') {
+        return `<button class="pagination-nav" data-action="prev" aria-label="Previous page">‹</button>`;
+      }
+      if (item.type === 'next') {
+        return `<button class="pagination-nav" data-action="next" aria-label="Next page">›</button>`;
+      }
+      const active = item.value === currentPage ? 'is-active' : '';
+      return `<button class="${active}" data-page="${item.value}" aria-label="Page ${item.value}">${item.value}</button>`;
     }).join('');
+
     pager.querySelectorAll('button').forEach(btn => btn.addEventListener('click', () => {
-      currentPage = parseInt(btn.getAttribute('data-page')||'1', 10); applyRender(); grid && grid.scrollIntoView({ behavior:'smooth', block:'start' });
+      const action = btn.getAttribute('data-action');
+      if (action === 'prev') {
+        currentPage = Math.max(1, currentPage - 1);
+      } else if (action === 'next') {
+        currentPage = Math.min(totalPages, currentPage + 1);
+      } else {
+        currentPage = parseInt(btn.getAttribute('data-page')||'1', 10);
+      }
+      applyRender();
+      grid && grid.scrollIntoView({ behavior:'smooth', block:'start' });
     }));
   }
   function renderWorks(list){
     if (!grid) return; const pageList = sliceForPage(list);
     grid.innerHTML = pageList.map(w => `
       <article class="work-card" data-cat="${w.category}">
-        <img src="${w.image_path}" alt="${w.title}" />
+        <img src="${w.image_path}" alt="${w.title}" loading="lazy" width="400" height="240" />
         <div class="work-body">
           <div class="work-title">${w.title}</div>
           <div class="work-tags"><span class="tag">${(w.category||'').toUpperCase()}</span></div>
@@ -127,7 +190,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
     
     const totalPages = Math.max(1, Math.ceil(list.length / pageSize)); 
-    if (currentPage > totalPages) currentPage = 1;
+    if (currentPage > totalPages) currentPage = totalPages;
     renderWorks(list);
   }
   async function loadWorks(){
@@ -137,7 +200,6 @@ document.addEventListener('DOMContentLoaded', () => {
     filterBtns.forEach(b => b.classList.remove('active')); 
     btn.classList.add('active');
     currentFilter = btn.getAttribute('data-filter') || 'all'; 
-    currentPage = 1; 
     
     // Show/hide the random note based on active filter
     const randomNote = document.getElementById('randomNote');
@@ -196,11 +258,15 @@ document.addEventListener('DOMContentLoaded', () => {
   // Piano ambience toggle (sidebar icon + nav button)
   const pianoButtons = Array.from(document.querySelectorAll('#pianoToggle, #pianoToggleNav'));
   let pianoAudio;
-  if (pianoButtons.length) {
+  const createPianoAudio = () => {
+    if (pianoAudio) return pianoAudio;
     pianoAudio = new Audio('assets/audio/piano.mp3');
     pianoAudio.loop = true;
     pianoAudio.volume = 0.18;
+    return pianoAudio;
+  };
 
+  if (pianoButtons.length) {
     const updateButtons = (isPlaying) => {
       pianoButtons.forEach((btn) => {
         btn.setAttribute('data-playing', String(isPlaying));
@@ -217,12 +283,13 @@ document.addEventListener('DOMContentLoaded', () => {
     };
 
     const togglePiano = () => {
-      const isPlaying = pianoButtons[0].getAttribute('data-playing') === 'true';
+      const audio = createPianoAudio();
+      const isPlaying = audio && !audio.paused;
       if (isPlaying) {
-        pianoAudio.pause();
+        audio.pause();
         updateButtons(false);
       } else {
-        pianoAudio.play().then(() => {
+        audio.play().then(() => {
           updateButtons(true);
         }).catch(() => {
           updateButtons(false);
@@ -295,5 +362,25 @@ document.addEventListener('DOMContentLoaded', () => {
       current = (current + 1) % slides.length;
       update();
     }, 10000);
+  }
+
+  // Experience section "See more" toggle
+  const toggleExperienceBtn = document.getElementById('toggleExperience');
+  const moreExperienceDiv = document.getElementById('moreExperience');
+
+  if (toggleExperienceBtn && moreExperienceDiv) {
+    toggleExperienceBtn.addEventListener('click', () => {
+      const isExpanded = toggleExperienceBtn.getAttribute('aria-expanded') === 'true';
+
+      if (isExpanded) {
+        moreExperienceDiv.style.display = 'none';
+        toggleExperienceBtn.setAttribute('aria-expanded', 'false');
+        toggleExperienceBtn.innerHTML = 'See more <span class="arrow-icon">↓</span>';
+      } else {
+        moreExperienceDiv.style.display = 'block';
+        toggleExperienceBtn.setAttribute('aria-expanded', 'true');
+        toggleExperienceBtn.innerHTML = 'See less <span class="arrow-icon">↑</span>';
+      }
+    });
   }
 });

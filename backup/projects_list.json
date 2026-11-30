@@ -1,0 +1,738 @@
+[
+  {
+    "id": 2,
+    "title": "Braviex",
+    "category": "web",
+    "live_url": "https://braviex.com/",
+    "client_name": "Rachel B",
+    "tech_stack": "HTML, CSS, JavaScript, Responsive Design"
+  },
+  {
+    "id": 6,
+    "title": "RDP Solution",
+    "category": "web",
+    "live_url": "https://rdpsolution.com/",
+    "client_name": null,
+    "tech_stack": "HTML, CSS, JavaScript, Responsive Design"
+  },
+  {
+    "id": 8,
+    "title": "Godman Network",
+    "category": "web",
+    "live_url": "https://godmannetwork.org/",
+    "client_name": null,
+    "tech_stack": "HTML, CSS, JavaScript, Responsive Design"
+  },
+  {
+    "id": 9,
+    "title": "Wholesaled Platform",
+    "category": "app",
+    "live_url": "https://wholesaled.com/seller-central/",
+    "client_name": null,
+    "tech_stack": "HTML, CSS, JavaScript, Responsive Design"
+  },
+  {
+    "id": 10,
+    "title": "Supplier Directory",
+    "category": "app",
+    "live_url": "https://wholesaled.com/seller-central/#supplier-directory",
+    "client_name": null,
+    "tech_stack": "HTML, CSS, JavaScript, Responsive Design"
+  },
+  {
+    "id": 11,
+    "title": "Sourcing Hub",
+    "category": "app",
+    "live_url": "https://wholesaled.com/seller-central/#sourcing-hub",
+    "client_name": null,
+    "tech_stack": "HTML, CSS, JavaScript, Responsive Design"
+  },
+  {
+    "id": 12,
+    "title": "Elite Digitals",
+    "category": "web",
+    "live_url": "https://elitedigitals.co.uk/",
+    "client_name": null,
+    "tech_stack": "HTML, CSS, JavaScript, Responsive Design"
+  },
+  {
+    "id": 13,
+    "title": "Francesca Sisto Beauty",
+    "category": "web",
+    "live_url": "https://fsparrucchieri.it/",
+    "client_name": null,
+    "tech_stack": "HTML, CSS, JavaScript, Responsive Design"
+  },
+  {
+    "id": 14,
+    "title": "Ecofy Me",
+    "category": "web",
+    "live_url": "https://ecofyme.com/",
+    "client_name": null,
+    "tech_stack": "HTML, CSS, JavaScript, Responsive Design"
+  },
+  {
+    "id": 15,
+    "title": "My Simple Scan",
+    "category": "web",
+    "live_url": "https://mysimplescan.com",
+    "client_name": null,
+    "tech_stack": "HTML, CSS, JavaScript, Responsive Design"
+  },
+  {
+    "id": 16,
+    "title": "Revive Family Counseling",
+    "category": "web",
+    "live_url": "https://revivefamilycounseling.com/",
+    "client_name": null,
+    "tech_stack": "HTML, CSS, JavaScript, Responsive Design"
+  },
+  {
+    "id": 17,
+    "title": "Sword Advisory Jobs",
+    "category": "app",
+    "live_url": "https://swordadvisory.com/admin",
+    "client_name": null,
+    "tech_stack": "HTML, CSS, JavaScript, Responsive Design"
+  },
+  {
+    "id": 18,
+    "title": "SA Job Board",
+    "category": "web",
+    "live_url": "https://swordadvisory.com/job-board",
+    "client_name": null,
+    "tech_stack": "HTML, CSS, JavaScript, Responsive Design"
+  },
+  {
+    "id": 20,
+    "title": "Paul Adisa Portfolio",
+    "category": "web",
+    "live_url": "http://www.pauladisa.com/",
+    "client_name": "Paul Adisa",
+    "tech_stack": "HTML, CSS, JavaScript, Responsive Design"
+  },
+  {
+    "id": 21,
+    "title": "Nightingale Health Professionals",
+    "category": "web",
+    "live_url": "https://www.nhp.training/",
+    "client_name": null,
+    "tech_stack": "HTML, CSS, JavaScript, Responsive Design"
+  },
+  {
+    "id": 22,
+    "title": "Oneiro Technology",
+    "category": "web",
+    "live_url": "https://oneiro-tech.com/",
+    "client_name": null,
+    "tech_stack": "HTML, CSS, JavaScript, Responsive Design"
+  },
+  {
+    "id": 23,
+    "title": "Real Instruments",
+    "category": "web",
+    "live_url": "https://www.realinstruments.co.nz/",
+    "client_name": null,
+    "tech_stack": "HTML, CSS, JavaScript, Responsive Design"
+  },
+  {
+    "id": 24,
+    "title": "Beach Vibing",
+    "category": "web",
+    "live_url": "https://beachvibing.com/",
+    "client_name": null,
+    "tech_stack": "HTML, CSS, JavaScript, Responsive Design"
+  },
+  {
+    "id": 25,
+    "title": "Dan's Small Engine",
+    "category": "web",
+    "live_url": "https://danssmallengine.com/",
+    "client_name": null,
+    "tech_stack": "HTML, CSS, JavaScript, Responsive Design"
+  },
+  {
+    "id": 28,
+    "title": "Enventure",
+    "category": "web",
+    "live_url": "https://enventure.io/",
+    "client_name": null,
+    "tech_stack": "HTML, CSS, JavaScript, Responsive Design"
+  },
+  {
+    "id": 29,
+    "title": "Westwind Mobile Homepark",
+    "category": "web",
+    "live_url": "https://westwindmobilehomepark.com/",
+    "client_name": null,
+    "tech_stack": "HTML, CSS, JavaScript, Responsive Design"
+  },
+  {
+    "id": 30,
+    "title": "Monica Dumont",
+    "category": "web",
+    "live_url": "https://monicadumont.com/",
+    "client_name": null,
+    "tech_stack": "HTML, CSS, JavaScript, Responsive Design"
+  },
+  {
+    "id": 31,
+    "title": "Sharps Mobile Homepark",
+    "category": "web",
+    "live_url": "https://sharpsmobilepark.com/",
+    "client_name": null,
+    "tech_stack": "HTML, CSS, JavaScript, Responsive Design"
+  },
+  {
+    "id": 32,
+    "title": "Minerva Mobile Homepark",
+    "category": "web",
+    "live_url": "https://minervamobilehomepark.com/",
+    "client_name": null,
+    "tech_stack": "HTML, CSS, JavaScript, Responsive Design"
+  },
+  {
+    "id": 33,
+    "title": "TSV Delphine",
+    "category": "web",
+    "live_url": "https://www.tsv-delphine.de/",
+    "client_name": null,
+    "tech_stack": "HTML, CSS, JavaScript, Responsive Design"
+  },
+  {
+    "id": 34,
+    "title": "Distinction Law",
+    "category": "web",
+    "live_url": "https://distinctionlaw.ca/",
+    "client_name": null,
+    "tech_stack": "HTML, CSS, JavaScript, Responsive Design"
+  },
+  {
+    "id": 35,
+    "title": "S & S Home",
+    "category": "web",
+    "live_url": "https://cashofferssd.com/",
+    "client_name": null,
+    "tech_stack": "HTML, CSS, JavaScript, Responsive Design"
+  },
+  {
+    "id": 36,
+    "title": "Banner Media Group",
+    "category": "web",
+    "live_url": "https://bannerexcellence.com/",
+    "client_name": null,
+    "tech_stack": "HTML, CSS, JavaScript, Responsive Design"
+  },
+  {
+    "id": 37,
+    "title": "Near Me Lock & Key",
+    "category": "web",
+    "live_url": "https://www.nearmelockandkey.com/",
+    "client_name": null,
+    "tech_stack": "HTML, CSS, JavaScript, Responsive Design"
+  },
+  {
+    "id": 38,
+    "title": "Unmbrella Group Music",
+    "category": "web",
+    "live_url": "https://umbrellagroupmusic.com/",
+    "client_name": null,
+    "tech_stack": "HTML, CSS, JavaScript, Responsive Design"
+  },
+  {
+    "id": 39,
+    "title": "Nabvet Organization",
+    "category": "web",
+    "live_url": "https://nabvet.org/",
+    "client_name": null,
+    "tech_stack": "HTML, CSS, JavaScript, Responsive Design"
+  },
+  {
+    "id": 40,
+    "title": "PM Gardens",
+    "category": "web",
+    "live_url": "https://www.pmgardens-uk.com/",
+    "client_name": null,
+    "tech_stack": "HTML, CSS, JavaScript, Responsive Design"
+  },
+  {
+    "id": 41,
+    "title": "Crystal B2B Content",
+    "category": "web",
+    "live_url": "http://crystalb2bcontent.com/",
+    "client_name": null,
+    "tech_stack": "HTML, CSS, JavaScript, Responsive Design"
+  },
+  {
+    "id": 42,
+    "title": "Pick - N - Time",
+    "category": "web",
+    "live_url": "https://pickntime.com/",
+    "client_name": null,
+    "tech_stack": "HTML, CSS, JavaScript, Responsive Design"
+  },
+  {
+    "id": 43,
+    "title": "Milter Mike's Woodshop",
+    "category": "web",
+    "live_url": "https://mitermikeswoodshop.com/",
+    "client_name": null,
+    "tech_stack": "HTML, CSS, JavaScript, Responsive Design"
+  },
+  {
+    "id": 44,
+    "title": "Upside Creatives",
+    "category": "web",
+    "live_url": "https://upsidecreative.co.uk/about-us/",
+    "client_name": null,
+    "tech_stack": "HTML, CSS, JavaScript, Responsive Design"
+  },
+  {
+    "id": 45,
+    "title": "Aspire Freight Logistics",
+    "category": "web",
+    "live_url": "https://aspirefreightlogistic.com/",
+    "client_name": null,
+    "tech_stack": "HTML, CSS, JavaScript, Responsive Design"
+  },
+  {
+    "id": 46,
+    "title": "NKZ Transportation",
+    "category": "web",
+    "live_url": "https://nkztransportation.com/",
+    "client_name": null,
+    "tech_stack": "HTML, CSS, JavaScript, Responsive Design"
+  },
+  {
+    "id": 47,
+    "title": "Vision Mortgage Group",
+    "category": "web",
+    "live_url": "https://visionmortgagegroup.com/",
+    "client_name": null,
+    "tech_stack": "HTML, CSS, JavaScript, Responsive Design"
+  },
+  {
+    "id": 48,
+    "title": "Matrix Mail Box",
+    "category": "web",
+    "live_url": "https://www.matrixmailbox.com/",
+    "client_name": null,
+    "tech_stack": "HTML, CSS, JavaScript, Responsive Design"
+  },
+  {
+    "id": 49,
+    "title": "Jamal Hill",
+    "category": "web",
+    "live_url": "https://jamalhill.io/cmt/",
+    "client_name": null,
+    "tech_stack": "HTML, CSS, JavaScript, Responsive Design"
+  },
+  {
+    "id": 50,
+    "title": "Web Income Wizard",
+    "category": "web",
+    "live_url": "https://webincomewizard.com/",
+    "client_name": null,
+    "tech_stack": "HTML, CSS, JavaScript, Responsive Design"
+  },
+  {
+    "id": 51,
+    "title": "Finah Dezinah",
+    "category": "web",
+    "live_url": "https://finahdezinah.com/",
+    "client_name": null,
+    "tech_stack": "HTML, CSS, JavaScript, Responsive Design"
+  },
+  {
+    "id": 52,
+    "title": "Paul Adisa SEO",
+    "category": "seo",
+    "live_url": "https://pagespeed.web.dev/analysis/https-pauladisa-com/4bu3chptyx?form_factor=desktop",
+    "client_name": null,
+    "tech_stack": "PageSpeed Insights, Google Search Console, Ahrefs, Screaming Frog, Google Analytics"
+  },
+  {
+    "id": 53,
+    "title": "Profitablechoice SEO",
+    "category": "seo",
+    "live_url": "https://pagespeed.web.dev/analysis/https-profitablechoice-com/rkcw99vhpy?form_factor=desktop",
+    "client_name": null,
+    "tech_stack": "PageSpeed Insights, Google Search Console, Ahrefs, Screaming Frog, Google Analytics"
+  },
+  {
+    "id": 54,
+    "title": "Braviex SEO",
+    "category": "seo",
+    "live_url": "https://pagespeed.web.dev/analysis/https-braviex-com/o5e584h4uq?form_factor=desktop",
+    "client_name": null,
+    "tech_stack": "PageSpeed Insights, Google Search Console, Ahrefs, Screaming Frog, Google Analytics"
+  },
+  {
+    "id": 55,
+    "title": "Ink Scribe SEO",
+    "category": "seo",
+    "live_url": "https://pagespeed.web.dev/analysis/https-inkscribesconsult-com/1xkk1dpnow?form_factor=desktop",
+    "client_name": null,
+    "tech_stack": "PageSpeed Insights, Google Search Console, Ahrefs, Screaming Frog, Google Analytics"
+  },
+  {
+    "id": 56,
+    "title": "SanClement SEO",
+    "category": "seo",
+    "live_url": "https://pagespeed.web.dev/analysis/https-sanclementenaturalsolutions-com/5k2t1645sg?form_factor=desktop",
+    "client_name": null,
+    "tech_stack": "PageSpeed Insights, Google Search Console, Ahrefs, Screaming Frog, Google Analytics"
+  },
+  {
+    "id": 57,
+    "title": "RDP Solution SEO",
+    "category": "seo",
+    "live_url": "https://pagespeed.web.dev/analysis/https-rdpsolution-com/7tqyiubf4r?form_factor=desktop",
+    "client_name": null,
+    "tech_stack": "PageSpeed Insights, Google Search Console, Ahrefs, Screaming Frog, Google Analytics"
+  },
+  {
+    "id": 58,
+    "title": "Event Sales SEO",
+    "category": "seo",
+    "live_url": "https://pagespeed.web.dev/analysis/https-esmdept-com/nvmp3kb56a?form_factor=desktop",
+    "client_name": null,
+    "tech_stack": "PageSpeed Insights, Google Search Console, Ahrefs, Screaming Frog, Google Analytics"
+  },
+  {
+    "id": 59,
+    "title": "Godman Network SEO",
+    "category": "seo",
+    "live_url": "https://pagespeed.web.dev/analysis/https-godmannetwork-org/umeyniu4ff?form_factor=desktop",
+    "client_name": null,
+    "tech_stack": "PageSpeed Insights, Google Search Console, Ahrefs, Screaming Frog, Google Analytics"
+  },
+  {
+    "id": 60,
+    "title": "Elite Digitals SEO",
+    "category": "seo",
+    "live_url": "https://pagespeed.web.dev/analysis/https-elitedigitals-co-uk/gn1usxvrah?form_factor=desktop",
+    "client_name": null,
+    "tech_stack": "PageSpeed Insights, Google Search Console, Ahrefs, Screaming Frog, Google Analytics"
+  },
+  {
+    "id": 61,
+    "title": "Francesca SEO",
+    "category": "seo",
+    "live_url": "https://pagespeed.web.dev/analysis/https-fsparrucchieri-it/3ngp87yfw3?form_factor=desktop",
+    "client_name": null,
+    "tech_stack": "PageSpeed Insights, Google Search Console, Ahrefs, Screaming Frog, Google Analytics"
+  },
+  {
+    "id": 62,
+    "title": "Ecofy Me SEO",
+    "category": "seo",
+    "live_url": "https://pagespeed.web.dev/analysis/https-ecofyme-com/ip6rw0orbf?form_factor=desktop",
+    "client_name": null,
+    "tech_stack": "PageSpeed Insights, Google Search Console, Ahrefs, Screaming Frog, Google Analytics"
+  },
+  {
+    "id": 63,
+    "title": "My Simple Scan SEO",
+    "category": "seo",
+    "live_url": "https://pagespeed.web.dev/analysis/https-mysimplescan-com/4fo6bdpmaz?form_factor=desktop",
+    "client_name": null,
+    "tech_stack": "PageSpeed Insights, Google Search Console, Ahrefs, Screaming Frog, Google Analytics"
+  },
+  {
+    "id": 64,
+    "title": "Revive Family SEO",
+    "category": "seo",
+    "live_url": "https://pagespeed.web.dev/analysis/https-revivefamilycounseling-com/4afahbhqtq?form_factor=desktop",
+    "client_name": null,
+    "tech_stack": "PageSpeed Insights, Google Search Console, Ahrefs, Screaming Frog, Google Analytics"
+  },
+  {
+    "id": 65,
+    "title": "Oneiro Tech SEO",
+    "category": "seo",
+    "live_url": "https://pagespeed.web.dev/analysis/https-oneiro-tech-com/6rjh3jronc?form_factor=desktop",
+    "client_name": null,
+    "tech_stack": "PageSpeed Insights, Google Search Console, Ahrefs, Screaming Frog, Google Analytics"
+  },
+  {
+    "id": 66,
+    "title": "Dan's Small Engine SEO",
+    "category": "seo",
+    "live_url": "https://pagespeed.web.dev/analysis/https-danssmallengine-com/hsi7mcuncm?form_factor=desktop",
+    "client_name": null,
+    "tech_stack": "PageSpeed Insights, Google Search Console, Ahrefs, Screaming Frog, Google Analytics"
+  },
+  {
+    "id": 67,
+    "title": "Slobber Dogs SEO",
+    "category": "seo",
+    "live_url": "https://pagespeed.web.dev/analysis/https-theslobberdogs-com/uldms16oi4?form_factor=desktop",
+    "client_name": null,
+    "tech_stack": "PageSpeed Insights, Google Search Console, Ahrefs, Screaming Frog, Google Analytics"
+  },
+  {
+    "id": 68,
+    "title": "NPH SEO",
+    "category": "seo",
+    "live_url": "https://pagespeed.web.dev/analysis/https-www-nhp-training/vwebcotrnf?form_factor=mobile",
+    "client_name": null,
+    "tech_stack": "PageSpeed Insights, Google Search Console, Ahrefs, Screaming Frog, Google Analytics"
+  },
+  {
+    "id": 69,
+    "title": "Oneiro Tech SEO",
+    "category": "seo",
+    "live_url": "https://pagespeed.web.dev/analysis/https-oneiro-tech-com/pfkw9fzigy?form_factor=desktop",
+    "client_name": null,
+    "tech_stack": "PageSpeed Insights, Google Search Console, Ahrefs, Screaming Frog, Google Analytics"
+  },
+  {
+    "id": 70,
+    "title": "Beach Vibing SEO",
+    "category": "seo",
+    "live_url": "https://pagespeed.web.dev/analysis/https-beachvibing-com/1ychny67m4?form_factor=desktop",
+    "client_name": null,
+    "tech_stack": "PageSpeed Insights, Google Search Console, Ahrefs, Screaming Frog, Google Analytics"
+  },
+  {
+    "id": 71,
+    "title": "Dan's Small SEO",
+    "category": "seo",
+    "live_url": "https://pagespeed.web.dev/analysis/https-danssmallengine-com/jug64yridz?form_factor=desktop",
+    "client_name": null,
+    "tech_stack": "PageSpeed Insights, Google Search Console, Ahrefs, Screaming Frog, Google Analytics"
+  },
+  {
+    "id": 72,
+    "title": "Enventure SEO",
+    "category": "seo",
+    "live_url": "https://pagespeed.web.dev/analysis/https-enventure-io/xbfuz19j7b?form_factor=desktop",
+    "client_name": null,
+    "tech_stack": "PageSpeed Insights, Google Search Console, Ahrefs, Screaming Frog, Google Analytics"
+  },
+  {
+    "id": 73,
+    "title": "WWMP SEO",
+    "category": "seo",
+    "live_url": "https://pagespeed.web.dev/analysis/https-westwindmobilehomepark-com/jss30vauef?form_factor=desktop",
+    "client_name": null,
+    "tech_stack": "PageSpeed Insights, Google Search Console, Ahrefs, Screaming Frog, Google Analytics"
+  },
+  {
+    "id": 74,
+    "title": "SMHP SEO",
+    "category": "seo",
+    "live_url": "https://pagespeed.web.dev/analysis/https-sharpsmobilepark-com/pit1ydykw9?form_factor=desktop",
+    "client_name": null,
+    "tech_stack": "PageSpeed Insights, Google Search Console, Ahrefs, Screaming Frog, Google Analytics"
+  },
+  {
+    "id": 75,
+    "title": "MMHP SEO",
+    "category": "seo",
+    "live_url": "https://pagespeed.web.dev/analysis/https-minervamobilehomepark-com/ee7kws2dfc?form_factor=desktop",
+    "client_name": null,
+    "tech_stack": "PageSpeed Insights, Google Search Console, Ahrefs, Screaming Frog, Google Analytics"
+  },
+  {
+    "id": 76,
+    "title": "S & S Home SEO",
+    "category": "seo",
+    "live_url": "https://pagespeed.web.dev/analysis/https-cashofferssd-com/ayr6rxgsnd?form_factor=desktop",
+    "client_name": null,
+    "tech_stack": "PageSpeed Insights, Google Search Console, Ahrefs, Screaming Frog, Google Analytics"
+  },
+  {
+    "id": 77,
+    "title": "Banner Group SEO",
+    "category": "seo",
+    "live_url": "https://pagespeed.web.dev/analysis/https-bannerexcellence-com/oxwq1kla2t?form_factor=desktop",
+    "client_name": null,
+    "tech_stack": "PageSpeed Insights, Google Search Console, Ahrefs, Screaming Frog, Google Analytics"
+  },
+  {
+    "id": 78,
+    "title": "Near Me Lock SEO",
+    "category": "seo",
+    "live_url": "https://pagespeed.web.dev/analysis/https-www-nearmelockandkey-com/099cm7aqtf?form_factor=desktop",
+    "client_name": null,
+    "tech_stack": "PageSpeed Insights, Google Search Console, Ahrefs, Screaming Frog, Google Analytics"
+  },
+  {
+    "id": 79,
+    "title": "Umbrella Group SEO",
+    "category": "seo",
+    "live_url": "https://pagespeed.web.dev/analysis/https-umbrellagroupmusic-com/wniz39nfb8?form_factor=desktop",
+    "client_name": null,
+    "tech_stack": "PageSpeed Insights, Google Search Console, Ahrefs, Screaming Frog, Google Analytics"
+  },
+  {
+    "id": 80,
+    "title": "NABVET SEO",
+    "category": "seo",
+    "live_url": "https://pagespeed.web.dev/analysis/https-nabvet-org/26rwrbjrn0?form_factor=desktop",
+    "client_name": null,
+    "tech_stack": "PageSpeed Insights, Google Search Console, Ahrefs, Screaming Frog, Google Analytics"
+  },
+  {
+    "id": 81,
+    "title": "PM Gardens SEO",
+    "category": "seo",
+    "live_url": "https://pagespeed.web.dev/analysis/https-www-pmgardens-uk-com/wtngo6c7yq?form_factor=desktop",
+    "client_name": null,
+    "tech_stack": "PageSpeed Insights, Google Search Console, Ahrefs, Screaming Frog, Google Analytics"
+  },
+  {
+    "id": 82,
+    "title": "Pick - N - Time SEO",
+    "category": "seo",
+    "live_url": "https://pagespeed.web.dev/analysis/https-pickntime-com/do7tf86g8d?form_factor=desktop",
+    "client_name": null,
+    "tech_stack": "PageSpeed Insights, Google Search Console, Ahrefs, Screaming Frog, Google Analytics"
+  },
+  {
+    "id": 83,
+    "title": "Miter Mike SEO",
+    "category": "seo",
+    "live_url": "https://pagespeed.web.dev/analysis/https-mitermikeswoodshop-com/luu9sqbvql?form_factor=desktop",
+    "client_name": null,
+    "tech_stack": "PageSpeed Insights, Google Search Console, Ahrefs, Screaming Frog, Google Analytics"
+  },
+  {
+    "id": 84,
+    "title": "Aspire Freight SEO",
+    "category": "seo",
+    "live_url": "https://pagespeed.web.dev/analysis/https-aspirefreightlogistic-com/2y9jaz4qa6?form_factor=desktop",
+    "client_name": null,
+    "tech_stack": "PageSpeed Insights, Google Search Console, Ahrefs, Screaming Frog, Google Analytics"
+  },
+  {
+    "id": 85,
+    "title": "Vision Mortgage SEO",
+    "category": "seo",
+    "live_url": "https://pagespeed.web.dev/analysis/https-visionmortgagegroup-com/3wmj1ms3e1?form_factor=desktop",
+    "client_name": null,
+    "tech_stack": "PageSpeed Insights, Google Search Console, Ahrefs, Screaming Frog, Google Analytics"
+  },
+  {
+    "id": 86,
+    "title": "Matrix Mailbox SEO",
+    "category": "seo",
+    "live_url": "https://pagespeed.web.dev/analysis/https-www-matrixmailbox-com/71zgoht3qr?form_factor=desktop",
+    "client_name": null,
+    "tech_stack": "PageSpeed Insights, Google Search Console, Ahrefs, Screaming Frog, Google Analytics"
+  },
+  {
+    "id": 87,
+    "title": "Web Wizard SEO",
+    "category": "seo",
+    "live_url": "https://pagespeed.web.dev/analysis/https-webincomewizard-com/9dpbkgo6ev?form_factor=desktop",
+    "client_name": null,
+    "tech_stack": "PageSpeed Insights, Google Search Console, Ahrefs, Screaming Frog, Google Analytics"
+  },
+  {
+    "id": 88,
+    "title": "Finah Dezinah SEO",
+    "category": "seo",
+    "live_url": "https://finahdezinah.com/",
+    "client_name": "Finah Dezinah",
+    "tech_stack": "PageSpeed Insights, Google Search Console, Ahrefs, Screaming Frog, Google Analytics"
+  },
+  {
+    "id": 89,
+    "title": "Agentic Model",
+    "category": "app",
+    "live_url": "https://paulvictor.app.n8n.cloud/form/6c4c9b34-a473-4193-aff7-27b617bf25c4",
+    "client_name": null,
+    "tech_stack": "React, Node.js, Express, MongoDB"
+  },
+  {
+    "id": 90,
+    "title": "Job Board Automation",
+    "category": "app",
+    "live_url": "https://swordadvisory.com/job-board",
+    "client_name": null,
+    "tech_stack": "React, Node.js, Express, MongoDB"
+  },
+  {
+    "id": 91,
+    "title": "Wellfareway Consulting",
+    "category": "web",
+    "live_url": "https://wellfareway.com/",
+    "client_name": "Akua",
+    "tech_stack": "HTML, CSS, JavaScript, Responsive Design"
+  },
+  {
+    "id": 92,
+    "title": "Wellfareway SEO",
+    "category": "seo",
+    "live_url": "https://pagespeed.web.dev/analysis/https-wellfareway-com/wr84j2va6z?form_factor=desktop",
+    "client_name": null,
+    "tech_stack": "PageSpeed Insights, Google Search Console, Ahrefs, Screaming Frog, Google Analytics"
+  },
+  {
+    "id": 95,
+    "title": "Mykonos Baby",
+    "category": "web",
+    "live_url": "https://mykonosbabyquip.com/",
+    "client_name": null,
+    "tech_stack": "HTML, CSS, JavaScript, Responsive Design"
+  },
+  {
+    "id": 96,
+    "title": "Zubair Culture",
+    "category": "web",
+    "live_url": "https://zubairculture.com/",
+    "client_name": "Zubair Culture",
+    "tech_stack": "HTML, CSS, JavaScript, Responsive Design"
+  },
+  {
+    "id": 97,
+    "title": "Legacy Path Africa",
+    "category": "web",
+    "live_url": "https://legacypathafrica.org/",
+    "client_name": "Joshua Awoniyi",
+    "tech_stack": "HTML, CSS, JavaScript, Responsive Design"
+  },
+  {
+    "id": 98,
+    "title": "Elite Restoration",
+    "category": "web",
+    "live_url": "https://water.farrukh.xyz/",
+    "client_name": null,
+    "tech_stack": "HTML, CSS, JavaScript, Responsive Design"
+  },
+  {
+    "id": 100,
+    "title": "Victorious Little Ones",
+    "category": "web",
+    "live_url": "https://victoriouslittleones.com/",
+    "client_name": "Philip DJ",
+    "tech_stack": "HTML, CSS, JavaScript, Responsive Design"
+  },
+  {
+    "id": 102,
+    "title": "Igbamidotun's  Portfolio",
+    "category": "web",
+    "live_url": "https://igbamidotun.site/",
+    "client_name": "Igbamidotun O",
+    "tech_stack": "Wordpress,CMS,Javascript,HTML,CSS,Elementor,Figma"
+  },
+  {
+    "id": 103,
+    "title": "DFQ Club",
+    "category": "web",
+    "live_url": "https://dfqclub.com/",
+    "client_name": "Olatunde. B",
+    "tech_stack": "Wordpress,CMS,Javascript,HTML,CSS,Elementor,Figma"
+  },
+  {
+    "id": 104,
+    "title": "DFQ Club Portal",
+    "category": "app",
+    "live_url": "https://portal.dfqclub.com/",
+    "client_name": "Olatunde. B",
+    "tech_stack": "React,NodeJs,Javascript,HTML,CSS,Elementor,Figma,Wordpress,CMS"
+  }
+]

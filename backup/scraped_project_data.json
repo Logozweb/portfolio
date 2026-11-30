@@ -1,0 +1,2239 @@
+{
+  "2": {
+    "project": {
+      "id": 2,
+      "title": "Braviex",
+      "category": "web",
+      "live_url": "https://braviex.com/",
+      "client_name": "Rachel B",
+      "tech_stack": "HTML, CSS, JavaScript, Responsive Design"
+    },
+    "targetUrl": "https://braviex.com/",
+    "scraped": {
+      "success": true,
+      "status": 200,
+      "title": "Braviex — Brand Growth & Visibility Engine | Traffic + Positioning = Conversion",
+      "description": "Braviex turns invisible companies into undeniable market leaders. By fusing high-intent Google SEO with high-conversion social ecosystems, we capture profitable attention that scales revenue.",
+      "h1": [
+        "Stop being your industry's best-kept secret."
+      ],
+      "h2": [
+        "The visibility trap: why your marketing generates noise, not revenue.",
+        "A three-pillar system built for commercial dominance.",
+        "Real transformations. Real revenue.",
+        "How we build your visibility engine.",
+        "Your brand is outstanding. It's time the market knew it."
+      ],
+      "tech": {
+        "isWP": false,
+        "isWoo": false,
+        "isElementor": false,
+        "isShopify": false,
+        "isReact": false
+      }
+    }
+  },
+  "6": {
+    "project": {
+      "id": 6,
+      "title": "RDP Solution",
+      "category": "web",
+      "live_url": "https://rdpsolution.com/",
+      "client_name": null,
+      "tech_stack": "HTML, CSS, JavaScript, Responsive Design"
+    },
+    "targetUrl": "https://rdpsolution.com/",
+    "scraped": {
+      "success": true,
+      "status": 200,
+      "title": "Index of /",
+      "description": "",
+      "h1": [
+        "Index of /"
+      ],
+      "h2": [],
+      "tech": {
+        "isWP": false,
+        "isWoo": false,
+        "isElementor": false,
+        "isShopify": false,
+        "isReact": false
+      }
+    }
+  },
+  "8": {
+    "project": {
+      "id": 8,
+      "title": "Godman Network",
+      "category": "web",
+      "live_url": "https://godmannetwork.org/",
+      "client_name": null,
+      "tech_stack": "HTML, CSS, JavaScript, Responsive Design"
+    },
+    "targetUrl": "https://godmannetwork.org/",
+    "scraped": {
+      "success": false,
+      "error": "getaddrinfo ENOTFOUND godmannetwork.org"
+    }
+  },
+  "9": {
+    "project": {
+      "id": 9,
+      "title": "Wholesaled Platform",
+      "category": "app",
+      "live_url": "https://wholesaled.com/seller-central/",
+      "client_name": null,
+      "tech_stack": "HTML, CSS, JavaScript, Responsive Design"
+    },
+    "targetUrl": "https://wholesaled.com/seller-central/",
+    "scraped": {
+      "success": true,
+      "status": 200,
+      "title": "",
+      "description": "",
+      "h1": [],
+      "h2": [],
+      "tech": {
+        "isWP": false,
+        "isWoo": false,
+        "isElementor": false,
+        "isShopify": false,
+        "isReact": false
+      }
+    }
+  },
+  "10": {
+    "project": {
+      "id": 10,
+      "title": "Supplier Directory",
+      "category": "app",
+      "live_url": "https://wholesaled.com/seller-central/#supplier-directory",
+      "client_name": null,
+      "tech_stack": "HTML, CSS, JavaScript, Responsive Design"
+    },
+    "targetUrl": "https://wholesaled.com/seller-central/#supplier-directory",
+    "scraped": {
+      "success": true,
+      "status": 200,
+      "title": "",
+      "description": "",
+      "h1": [],
+      "h2": [],
+      "tech": {
+        "isWP": false,
+        "isWoo": false,
+        "isElementor": false,
+        "isShopify": false,
+        "isReact": false
+      }
+    }
+  },
+  "11": {
+    "project": {
+      "id": 11,
+      "title": "Sourcing Hub",
+      "category": "app",
+      "live_url": "https://wholesaled.com/seller-central/#sourcing-hub",
+      "client_name": null,
+      "tech_stack": "HTML, CSS, JavaScript, Responsive Design"
+    },
+    "targetUrl": "https://wholesaled.com/seller-central/#sourcing-hub",
+    "scraped": {
+      "success": true,
+      "status": 200,
+      "title": "",
+      "description": "",
+      "h1": [],
+      "h2": [],
+      "tech": {
+        "isWP": false,
+        "isWoo": false,
+        "isElementor": false,
+        "isShopify": false,
+        "isReact": false
+      }
+    }
+  },
+  "12": {
+    "project": {
+      "id": 12,
+      "title": "Elite Digitals",
+      "category": "web",
+      "live_url": "https://elitedigitals.co.uk/",
+      "client_name": null,
+      "tech_stack": "HTML, CSS, JavaScript, Responsive Design"
+    },
+    "targetUrl": "https://elitedigitals.co.uk/",
+    "scraped": {
+      "success": true,
+      "status": 200,
+      "title": "",
+      "description": "",
+      "h1": [],
+      "h2": [],
+      "tech": {
+        "isWP": false,
+        "isWoo": false,
+        "isElementor": false,
+        "isShopify": false,
+        "isReact": false
+      }
+    }
+  },
+  "13": {
+    "project": {
+      "id": 13,
+      "title": "Francesca Sisto Beauty",
+      "category": "web",
+      "live_url": "https://fsparrucchieri.it/",
+      "client_name": null,
+      "tech_stack": "HTML, CSS, JavaScript, Responsive Design"
+    },
+    "targetUrl": "https://fsparrucchieri.it/",
+    "scraped": {
+      "success": false,
+      "error": "Hostname/IP does not match certificate's altnames: Host: fsparrucchieri.it. is not in the cert's altnames: DNS:vps-courtesy.serverplan.com"
+    }
+  },
+  "14": {
+    "project": {
+      "id": 14,
+      "title": "Ecofy Me",
+      "category": "web",
+      "live_url": "https://ecofyme.com/",
+      "client_name": null,
+      "tech_stack": "HTML, CSS, JavaScript, Responsive Design"
+    },
+    "targetUrl": "https://ecofyme.com/",
+    "scraped": {
+      "success": false,
+      "status": 404
+    }
+  },
+  "15": {
+    "project": {
+      "id": 15,
+      "title": "My Simple Scan",
+      "category": "web",
+      "live_url": "https://mysimplescan.com",
+      "client_name": null,
+      "tech_stack": "HTML, CSS, JavaScript, Responsive Design"
+    },
+    "targetUrl": "https://mysimplescan.com",
+    "scraped": {
+      "success": true,
+      "status": 200,
+      "title": "Full Body MRI Scans | Advanced Preventive Health Screening",
+      "description": "Choose full body MRI scans for detailed preventive health screening. Identify hidden conditions early with safe, radiation free imaging technology.",
+      "h1": [
+        "The Power of Early Detection is the ultimate strength against Cancer"
+      ],
+      "h2": [
+        "One Scan, Could Save Your Life",
+        "Prevention is Power!",
+        "Cutting-Edge Technology",
+        "My Simple Scan, can and will save lives! Find the plan that best suits you. Flexible payment options are available."
+      ],
+      "tech": {
+        "isWP": false,
+        "isWoo": false,
+        "isElementor": false,
+        "isShopify": false,
+        "isReact": false
+      }
+    }
+  },
+  "16": {
+    "project": {
+      "id": 16,
+      "title": "Revive Family Counseling",
+      "category": "web",
+      "live_url": "https://revivefamilycounseling.com/",
+      "client_name": null,
+      "tech_stack": "HTML, CSS, JavaScript, Responsive Design"
+    },
+    "targetUrl": "https://revivefamilycounseling.com/",
+    "scraped": {
+      "success": false,
+      "status": 403
+    }
+  },
+  "17": {
+    "project": {
+      "id": 17,
+      "title": "Sword Advisory Jobs",
+      "category": "app",
+      "live_url": "https://swordadvisory.com/admin",
+      "client_name": null,
+      "tech_stack": "HTML, CSS, JavaScript, Responsive Design"
+    },
+    "targetUrl": "https://swordadvisory.com/admin",
+    "scraped": {
+      "success": false,
+      "status": 404
+    }
+  },
+  "18": {
+    "project": {
+      "id": 18,
+      "title": "SA Job Board",
+      "category": "web",
+      "live_url": "https://swordadvisory.com/job-board",
+      "client_name": null,
+      "tech_stack": "HTML, CSS, JavaScript, Responsive Design"
+    },
+    "targetUrl": "https://swordadvisory.com/job-board",
+    "scraped": {
+      "success": true,
+      "status": 200,
+      "title": "Remote Tech Sales Jobs | Free Job Board | SWORD Advisory",
+      "description": "Get free, instant access to the freshest remote tech sales job board, updated 24/7 with hundreds of open SDR, BDR, and AE roles.",
+      "h1": [
+        "Remote Tech Sales Jobs"
+      ],
+      "h2": [],
+      "tech": {
+        "isWP": false,
+        "isWoo": false,
+        "isElementor": false,
+        "isShopify": false,
+        "isReact": true
+      }
+    }
+  },
+  "20": {
+    "project": {
+      "id": 20,
+      "title": "Paul Adisa Portfolio",
+      "category": "web",
+      "live_url": "http://www.pauladisa.com/",
+      "client_name": "Paul Adisa",
+      "tech_stack": "HTML, CSS, JavaScript, Responsive Design"
+    },
+    "targetUrl": "http://www.pauladisa.com/",
+    "scraped": {
+      "success": true,
+      "status": 200,
+      "title": "Paul Adisa — Full-Stack Web Developer & WordPress Specialist",
+      "description": "Paul Adisa is a professional Full-Stack Web Developer, WordPress Specialist, and Technical SEO Engineer based in Lagos, Nigeria. 150+ projects shipped across 5 countries with 95-100 PageSpeed scores.",
+      "h1": [],
+      "h2": [],
+      "tech": {
+        "isWP": true,
+        "isWoo": true,
+        "isElementor": false,
+        "isShopify": false,
+        "isReact": true
+      }
+    }
+  },
+  "21": {
+    "project": {
+      "id": 21,
+      "title": "Nightingale Health Professionals",
+      "category": "web",
+      "live_url": "https://www.nhp.training/",
+      "client_name": null,
+      "tech_stack": "HTML, CSS, JavaScript, Responsive Design"
+    },
+    "targetUrl": "https://www.nhp.training/",
+    "scraped": {
+      "success": true,
+      "status": 200,
+      "title": "Home - Nightingale Healthcare Professionals",
+      "description": "UPCOMING CLASSES CNA TRAINING &#8211; ADVANCED REGISTRATION REQUIRED 160 hour training, 60 hours of theory and 100 hours of clinical.&nbsp;100% IN PERSON ATTENDANCE REQUIRED.&nbsp;This is NOT an online learning program. Full time Daytime CNA Training Registration is ALWAYS OPEN! CLICK HERE FOR APPLICATION &amp; STEPS Registration Closes &#8211; Three Days from the start date, or [&hellip;]",
+      "h1": [],
+      "h2": [
+        "UPCOMING CLASSES",
+        "NIGHTINGALE HEALTHCARE PROFESSIONALS",
+        "REGISTER TODAY! 510-553-1800",
+        "OFFERING CLASSES IN:",
+        "NHP ELITE OFFICE"
+      ],
+      "tech": {
+        "isWP": true,
+        "isWoo": false,
+        "isElementor": true,
+        "isShopify": false,
+        "isReact": false
+      }
+    }
+  },
+  "22": {
+    "project": {
+      "id": 22,
+      "title": "Oneiro Technology",
+      "category": "web",
+      "live_url": "https://oneiro-tech.com/",
+      "client_name": null,
+      "tech_stack": "HTML, CSS, JavaScript, Responsive Design"
+    },
+    "targetUrl": "https://oneiro-tech.com/",
+    "scraped": {
+      "success": false,
+      "status": 403
+    }
+  },
+  "23": {
+    "project": {
+      "id": 23,
+      "title": "Real Instruments",
+      "category": "web",
+      "live_url": "https://www.realinstruments.co.nz/",
+      "client_name": null,
+      "tech_stack": "HTML, CSS, JavaScript, Responsive Design"
+    },
+    "targetUrl": "https://www.realinstruments.co.nz/",
+    "scraped": {
+      "success": true,
+      "status": 200,
+      "title": "Real Instruments — Force &amp; Bruise Measurement for Apples",
+      "description": "RealAppleIQ measures the exact force fruit experiences through your line, showing where damage happens. Cut waste, improve yield.",
+      "h1": [
+        "See precisely where your apples are damaged with clear data and video."
+      ],
+      "h2": [
+        "Apple Packhouses",
+        "Packaging"
+      ],
+      "tech": {
+        "isWP": false,
+        "isWoo": false,
+        "isElementor": false,
+        "isShopify": false,
+        "isReact": false
+      }
+    }
+  },
+  "24": {
+    "project": {
+      "id": 24,
+      "title": "Beach Vibing",
+      "category": "web",
+      "live_url": "https://beachvibing.com/",
+      "client_name": null,
+      "tech_stack": "HTML, CSS, JavaScript, Responsive Design"
+    },
+    "targetUrl": "https://beachvibing.com/",
+    "scraped": {
+      "success": true,
+      "status": 200,
+      "title": "Beach Vibing: Destination Guides, Live Beach Cams &amp; Coastal Inspiration - Beach Vibing",
+      "description": "Live beach cams, destination guides, and coastal inspiration. Plan your next beach vacation or escape to the shore from anywhere with Beach Vibing.",
+      "h1": [
+        "Beach Vibing"
+      ],
+      "h2": [
+        "Top Destinations",
+        "Latest from the Beach",
+        "Join the Newsletter",
+        "Browse by Vibe",
+        "Live Beach Cams"
+      ],
+      "tech": {
+        "isWP": true,
+        "isWoo": true,
+        "isElementor": true,
+        "isShopify": false,
+        "isReact": false
+      }
+    }
+  },
+  "25": {
+    "project": {
+      "id": 25,
+      "title": "Dan's Small Engine",
+      "category": "web",
+      "live_url": "https://danssmallengine.com/",
+      "client_name": null,
+      "tech_stack": "HTML, CSS, JavaScript, Responsive Design"
+    },
+    "targetUrl": "https://danssmallengine.com/",
+    "scraped": {
+      "success": true,
+      "status": 200,
+      "title": "Lawn Mower & Snowblower Repair | Lynnfield MA | Dan's Small Engine",
+      "description": "Local lawn mower and snowblower repair serving Lynnfield, Reading, Wakefield and Stoneham, MA, with convenient pickup and delivery.",
+      "h1": [
+        "Professional Small Engine Repair You Can Depend On."
+      ],
+      "h2": [
+        "What to expect from our service",
+        "Focused on the machines people count on most.",
+        "Small engine service without the transportation hassle.",
+        "Less hassle. More personal attention.",
+        "What customers value about working with Dan."
+      ],
+      "tech": {
+        "isWP": true,
+        "isWoo": false,
+        "isElementor": false,
+        "isShopify": false,
+        "isReact": false
+      }
+    }
+  },
+  "28": {
+    "project": {
+      "id": 28,
+      "title": "Enventure",
+      "category": "web",
+      "live_url": "https://enventure.io/",
+      "client_name": null,
+      "tech_stack": "HTML, CSS, JavaScript, Responsive Design"
+    },
+    "targetUrl": "https://enventure.io/",
+    "scraped": {
+      "success": true,
+      "status": 200,
+      "title": "Enventure: Private Equity &amp; Family Business Consulting Firm",
+      "description": "Enventure specializes in private equity and family business consulting, helping you accelerate growth and boost investment value with clear, effective strategies.",
+      "h1": [],
+      "h2": [
+        "Capital. Strategy. Execution. Your Integrated PE &amp; Consulting Partner for Succession, Legacy, and Long-Term Growth"
+      ],
+      "tech": {
+        "isWP": true,
+        "isWoo": false,
+        "isElementor": true,
+        "isShopify": false,
+        "isReact": true
+      }
+    }
+  },
+  "29": {
+    "project": {
+      "id": 29,
+      "title": "Westwind Mobile Homepark",
+      "category": "web",
+      "live_url": "https://westwindmobilehomepark.com/",
+      "client_name": null,
+      "tech_stack": "HTML, CSS, JavaScript, Responsive Design"
+    },
+    "targetUrl": "https://westwindmobilehomepark.com/",
+    "scraped": {
+      "success": true,
+      "status": 200,
+      "title": "Westwind Mobile Home Park &#8211; Westwind Mobile Home Park",
+      "description": "",
+      "h1": [
+        "Welcome To",
+        "Westwind Estates"
+      ],
+      "h2": [
+        "Find Your Perfect Home",
+        "About Us",
+        "Home Is Where YouPark It",
+        "Some of Our Amenities"
+      ],
+      "tech": {
+        "isWP": true,
+        "isWoo": true,
+        "isElementor": true,
+        "isShopify": false,
+        "isReact": false
+      }
+    }
+  },
+  "30": {
+    "project": {
+      "id": 30,
+      "title": "Monica Dumont",
+      "category": "web",
+      "live_url": "https://monicadumont.com/",
+      "client_name": null,
+      "tech_stack": "HTML, CSS, JavaScript, Responsive Design"
+    },
+    "targetUrl": "https://monicadumont.com/",
+    "scraped": {
+      "success": true,
+      "status": 200,
+      "title": "Regression Therapy &amp; Energy Healing Canada | Monica Dumont",
+      "description": "Certified regression therapist &amp; energy healer in Ottawa, serving clients across Canada, the U.S. and online worldwide.",
+      "h1": [
+        "Blessed ARE THOSE WHO seek the light"
+      ],
+      "h2": [
+        "Monica Dumont",
+        "Core Services",
+        "Spiritual Events",
+        "Workshops",
+        "FAQ"
+      ],
+      "tech": {
+        "isWP": true,
+        "isWoo": true,
+        "isElementor": true,
+        "isShopify": false,
+        "isReact": false
+      }
+    }
+  },
+  "31": {
+    "project": {
+      "id": 31,
+      "title": "Sharps Mobile Homepark",
+      "category": "web",
+      "live_url": "https://sharpsmobilepark.com/",
+      "client_name": null,
+      "tech_stack": "HTML, CSS, JavaScript, Responsive Design"
+    },
+    "targetUrl": "https://sharpsmobilepark.com/",
+    "scraped": {
+      "success": true,
+      "status": 200,
+      "title": "Sharps Mobile Home Park &#8211; Welcome home to Minerva MHP",
+      "description": "",
+      "h1": [
+        "Welcome To",
+        "Sharps Mobile Home Park"
+      ],
+      "h2": [
+        "Find Your Perfect Home",
+        "About Us",
+        "Home Is Where YouPark It",
+        "Some of Our Amenities"
+      ],
+      "tech": {
+        "isWP": true,
+        "isWoo": true,
+        "isElementor": true,
+        "isShopify": false,
+        "isReact": false
+      }
+    }
+  },
+  "32": {
+    "project": {
+      "id": 32,
+      "title": "Minerva Mobile Homepark",
+      "category": "web",
+      "live_url": "https://minervamobilehomepark.com/",
+      "client_name": null,
+      "tech_stack": "HTML, CSS, JavaScript, Responsive Design"
+    },
+    "targetUrl": "https://minervamobilehomepark.com/",
+    "scraped": {
+      "success": true,
+      "status": 200,
+      "title": "Minerva Mobile Home Park &#8211; Welcome home to Minerva MHP",
+      "description": "",
+      "h1": [
+        "Welcome To",
+        "Minerva Mobile Home Park"
+      ],
+      "h2": [
+        "Find Your Perfect Home",
+        "About Us",
+        "Home Is Where YouPark It",
+        "Some of Our Amenities"
+      ],
+      "tech": {
+        "isWP": true,
+        "isWoo": true,
+        "isElementor": true,
+        "isShopify": false,
+        "isReact": false
+      }
+    }
+  },
+  "33": {
+    "project": {
+      "id": 33,
+      "title": "TSV Delphine",
+      "category": "web",
+      "live_url": "https://www.tsv-delphine.de/",
+      "client_name": null,
+      "tech_stack": "HTML, CSS, JavaScript, Responsive Design"
+    },
+    "targetUrl": "https://www.tsv-delphine.de/",
+    "scraped": {
+      "success": false,
+      "status": 403
+    }
+  },
+  "34": {
+    "project": {
+      "id": 34,
+      "title": "Distinction Law",
+      "category": "web",
+      "live_url": "https://distinctionlaw.ca/",
+      "client_name": null,
+      "tech_stack": "HTML, CSS, JavaScript, Responsive Design"
+    },
+    "targetUrl": "https://distinctionlaw.ca/",
+    "scraped": {
+      "success": true,
+      "status": 200,
+      "title": "Immigration Law Firm Toronto, Canada | Distinction Law P.C",
+      "description": "We provide immigration services in Toronto, Canada. Our immigration lawyers are experts in work permits, family and spousal sponsorships, study permits, working holidays and more.",
+      "h1": [
+        "Immigration Lawyer"
+      ],
+      "h2": [
+        "Talk with an"
+      ],
+      "tech": {
+        "isWP": true,
+        "isWoo": true,
+        "isElementor": true,
+        "isShopify": false,
+        "isReact": false
+      }
+    }
+  },
+  "35": {
+    "project": {
+      "id": 35,
+      "title": "S & S Home",
+      "category": "web",
+      "live_url": "https://cashofferssd.com/",
+      "client_name": null,
+      "tech_stack": "HTML, CSS, JavaScript, Responsive Design"
+    },
+    "targetUrl": "https://cashofferssd.com/",
+    "scraped": {
+      "success": false,
+      "status": 403
+    }
+  },
+  "36": {
+    "project": {
+      "id": 36,
+      "title": "Banner Media Group",
+      "category": "web",
+      "live_url": "https://bannerexcellence.com/",
+      "client_name": null,
+      "tech_stack": "HTML, CSS, JavaScript, Responsive Design"
+    },
+    "targetUrl": "https://bannerexcellence.com/",
+    "scraped": {
+      "success": true,
+      "status": 200,
+      "title": "Banner Media Group Corporation &#8211; Promoting a Standard of Excellence in the Arts",
+      "description": "",
+      "h1": [
+        "Banner Media Group",
+        "Our Gallery"
+      ],
+      "h2": [
+        "MEET OUR CEO",
+        "Follow us on social media!"
+      ],
+      "tech": {
+        "isWP": true,
+        "isWoo": true,
+        "isElementor": true,
+        "isShopify": false,
+        "isReact": false
+      }
+    }
+  },
+  "37": {
+    "project": {
+      "id": 37,
+      "title": "Near Me Lock & Key",
+      "category": "web",
+      "live_url": "https://www.nearmelockandkey.com/",
+      "client_name": null,
+      "tech_stack": "HTML, CSS, JavaScript, Responsive Design"
+    },
+    "targetUrl": "https://www.nearmelockandkey.com/",
+    "scraped": {
+      "success": true,
+      "status": 200,
+      "title": "",
+      "description": "",
+      "h1": [],
+      "h2": [],
+      "tech": {
+        "isWP": false,
+        "isWoo": false,
+        "isElementor": false,
+        "isShopify": false,
+        "isReact": false
+      }
+    }
+  },
+  "38": {
+    "project": {
+      "id": 38,
+      "title": "Unmbrella Group Music",
+      "category": "web",
+      "live_url": "https://umbrellagroupmusic.com/",
+      "client_name": null,
+      "tech_stack": "HTML, CSS, JavaScript, Responsive Design"
+    },
+    "targetUrl": "https://umbrellagroupmusic.com/",
+    "scraped": {
+      "success": false,
+      "status": 403
+    }
+  },
+  "39": {
+    "project": {
+      "id": 39,
+      "title": "Nabvet Organization",
+      "category": "web",
+      "live_url": "https://nabvet.org/",
+      "client_name": null,
+      "tech_stack": "HTML, CSS, JavaScript, Responsive Design"
+    },
+    "targetUrl": "https://nabvet.org/",
+    "scraped": {
+      "success": false,
+      "status": 403
+    }
+  },
+  "40": {
+    "project": {
+      "id": 40,
+      "title": "PM Gardens",
+      "category": "web",
+      "live_url": "https://www.pmgardens-uk.com/",
+      "client_name": null,
+      "tech_stack": "HTML, CSS, JavaScript, Responsive Design"
+    },
+    "targetUrl": "https://www.pmgardens-uk.com/",
+    "scraped": {
+      "success": true,
+      "status": 200,
+      "title": "PM Gardens | Landscape Gardening North London United Kingdom",
+      "description": "PM Gardens offers a wide range of services from a complete one stop Design, Construction and Landscape package to providing one off projects such as a new patio, lawn or fencing in the North London area.",
+      "h1": [],
+      "h2": [],
+      "tech": {
+        "isWP": false,
+        "isWoo": false,
+        "isElementor": false,
+        "isShopify": false,
+        "isReact": true
+      }
+    }
+  },
+  "41": {
+    "project": {
+      "id": 41,
+      "title": "Crystal B2B Content",
+      "category": "web",
+      "live_url": "http://crystalb2bcontent.com/",
+      "client_name": null,
+      "tech_stack": "HTML, CSS, JavaScript, Responsive Design"
+    },
+    "targetUrl": "http://crystalb2bcontent.com/",
+    "scraped": {
+      "success": false,
+      "error": "getaddrinfo ENOTFOUND crystalb2bcontent.com"
+    }
+  },
+  "42": {
+    "project": {
+      "id": 42,
+      "title": "Pick - N - Time",
+      "category": "web",
+      "live_url": "https://pickntime.com/",
+      "client_name": null,
+      "tech_stack": "HTML, CSS, JavaScript, Responsive Design"
+    },
+    "targetUrl": "https://pickntime.com/",
+    "scraped": {
+      "success": true,
+      "status": 200,
+      "title": "Site Offline",
+      "description": "",
+      "h1": [
+        "We are improving site with more products and services"
+      ],
+      "h2": [],
+      "tech": {
+        "isWP": true,
+        "isWoo": false,
+        "isElementor": false,
+        "isShopify": false,
+        "isReact": false
+      }
+    }
+  },
+  "43": {
+    "project": {
+      "id": 43,
+      "title": "Milter Mike's Woodshop",
+      "category": "web",
+      "live_url": "https://mitermikeswoodshop.com/",
+      "client_name": null,
+      "tech_stack": "HTML, CSS, JavaScript, Responsive Design"
+    },
+    "targetUrl": "https://mitermikeswoodshop.com/",
+    "scraped": {
+      "success": true,
+      "status": 200,
+      "title": "Home - Miter Mike&#039;s Woodshop",
+      "description": "Explore Custom Woodworking solutions from Miter Mike’s Woodshop. Discover DIY tips and inspiration for your next project.",
+      "h1": [],
+      "h2": [
+        "Services",
+        "Our Products",
+        "Grumpy Before My Coffee",
+        "Baptism Cross 11.3 x 17.8",
+        "Personalized Pet Paw Ornament"
+      ],
+      "tech": {
+        "isWP": true,
+        "isWoo": true,
+        "isElementor": true,
+        "isShopify": false,
+        "isReact": false
+      }
+    }
+  },
+  "44": {
+    "project": {
+      "id": 44,
+      "title": "Upside Creatives",
+      "category": "web",
+      "live_url": "https://upsidecreative.co.uk/about-us/",
+      "client_name": null,
+      "tech_stack": "HTML, CSS, JavaScript, Responsive Design"
+    },
+    "targetUrl": "https://upsidecreative.co.uk/about-us/",
+    "scraped": {
+      "success": true,
+      "status": 200,
+      "title": "About Us - Upside Creative",
+      "description": "AboutUs Providing the highest level of service is one of the key objectives of Upside Creative. Contact Us Read Our [&hellip;]",
+      "h1": [
+        "AboutUs",
+        "Our Story",
+        "Let’s do it."
+      ],
+      "h2": [
+        "See what set us apart.",
+        "Those we have Worked with",
+        "Social Networks",
+        "Pages"
+      ],
+      "tech": {
+        "isWP": true,
+        "isWoo": false,
+        "isElementor": true,
+        "isShopify": false,
+        "isReact": true
+      }
+    }
+  },
+  "45": {
+    "project": {
+      "id": 45,
+      "title": "Aspire Freight Logistics",
+      "category": "web",
+      "live_url": "https://aspirefreightlogistic.com/",
+      "client_name": null,
+      "tech_stack": "HTML, CSS, JavaScript, Responsive Design"
+    },
+    "targetUrl": "https://aspirefreightlogistic.com/",
+    "scraped": {
+      "success": false,
+      "error": "getaddrinfo ENOTFOUND aspirefreightlogistic.com"
+    }
+  },
+  "46": {
+    "project": {
+      "id": 46,
+      "title": "NKZ Transportation",
+      "category": "web",
+      "live_url": "https://nkztransportation.com/",
+      "client_name": null,
+      "tech_stack": "HTML, CSS, JavaScript, Responsive Design"
+    },
+    "targetUrl": "https://nkztransportation.com/",
+    "scraped": {
+      "success": false,
+      "error": "getaddrinfo ENOTFOUND nkztransportation.com"
+    }
+  },
+  "47": {
+    "project": {
+      "id": 47,
+      "title": "Vision Mortgage Group",
+      "category": "web",
+      "live_url": "https://visionmortgagegroup.com/",
+      "client_name": null,
+      "tech_stack": "HTML, CSS, JavaScript, Responsive Design"
+    },
+    "targetUrl": "https://visionmortgagegroup.com/",
+    "scraped": {
+      "success": true,
+      "status": 200,
+      "title": "Vision Mortgage Group &#8211; Welcome to Vision Mortgage Group",
+      "description": "",
+      "h1": [
+        "See how much you can qualify for"
+      ],
+      "h2": [
+        "A Home Loan To Fit You",
+        "It’s Easier With Vision Mortgage Group",
+        "A Home Loan to Fit You",
+        "Ready To Begin?"
+      ],
+      "tech": {
+        "isWP": true,
+        "isWoo": false,
+        "isElementor": false,
+        "isShopify": false,
+        "isReact": false
+      }
+    }
+  },
+  "48": {
+    "project": {
+      "id": 48,
+      "title": "Matrix Mail Box",
+      "category": "web",
+      "live_url": "https://www.matrixmailbox.com/",
+      "client_name": null,
+      "tech_stack": "HTML, CSS, JavaScript, Responsive Design"
+    },
+    "targetUrl": "https://www.matrixmailbox.com/",
+    "scraped": {
+      "success": true,
+      "status": 200,
+      "title": "Matrix Mailbox",
+      "description": "Matrix Mailbox is a virtual mailbox service — receive, scan, forward and manage your mail from anywhere in the world.",
+      "h1": [],
+      "h2": [],
+      "tech": {
+        "isWP": false,
+        "isWoo": false,
+        "isElementor": false,
+        "isShopify": false,
+        "isReact": false
+      }
+    }
+  },
+  "49": {
+    "project": {
+      "id": 49,
+      "title": "Jamal Hill",
+      "category": "web",
+      "live_url": "https://jamalhill.io/cmt/",
+      "client_name": null,
+      "tech_stack": "HTML, CSS, JavaScript, Responsive Design"
+    },
+    "targetUrl": "https://jamalhill.io/cmt/",
+    "scraped": {
+      "success": true,
+      "status": 200,
+      "title": "CMT - Paralympic Swimmer",
+      "description": "We know what it is. CMT is our reality. It lives within each of us a little bit differently. I’ve experienced the ugliest parts of it. When I was a boy, the",
+      "h1": [],
+      "h2": [],
+      "tech": {
+        "isWP": true,
+        "isWoo": true,
+        "isElementor": false,
+        "isShopify": false,
+        "isReact": false
+      }
+    }
+  },
+  "50": {
+    "project": {
+      "id": 50,
+      "title": "Web Income Wizard",
+      "category": "web",
+      "live_url": "https://webincomewizard.com/",
+      "client_name": null,
+      "tech_stack": "HTML, CSS, JavaScript, Responsive Design"
+    },
+    "targetUrl": "https://webincomewizard.com/",
+    "scraped": {
+      "success": false,
+      "error": "getaddrinfo ENOTFOUND webincomewizard.com"
+    }
+  },
+  "51": {
+    "project": {
+      "id": 51,
+      "title": "Finah Dezinah",
+      "category": "web",
+      "live_url": "https://finahdezinah.com/",
+      "client_name": null,
+      "tech_stack": "HTML, CSS, JavaScript, Responsive Design"
+    },
+    "targetUrl": "https://finahdezinah.com/",
+    "scraped": {
+      "success": false,
+      "error": "getaddrinfo ENOTFOUND finahdezinah.com"
+    }
+  },
+  "52": {
+    "project": {
+      "id": 52,
+      "title": "Paul Adisa SEO",
+      "category": "seo",
+      "live_url": "https://pagespeed.web.dev/analysis/https-pauladisa-com/4bu3chptyx?form_factor=desktop",
+      "client_name": null,
+      "tech_stack": "PageSpeed Insights, Google Search Console, Ahrefs, Screaming Frog, Google Analytics"
+    },
+    "targetUrl": "https://pauladisa.com",
+    "scraped": {
+      "success": true,
+      "status": 200,
+      "title": "Paul Adisa — Full-Stack Web Developer & WordPress Specialist",
+      "description": "Paul Adisa is a professional Full-Stack Web Developer, WordPress Specialist, and Technical SEO Engineer based in Lagos, Nigeria. 150+ projects shipped across 5 countries with 95-100 PageSpeed scores.",
+      "h1": [],
+      "h2": [],
+      "tech": {
+        "isWP": true,
+        "isWoo": true,
+        "isElementor": false,
+        "isShopify": false,
+        "isReact": true
+      }
+    }
+  },
+  "53": {
+    "project": {
+      "id": 53,
+      "title": "Profitablechoice SEO",
+      "category": "seo",
+      "live_url": "https://pagespeed.web.dev/analysis/https-profitablechoice-com/rkcw99vhpy?form_factor=desktop",
+      "client_name": null,
+      "tech_stack": "PageSpeed Insights, Google Search Console, Ahrefs, Screaming Frog, Google Analytics"
+    },
+    "targetUrl": "https://profitablechoice.com",
+    "scraped": {
+      "success": false,
+      "error": "Client network socket disconnected before secure TLS connection was established"
+    }
+  },
+  "54": {
+    "project": {
+      "id": 54,
+      "title": "Braviex SEO",
+      "category": "seo",
+      "live_url": "https://pagespeed.web.dev/analysis/https-braviex-com/o5e584h4uq?form_factor=desktop",
+      "client_name": null,
+      "tech_stack": "PageSpeed Insights, Google Search Console, Ahrefs, Screaming Frog, Google Analytics"
+    },
+    "targetUrl": "https://braviex.com",
+    "scraped": {
+      "success": true,
+      "status": 200,
+      "title": "Braviex — Brand Growth & Visibility Engine | Traffic + Positioning = Conversion",
+      "description": "Braviex turns invisible companies into undeniable market leaders. By fusing high-intent Google SEO with high-conversion social ecosystems, we capture profitable attention that scales revenue.",
+      "h1": [
+        "Stop being your industry's best-kept secret."
+      ],
+      "h2": [
+        "The visibility trap: why your marketing generates noise, not revenue.",
+        "A three-pillar system built for commercial dominance.",
+        "Real transformations. Real revenue.",
+        "How we build your visibility engine.",
+        "Your brand is outstanding. It's time the market knew it."
+      ],
+      "tech": {
+        "isWP": false,
+        "isWoo": false,
+        "isElementor": false,
+        "isShopify": false,
+        "isReact": false
+      }
+    }
+  },
+  "55": {
+    "project": {
+      "id": 55,
+      "title": "Ink Scribe SEO",
+      "category": "seo",
+      "live_url": "https://pagespeed.web.dev/analysis/https-inkscribesconsult-com/1xkk1dpnow?form_factor=desktop",
+      "client_name": null,
+      "tech_stack": "PageSpeed Insights, Google Search Console, Ahrefs, Screaming Frog, Google Analytics"
+    },
+    "targetUrl": "https://inkscribesconsult.com",
+    "scraped": {
+      "success": false,
+      "error": "getaddrinfo ENOTFOUND inkscribesconsult.com"
+    }
+  },
+  "56": {
+    "project": {
+      "id": 56,
+      "title": "SanClement SEO",
+      "category": "seo",
+      "live_url": "https://pagespeed.web.dev/analysis/https-sanclementenaturalsolutions-com/5k2t1645sg?form_factor=desktop",
+      "client_name": null,
+      "tech_stack": "PageSpeed Insights, Google Search Console, Ahrefs, Screaming Frog, Google Analytics"
+    },
+    "targetUrl": "https://sanclementenaturalsolutions.com",
+    "scraped": {
+      "success": false,
+      "error": "getaddrinfo ENOTFOUND sanclementenaturalsolutions.com"
+    }
+  },
+  "57": {
+    "project": {
+      "id": 57,
+      "title": "RDP Solution SEO",
+      "category": "seo",
+      "live_url": "https://pagespeed.web.dev/analysis/https-rdpsolution-com/7tqyiubf4r?form_factor=desktop",
+      "client_name": null,
+      "tech_stack": "PageSpeed Insights, Google Search Console, Ahrefs, Screaming Frog, Google Analytics"
+    },
+    "targetUrl": "https://rdpsolution.com",
+    "scraped": {
+      "success": true,
+      "status": 200,
+      "title": "Index of /",
+      "description": "",
+      "h1": [
+        "Index of /"
+      ],
+      "h2": [],
+      "tech": {
+        "isWP": false,
+        "isWoo": false,
+        "isElementor": false,
+        "isShopify": false,
+        "isReact": false
+      }
+    }
+  },
+  "58": {
+    "project": {
+      "id": 58,
+      "title": "Event Sales SEO",
+      "category": "seo",
+      "live_url": "https://pagespeed.web.dev/analysis/https-esmdept-com/nvmp3kb56a?form_factor=desktop",
+      "client_name": null,
+      "tech_stack": "PageSpeed Insights, Google Search Console, Ahrefs, Screaming Frog, Google Analytics"
+    },
+    "targetUrl": "https://esmdept.com",
+    "scraped": {
+      "success": false,
+      "error": "write EPROTO 58470000:error:0A000410:SSL routines:ssl3_read_bytes:ssl/tls alert handshake failure:openssl\\ssl\\record\\rec_layer_s3.c:918:SSL alert number 40\n"
+    }
+  },
+  "59": {
+    "project": {
+      "id": 59,
+      "title": "Godman Network SEO",
+      "category": "seo",
+      "live_url": "https://pagespeed.web.dev/analysis/https-godmannetwork-org/umeyniu4ff?form_factor=desktop",
+      "client_name": null,
+      "tech_stack": "PageSpeed Insights, Google Search Console, Ahrefs, Screaming Frog, Google Analytics"
+    },
+    "targetUrl": "https://godmannetwork.org",
+    "scraped": {
+      "success": false,
+      "error": "getaddrinfo ENOTFOUND godmannetwork.org"
+    }
+  },
+  "60": {
+    "project": {
+      "id": 60,
+      "title": "Elite Digitals SEO",
+      "category": "seo",
+      "live_url": "https://pagespeed.web.dev/analysis/https-elitedigitals-co-uk/gn1usxvrah?form_factor=desktop",
+      "client_name": null,
+      "tech_stack": "PageSpeed Insights, Google Search Console, Ahrefs, Screaming Frog, Google Analytics"
+    },
+    "targetUrl": "https://elitedigitals.co.uk",
+    "scraped": {
+      "success": true,
+      "status": 200,
+      "title": "",
+      "description": "",
+      "h1": [],
+      "h2": [],
+      "tech": {
+        "isWP": false,
+        "isWoo": false,
+        "isElementor": false,
+        "isShopify": false,
+        "isReact": false
+      }
+    }
+  },
+  "61": {
+    "project": {
+      "id": 61,
+      "title": "Francesca SEO",
+      "category": "seo",
+      "live_url": "https://pagespeed.web.dev/analysis/https-fsparrucchieri-it/3ngp87yfw3?form_factor=desktop",
+      "client_name": null,
+      "tech_stack": "PageSpeed Insights, Google Search Console, Ahrefs, Screaming Frog, Google Analytics"
+    },
+    "targetUrl": "https://fsparrucchieri.it",
+    "scraped": {
+      "success": false,
+      "error": "Hostname/IP does not match certificate's altnames: Host: fsparrucchieri.it. is not in the cert's altnames: DNS:vps-courtesy.serverplan.com"
+    }
+  },
+  "62": {
+    "project": {
+      "id": 62,
+      "title": "Ecofy Me SEO",
+      "category": "seo",
+      "live_url": "https://pagespeed.web.dev/analysis/https-ecofyme-com/ip6rw0orbf?form_factor=desktop",
+      "client_name": null,
+      "tech_stack": "PageSpeed Insights, Google Search Console, Ahrefs, Screaming Frog, Google Analytics"
+    },
+    "targetUrl": "https://ecofyme.com",
+    "scraped": {
+      "success": false,
+      "status": 404
+    }
+  },
+  "63": {
+    "project": {
+      "id": 63,
+      "title": "My Simple Scan SEO",
+      "category": "seo",
+      "live_url": "https://pagespeed.web.dev/analysis/https-mysimplescan-com/4fo6bdpmaz?form_factor=desktop",
+      "client_name": null,
+      "tech_stack": "PageSpeed Insights, Google Search Console, Ahrefs, Screaming Frog, Google Analytics"
+    },
+    "targetUrl": "https://mysimplescan.com",
+    "scraped": {
+      "success": true,
+      "status": 200,
+      "title": "Full Body MRI Scans | Advanced Preventive Health Screening",
+      "description": "Choose full body MRI scans for detailed preventive health screening. Identify hidden conditions early with safe, radiation free imaging technology.",
+      "h1": [
+        "The Power of Early Detection is the ultimate strength against Cancer"
+      ],
+      "h2": [
+        "One Scan, Could Save Your Life",
+        "Prevention is Power!",
+        "Cutting-Edge Technology",
+        "My Simple Scan, can and will save lives! Find the plan that best suits you. Flexible payment options are available."
+      ],
+      "tech": {
+        "isWP": false,
+        "isWoo": false,
+        "isElementor": false,
+        "isShopify": false,
+        "isReact": false
+      }
+    }
+  },
+  "64": {
+    "project": {
+      "id": 64,
+      "title": "Revive Family SEO",
+      "category": "seo",
+      "live_url": "https://pagespeed.web.dev/analysis/https-revivefamilycounseling-com/4afahbhqtq?form_factor=desktop",
+      "client_name": null,
+      "tech_stack": "PageSpeed Insights, Google Search Console, Ahrefs, Screaming Frog, Google Analytics"
+    },
+    "targetUrl": "https://revivefamilycounseling.com",
+    "scraped": {
+      "success": false,
+      "status": 403
+    }
+  },
+  "65": {
+    "project": {
+      "id": 65,
+      "title": "Oneiro Tech SEO",
+      "category": "seo",
+      "live_url": "https://pagespeed.web.dev/analysis/https-oneiro-tech-com/6rjh3jronc?form_factor=desktop",
+      "client_name": null,
+      "tech_stack": "PageSpeed Insights, Google Search Console, Ahrefs, Screaming Frog, Google Analytics"
+    },
+    "targetUrl": "https://oneiro.tech.com",
+    "scraped": {
+      "success": false,
+      "error": "getaddrinfo ENOTFOUND oneiro.tech.com"
+    }
+  },
+  "66": {
+    "project": {
+      "id": 66,
+      "title": "Dan's Small Engine SEO",
+      "category": "seo",
+      "live_url": "https://pagespeed.web.dev/analysis/https-danssmallengine-com/hsi7mcuncm?form_factor=desktop",
+      "client_name": null,
+      "tech_stack": "PageSpeed Insights, Google Search Console, Ahrefs, Screaming Frog, Google Analytics"
+    },
+    "targetUrl": "https://danssmallengine.com",
+    "scraped": {
+      "success": true,
+      "status": 200,
+      "title": "Lawn Mower & Snowblower Repair | Lynnfield MA | Dan's Small Engine",
+      "description": "Local lawn mower and snowblower repair serving Lynnfield, Reading, Wakefield and Stoneham, MA, with convenient pickup and delivery.",
+      "h1": [
+        "Professional Small Engine Repair You Can Depend On."
+      ],
+      "h2": [
+        "What to expect from our service",
+        "Focused on the machines people count on most.",
+        "Small engine service without the transportation hassle.",
+        "Less hassle. More personal attention.",
+        "What customers value about working with Dan."
+      ],
+      "tech": {
+        "isWP": true,
+        "isWoo": false,
+        "isElementor": false,
+        "isShopify": false,
+        "isReact": false
+      }
+    }
+  },
+  "67": {
+    "project": {
+      "id": 67,
+      "title": "Slobber Dogs SEO",
+      "category": "seo",
+      "live_url": "https://pagespeed.web.dev/analysis/https-theslobberdogs-com/uldms16oi4?form_factor=desktop",
+      "client_name": null,
+      "tech_stack": "PageSpeed Insights, Google Search Console, Ahrefs, Screaming Frog, Google Analytics"
+    },
+    "targetUrl": "https://theslobberdogs.com",
+    "scraped": {
+      "success": false,
+      "error": "write EPROTO 58470000:error:0A000410:SSL routines:ssl3_read_bytes:ssl/tls alert handshake failure:openssl\\ssl\\record\\rec_layer_s3.c:918:SSL alert number 40\n"
+    }
+  },
+  "68": {
+    "project": {
+      "id": 68,
+      "title": "NPH SEO",
+      "category": "seo",
+      "live_url": "https://pagespeed.web.dev/analysis/https-www-nhp-training/vwebcotrnf?form_factor=mobile",
+      "client_name": null,
+      "tech_stack": "PageSpeed Insights, Google Search Console, Ahrefs, Screaming Frog, Google Analytics"
+    },
+    "targetUrl": "https://www.nhp.training",
+    "scraped": {
+      "success": true,
+      "status": 200,
+      "title": "Home - Nightingale Healthcare Professionals",
+      "description": "UPCOMING CLASSES CNA TRAINING &#8211; ADVANCED REGISTRATION REQUIRED 160 hour training, 60 hours of theory and 100 hours of clinical.&nbsp;100% IN PERSON ATTENDANCE REQUIRED.&nbsp;This is NOT an online learning program. Full time Daytime CNA Training Registration is ALWAYS OPEN! CLICK HERE FOR APPLICATION &amp; STEPS Registration Closes &#8211; Three Days from the start date, or [&hellip;]",
+      "h1": [],
+      "h2": [
+        "UPCOMING CLASSES",
+        "NIGHTINGALE HEALTHCARE PROFESSIONALS",
+        "REGISTER TODAY! 510-553-1800",
+        "OFFERING CLASSES IN:",
+        "NHP ELITE OFFICE"
+      ],
+      "tech": {
+        "isWP": true,
+        "isWoo": false,
+        "isElementor": true,
+        "isShopify": false,
+        "isReact": false
+      }
+    }
+  },
+  "69": {
+    "project": {
+      "id": 69,
+      "title": "Oneiro Tech SEO",
+      "category": "seo",
+      "live_url": "https://pagespeed.web.dev/analysis/https-oneiro-tech-com/pfkw9fzigy?form_factor=desktop",
+      "client_name": null,
+      "tech_stack": "PageSpeed Insights, Google Search Console, Ahrefs, Screaming Frog, Google Analytics"
+    },
+    "targetUrl": "https://oneiro.tech.com",
+    "scraped": {
+      "success": false,
+      "error": "getaddrinfo ENOTFOUND oneiro.tech.com"
+    }
+  },
+  "70": {
+    "project": {
+      "id": 70,
+      "title": "Beach Vibing SEO",
+      "category": "seo",
+      "live_url": "https://pagespeed.web.dev/analysis/https-beachvibing-com/1ychny67m4?form_factor=desktop",
+      "client_name": null,
+      "tech_stack": "PageSpeed Insights, Google Search Console, Ahrefs, Screaming Frog, Google Analytics"
+    },
+    "targetUrl": "https://beachvibing.com",
+    "scraped": {
+      "success": true,
+      "status": 200,
+      "title": "Beach Vibing: Destination Guides, Live Beach Cams &amp; Coastal Inspiration - Beach Vibing",
+      "description": "Live beach cams, destination guides, and coastal inspiration. Plan your next beach vacation or escape to the shore from anywhere with Beach Vibing.",
+      "h1": [
+        "Beach Vibing"
+      ],
+      "h2": [
+        "Top Destinations",
+        "Latest from the Beach",
+        "Join the Newsletter",
+        "Browse by Vibe",
+        "Live Beach Cams"
+      ],
+      "tech": {
+        "isWP": true,
+        "isWoo": true,
+        "isElementor": true,
+        "isShopify": false,
+        "isReact": false
+      }
+    }
+  },
+  "71": {
+    "project": {
+      "id": 71,
+      "title": "Dan's Small SEO",
+      "category": "seo",
+      "live_url": "https://pagespeed.web.dev/analysis/https-danssmallengine-com/jug64yridz?form_factor=desktop",
+      "client_name": null,
+      "tech_stack": "PageSpeed Insights, Google Search Console, Ahrefs, Screaming Frog, Google Analytics"
+    },
+    "targetUrl": "https://danssmallengine.com",
+    "scraped": {
+      "success": true,
+      "status": 200,
+      "title": "Lawn Mower & Snowblower Repair | Lynnfield MA | Dan's Small Engine",
+      "description": "Local lawn mower and snowblower repair serving Lynnfield, Reading, Wakefield and Stoneham, MA, with convenient pickup and delivery.",
+      "h1": [
+        "Professional Small Engine Repair You Can Depend On."
+      ],
+      "h2": [
+        "What to expect from our service",
+        "Focused on the machines people count on most.",
+        "Small engine service without the transportation hassle.",
+        "Less hassle. More personal attention.",
+        "What customers value about working with Dan."
+      ],
+      "tech": {
+        "isWP": true,
+        "isWoo": false,
+        "isElementor": false,
+        "isShopify": false,
+        "isReact": false
+      }
+    }
+  },
+  "72": {
+    "project": {
+      "id": 72,
+      "title": "Enventure SEO",
+      "category": "seo",
+      "live_url": "https://pagespeed.web.dev/analysis/https-enventure-io/xbfuz19j7b?form_factor=desktop",
+      "client_name": null,
+      "tech_stack": "PageSpeed Insights, Google Search Console, Ahrefs, Screaming Frog, Google Analytics"
+    },
+    "targetUrl": "https://enventure.io",
+    "scraped": {
+      "success": true,
+      "status": 200,
+      "title": "Enventure: Private Equity &amp; Family Business Consulting Firm",
+      "description": "Enventure specializes in private equity and family business consulting, helping you accelerate growth and boost investment value with clear, effective strategies.",
+      "h1": [],
+      "h2": [
+        "Capital. Strategy. Execution. Your Integrated PE &amp; Consulting Partner for Succession, Legacy, and Long-Term Growth"
+      ],
+      "tech": {
+        "isWP": true,
+        "isWoo": false,
+        "isElementor": true,
+        "isShopify": false,
+        "isReact": true
+      }
+    }
+  },
+  "73": {
+    "project": {
+      "id": 73,
+      "title": "WWMP SEO",
+      "category": "seo",
+      "live_url": "https://pagespeed.web.dev/analysis/https-westwindmobilehomepark-com/jss30vauef?form_factor=desktop",
+      "client_name": null,
+      "tech_stack": "PageSpeed Insights, Google Search Console, Ahrefs, Screaming Frog, Google Analytics"
+    },
+    "targetUrl": "https://westwindmobilehomepark.com",
+    "scraped": {
+      "success": true,
+      "status": 200,
+      "title": "Westwind Mobile Home Park &#8211; Westwind Mobile Home Park",
+      "description": "",
+      "h1": [
+        "Welcome To",
+        "Westwind Estates"
+      ],
+      "h2": [
+        "Find Your Perfect Home",
+        "About Us",
+        "Home Is Where YouPark It",
+        "Some of Our Amenities"
+      ],
+      "tech": {
+        "isWP": true,
+        "isWoo": true,
+        "isElementor": true,
+        "isShopify": false,
+        "isReact": false
+      }
+    }
+  },
+  "74": {
+    "project": {
+      "id": 74,
+      "title": "SMHP SEO",
+      "category": "seo",
+      "live_url": "https://pagespeed.web.dev/analysis/https-sharpsmobilepark-com/pit1ydykw9?form_factor=desktop",
+      "client_name": null,
+      "tech_stack": "PageSpeed Insights, Google Search Console, Ahrefs, Screaming Frog, Google Analytics"
+    },
+    "targetUrl": "https://sharpsmobilepark.com",
+    "scraped": {
+      "success": true,
+      "status": 200,
+      "title": "Sharps Mobile Home Park &#8211; Welcome home to Minerva MHP",
+      "description": "",
+      "h1": [
+        "Welcome To",
+        "Sharps Mobile Home Park"
+      ],
+      "h2": [
+        "Find Your Perfect Home",
+        "About Us",
+        "Home Is Where YouPark It",
+        "Some of Our Amenities"
+      ],
+      "tech": {
+        "isWP": true,
+        "isWoo": true,
+        "isElementor": true,
+        "isShopify": false,
+        "isReact": false
+      }
+    }
+  },
+  "75": {
+    "project": {
+      "id": 75,
+      "title": "MMHP SEO",
+      "category": "seo",
+      "live_url": "https://pagespeed.web.dev/analysis/https-minervamobilehomepark-com/ee7kws2dfc?form_factor=desktop",
+      "client_name": null,
+      "tech_stack": "PageSpeed Insights, Google Search Console, Ahrefs, Screaming Frog, Google Analytics"
+    },
+    "targetUrl": "https://minervamobilehomepark.com",
+    "scraped": {
+      "success": true,
+      "status": 200,
+      "title": "Minerva Mobile Home Park &#8211; Welcome home to Minerva MHP",
+      "description": "",
+      "h1": [
+        "Welcome To",
+        "Minerva Mobile Home Park"
+      ],
+      "h2": [
+        "Find Your Perfect Home",
+        "About Us",
+        "Home Is Where YouPark It",
+        "Some of Our Amenities"
+      ],
+      "tech": {
+        "isWP": true,
+        "isWoo": true,
+        "isElementor": true,
+        "isShopify": false,
+        "isReact": false
+      }
+    }
+  },
+  "76": {
+    "project": {
+      "id": 76,
+      "title": "S & S Home SEO",
+      "category": "seo",
+      "live_url": "https://pagespeed.web.dev/analysis/https-cashofferssd-com/ayr6rxgsnd?form_factor=desktop",
+      "client_name": null,
+      "tech_stack": "PageSpeed Insights, Google Search Console, Ahrefs, Screaming Frog, Google Analytics"
+    },
+    "targetUrl": "https://cashofferssd.com",
+    "scraped": {
+      "success": false,
+      "status": 403
+    }
+  },
+  "77": {
+    "project": {
+      "id": 77,
+      "title": "Banner Group SEO",
+      "category": "seo",
+      "live_url": "https://pagespeed.web.dev/analysis/https-bannerexcellence-com/oxwq1kla2t?form_factor=desktop",
+      "client_name": null,
+      "tech_stack": "PageSpeed Insights, Google Search Console, Ahrefs, Screaming Frog, Google Analytics"
+    },
+    "targetUrl": "https://bannerexcellence.com",
+    "scraped": {
+      "success": true,
+      "status": 200,
+      "title": "Banner Media Group Corporation &#8211; Promoting a Standard of Excellence in the Arts",
+      "description": "",
+      "h1": [
+        "Banner Media Group",
+        "Our Gallery"
+      ],
+      "h2": [
+        "MEET OUR CEO",
+        "Follow us on social media!"
+      ],
+      "tech": {
+        "isWP": true,
+        "isWoo": true,
+        "isElementor": true,
+        "isShopify": false,
+        "isReact": false
+      }
+    }
+  },
+  "78": {
+    "project": {
+      "id": 78,
+      "title": "Near Me Lock SEO",
+      "category": "seo",
+      "live_url": "https://pagespeed.web.dev/analysis/https-www-nearmelockandkey-com/099cm7aqtf?form_factor=desktop",
+      "client_name": null,
+      "tech_stack": "PageSpeed Insights, Google Search Console, Ahrefs, Screaming Frog, Google Analytics"
+    },
+    "targetUrl": "https://www.nearmelockandkey.com",
+    "scraped": {
+      "success": true,
+      "status": 200,
+      "title": "",
+      "description": "",
+      "h1": [],
+      "h2": [],
+      "tech": {
+        "isWP": false,
+        "isWoo": false,
+        "isElementor": false,
+        "isShopify": false,
+        "isReact": false
+      }
+    }
+  },
+  "79": {
+    "project": {
+      "id": 79,
+      "title": "Umbrella Group SEO",
+      "category": "seo",
+      "live_url": "https://pagespeed.web.dev/analysis/https-umbrellagroupmusic-com/wniz39nfb8?form_factor=desktop",
+      "client_name": null,
+      "tech_stack": "PageSpeed Insights, Google Search Console, Ahrefs, Screaming Frog, Google Analytics"
+    },
+    "targetUrl": "https://umbrellagroupmusic.com",
+    "scraped": {
+      "success": false,
+      "status": 403
+    }
+  },
+  "80": {
+    "project": {
+      "id": 80,
+      "title": "NABVET SEO",
+      "category": "seo",
+      "live_url": "https://pagespeed.web.dev/analysis/https-nabvet-org/26rwrbjrn0?form_factor=desktop",
+      "client_name": null,
+      "tech_stack": "PageSpeed Insights, Google Search Console, Ahrefs, Screaming Frog, Google Analytics"
+    },
+    "targetUrl": "https://nabvet.org",
+    "scraped": {
+      "success": false,
+      "status": 403
+    }
+  },
+  "81": {
+    "project": {
+      "id": 81,
+      "title": "PM Gardens SEO",
+      "category": "seo",
+      "live_url": "https://pagespeed.web.dev/analysis/https-www-pmgardens-uk-com/wtngo6c7yq?form_factor=desktop",
+      "client_name": null,
+      "tech_stack": "PageSpeed Insights, Google Search Console, Ahrefs, Screaming Frog, Google Analytics"
+    },
+    "targetUrl": "https://www.pmgardens.uk.com",
+    "scraped": {
+      "success": false,
+      "error": "getaddrinfo ENOTFOUND www.pmgardens.uk.com"
+    }
+  },
+  "82": {
+    "project": {
+      "id": 82,
+      "title": "Pick - N - Time SEO",
+      "category": "seo",
+      "live_url": "https://pagespeed.web.dev/analysis/https-pickntime-com/do7tf86g8d?form_factor=desktop",
+      "client_name": null,
+      "tech_stack": "PageSpeed Insights, Google Search Console, Ahrefs, Screaming Frog, Google Analytics"
+    },
+    "targetUrl": "https://pickntime.com",
+    "scraped": {
+      "success": true,
+      "status": 200,
+      "title": "Site Offline",
+      "description": "",
+      "h1": [
+        "We are improving site with more products and services"
+      ],
+      "h2": [],
+      "tech": {
+        "isWP": true,
+        "isWoo": false,
+        "isElementor": false,
+        "isShopify": false,
+        "isReact": false
+      }
+    }
+  },
+  "83": {
+    "project": {
+      "id": 83,
+      "title": "Miter Mike SEO",
+      "category": "seo",
+      "live_url": "https://pagespeed.web.dev/analysis/https-mitermikeswoodshop-com/luu9sqbvql?form_factor=desktop",
+      "client_name": null,
+      "tech_stack": "PageSpeed Insights, Google Search Console, Ahrefs, Screaming Frog, Google Analytics"
+    },
+    "targetUrl": "https://mitermikeswoodshop.com",
+    "scraped": {
+      "success": true,
+      "status": 200,
+      "title": "Home - Miter Mike&#039;s Woodshop",
+      "description": "Explore Custom Woodworking solutions from Miter Mike’s Woodshop. Discover DIY tips and inspiration for your next project.",
+      "h1": [],
+      "h2": [
+        "Services",
+        "Our Products",
+        "Grumpy Before My Coffee",
+        "Baptism Cross 11.3 x 17.8",
+        "Personalized Pet Paw Ornament"
+      ],
+      "tech": {
+        "isWP": true,
+        "isWoo": true,
+        "isElementor": true,
+        "isShopify": false,
+        "isReact": false
+      }
+    }
+  },
+  "84": {
+    "project": {
+      "id": 84,
+      "title": "Aspire Freight SEO",
+      "category": "seo",
+      "live_url": "https://pagespeed.web.dev/analysis/https-aspirefreightlogistic-com/2y9jaz4qa6?form_factor=desktop",
+      "client_name": null,
+      "tech_stack": "PageSpeed Insights, Google Search Console, Ahrefs, Screaming Frog, Google Analytics"
+    },
+    "targetUrl": "https://aspirefreightlogistic.com",
+    "scraped": {
+      "success": false,
+      "error": "getaddrinfo ENOTFOUND aspirefreightlogistic.com"
+    }
+  },
+  "85": {
+    "project": {
+      "id": 85,
+      "title": "Vision Mortgage SEO",
+      "category": "seo",
+      "live_url": "https://pagespeed.web.dev/analysis/https-visionmortgagegroup-com/3wmj1ms3e1?form_factor=desktop",
+      "client_name": null,
+      "tech_stack": "PageSpeed Insights, Google Search Console, Ahrefs, Screaming Frog, Google Analytics"
+    },
+    "targetUrl": "https://visionmortgagegroup.com",
+    "scraped": {
+      "success": true,
+      "status": 200,
+      "title": "Vision Mortgage Group &#8211; Welcome to Vision Mortgage Group",
+      "description": "",
+      "h1": [
+        "See how much you can qualify for"
+      ],
+      "h2": [
+        "A Home Loan To Fit You",
+        "It’s Easier With Vision Mortgage Group",
+        "A Home Loan to Fit You",
+        "Ready To Begin?"
+      ],
+      "tech": {
+        "isWP": true,
+        "isWoo": false,
+        "isElementor": false,
+        "isShopify": false,
+        "isReact": false
+      }
+    }
+  },
+  "86": {
+    "project": {
+      "id": 86,
+      "title": "Matrix Mailbox SEO",
+      "category": "seo",
+      "live_url": "https://pagespeed.web.dev/analysis/https-www-matrixmailbox-com/71zgoht3qr?form_factor=desktop",
+      "client_name": null,
+      "tech_stack": "PageSpeed Insights, Google Search Console, Ahrefs, Screaming Frog, Google Analytics"
+    },
+    "targetUrl": "https://www.matrixmailbox.com",
+    "scraped": {
+      "success": true,
+      "status": 200,
+      "title": "Matrix Mailbox",
+      "description": "Matrix Mailbox is a virtual mailbox service — receive, scan, forward and manage your mail from anywhere in the world.",
+      "h1": [],
+      "h2": [],
+      "tech": {
+        "isWP": false,
+        "isWoo": false,
+        "isElementor": false,
+        "isShopify": false,
+        "isReact": false
+      }
+    }
+  },
+  "87": {
+    "project": {
+      "id": 87,
+      "title": "Web Wizard SEO",
+      "category": "seo",
+      "live_url": "https://pagespeed.web.dev/analysis/https-webincomewizard-com/9dpbkgo6ev?form_factor=desktop",
+      "client_name": null,
+      "tech_stack": "PageSpeed Insights, Google Search Console, Ahrefs, Screaming Frog, Google Analytics"
+    },
+    "targetUrl": "https://webincomewizard.com",
+    "scraped": {
+      "success": false,
+      "error": "getaddrinfo ENOTFOUND webincomewizard.com"
+    }
+  },
+  "88": {
+    "project": {
+      "id": 88,
+      "title": "Finah Dezinah SEO",
+      "category": "seo",
+      "live_url": "https://finahdezinah.com/",
+      "client_name": "Finah Dezinah",
+      "tech_stack": "PageSpeed Insights, Google Search Console, Ahrefs, Screaming Frog, Google Analytics"
+    },
+    "targetUrl": "https://finahdezinah.com/",
+    "scraped": {
+      "success": false,
+      "error": "getaddrinfo ENOTFOUND finahdezinah.com"
+    }
+  },
+  "89": {
+    "project": {
+      "id": 89,
+      "title": "Agentic Model",
+      "category": "app",
+      "live_url": "https://paulvictor.app.n8n.cloud/form/6c4c9b34-a473-4193-aff7-27b617bf25c4",
+      "client_name": null,
+      "tech_stack": "React, Node.js, Express, MongoDB"
+    },
+    "targetUrl": "https://paulvictor.app.n8n.cloud/form/6c4c9b34-a473-4193-aff7-27b617bf25c4",
+    "scraped": {
+      "success": false,
+      "status": 404
+    }
+  },
+  "90": {
+    "project": {
+      "id": 90,
+      "title": "Job Board Automation",
+      "category": "app",
+      "live_url": "https://swordadvisory.com/job-board",
+      "client_name": null,
+      "tech_stack": "React, Node.js, Express, MongoDB"
+    },
+    "targetUrl": "https://swordadvisory.com/job-board",
+    "scraped": {
+      "success": true,
+      "status": 200,
+      "title": "Remote Tech Sales Jobs | Free Job Board | SWORD Advisory",
+      "description": "Get free, instant access to the freshest remote tech sales job board, updated 24/7 with hundreds of open SDR, BDR, and AE roles.",
+      "h1": [
+        "Remote Tech Sales Jobs"
+      ],
+      "h2": [],
+      "tech": {
+        "isWP": false,
+        "isWoo": false,
+        "isElementor": false,
+        "isShopify": false,
+        "isReact": true
+      }
+    }
+  },
+  "91": {
+    "project": {
+      "id": 91,
+      "title": "Wellfareway Consulting",
+      "category": "web",
+      "live_url": "https://wellfareway.com/",
+      "client_name": "Akua",
+      "tech_stack": "HTML, CSS, JavaScript, Responsive Design"
+    },
+    "targetUrl": "https://wellfareway.com/",
+    "scraped": {
+      "success": true,
+      "status": 200,
+      "title": "Wellfareway Consulting | Life Transition & Care Navigation Experts | Connecticut",
+      "description": "Professional life transition planning, eldercare consulting, and family care navigation in Connecticut. Expert guidance for aging parents, caregiving decisions, and end-of-life planning. Serving families across New England with compassion and expertise.",
+      "h1": [
+        "Empowering Life's Transitions"
+      ],
+      "h2": [
+        "Who We Serve",
+        "Our Services",
+        "Our Philosophy",
+        "Why Choose Wellfareway",
+        "Join Our Growing Team"
+      ],
+      "tech": {
+        "isWP": false,
+        "isWoo": false,
+        "isElementor": false,
+        "isShopify": false,
+        "isReact": false
+      }
+    }
+  },
+  "92": {
+    "project": {
+      "id": 92,
+      "title": "Wellfareway SEO",
+      "category": "seo",
+      "live_url": "https://pagespeed.web.dev/analysis/https-wellfareway-com/wr84j2va6z?form_factor=desktop",
+      "client_name": null,
+      "tech_stack": "PageSpeed Insights, Google Search Console, Ahrefs, Screaming Frog, Google Analytics"
+    },
+    "targetUrl": "https://wellfareway.com",
+    "scraped": {
+      "success": true,
+      "status": 200,
+      "title": "Wellfareway Consulting | Life Transition & Care Navigation Experts | Connecticut",
+      "description": "Professional life transition planning, eldercare consulting, and family care navigation in Connecticut. Expert guidance for aging parents, caregiving decisions, and end-of-life planning. Serving families across New England with compassion and expertise.",
+      "h1": [
+        "Empowering Life's Transitions"
+      ],
+      "h2": [
+        "Who We Serve",
+        "Our Services",
+        "Our Philosophy",
+        "Why Choose Wellfareway",
+        "Join Our Growing Team"
+      ],
+      "tech": {
+        "isWP": false,
+        "isWoo": false,
+        "isElementor": false,
+        "isShopify": false,
+        "isReact": false
+      }
+    }
+  },
+  "95": {
+    "project": {
+      "id": 95,
+      "title": "Mykonos Baby",
+      "category": "web",
+      "live_url": "https://mykonosbabyquip.com/",
+      "client_name": null,
+      "tech_stack": "HTML, CSS, JavaScript, Responsive Design"
+    },
+    "targetUrl": "https://mykonosbabyquip.com/",
+    "scraped": {
+      "success": true,
+      "status": 200,
+      "title": "Browser verification",
+      "description": "",
+      "h1": [],
+      "h2": [],
+      "tech": {
+        "isWP": false,
+        "isWoo": false,
+        "isElementor": false,
+        "isShopify": false,
+        "isReact": false
+      }
+    }
+  },
+  "96": {
+    "project": {
+      "id": 96,
+      "title": "Zubair Culture",
+      "category": "web",
+      "live_url": "https://zubairculture.com/",
+      "client_name": "Zubair Culture",
+      "tech_stack": "HTML, CSS, JavaScript, Responsive Design"
+    },
+    "targetUrl": "https://zubairculture.com/",
+    "scraped": {
+      "success": true,
+      "status": 200,
+      "title": "Your domain is expired",
+      "description": "",
+      "h1": [],
+      "h2": [],
+      "tech": {
+        "isWP": false,
+        "isWoo": false,
+        "isElementor": false,
+        "isShopify": false,
+        "isReact": false
+      }
+    }
+  },
+  "97": {
+    "project": {
+      "id": 97,
+      "title": "Legacy Path Africa",
+      "category": "web",
+      "live_url": "https://legacypathafrica.org/",
+      "client_name": "Joshua Awoniyi",
+      "tech_stack": "HTML, CSS, JavaScript, Responsive Design"
+    },
+    "targetUrl": "https://legacypathafrica.org/",
+    "scraped": {
+      "success": false,
+      "error": "getaddrinfo ENOTFOUND legacypathafrica.org"
+    }
+  },
+  "98": {
+    "project": {
+      "id": 98,
+      "title": "Elite Restoration",
+      "category": "web",
+      "live_url": "https://water.farrukh.xyz/",
+      "client_name": null,
+      "tech_stack": "HTML, CSS, JavaScript, Responsive Design"
+    },
+    "targetUrl": "https://water.farrukh.xyz/",
+    "scraped": {
+      "success": true,
+      "status": 200,
+      "title": "Farrukh",
+      "description": "Just another WordPress site",
+      "h1": [
+        "Farrukh"
+      ],
+      "h2": [
+        "Website is Under Development and It will be live Soon"
+      ],
+      "tech": {
+        "isWP": true,
+        "isWoo": false,
+        "isElementor": false,
+        "isShopify": false,
+        "isReact": false
+      }
+    }
+  },
+  "100": {
+    "project": {
+      "id": 100,
+      "title": "Victorious Little Ones",
+      "category": "web",
+      "live_url": "https://victoriouslittleones.com/",
+      "client_name": "Philip DJ",
+      "tech_stack": "HTML, CSS, JavaScript, Responsive Design"
+    },
+    "targetUrl": "https://victoriouslittleones.com/",
+    "scraped": {
+      "success": false,
+      "error": "getaddrinfo ENOTFOUND victoriouslittleones.com"
+    }
+  },
+  "102": {
+    "project": {
+      "id": 102,
+      "title": "Igbamidotun's  Portfolio",
+      "category": "web",
+      "live_url": "https://igbamidotun.site/",
+      "client_name": "Igbamidotun O",
+      "tech_stack": "Wordpress,CMS,Javascript,HTML,CSS,Elementor,Figma"
+    },
+    "targetUrl": "https://igbamidotun.site/",
+    "scraped": {
+      "success": true,
+      "status": 200,
+      "title": "Igbamidotun Omoyele &#8211; Virtual Assistant &amp; Customer Support",
+      "description": "",
+      "h1": [],
+      "h2": [
+        "Igbamidotun Omoyele",
+        "Virtual assistant &amp; customer operations specialist",
+        "A proactive Virtual Assistant and Customer Support Specialist dedicated to streamlining business operations and delivering exceptional client experiences.",
+        "Proactive &amp; Solution-Oriented",
+        "Clear &amp; Empathetic Communicator"
+      ],
+      "tech": {
+        "isWP": true,
+        "isWoo": true,
+        "isElementor": true,
+        "isShopify": false,
+        "isReact": false
+      }
+    }
+  },
+  "103": {
+    "project": {
+      "id": 103,
+      "title": "DFQ Club",
+      "category": "web",
+      "live_url": "https://dfqclub.com/",
+      "client_name": "Olatunde. B",
+      "tech_stack": "Wordpress,CMS,Javascript,HTML,CSS,Elementor,Figma"
+    },
+    "targetUrl": "https://dfqclub.com/",
+    "scraped": {
+      "success": true,
+      "status": 200,
+      "title": "D.F.Q &#8211; CLUB",
+      "description": "",
+      "h1": [
+        "Discipline Creates Distinction."
+      ],
+      "h2": [
+        "Connect",
+        "Email Us"
+      ],
+      "tech": {
+        "isWP": true,
+        "isWoo": true,
+        "isElementor": true,
+        "isShopify": false,
+        "isReact": false
+      }
+    }
+  },
+  "104": {
+    "project": {
+      "id": 104,
+      "title": "DFQ Club Portal",
+      "category": "app",
+      "live_url": "https://portal.dfqclub.com/",
+      "client_name": "Olatunde. B",
+      "tech_stack": "React,NodeJs,Javascript,HTML,CSS,Elementor,Figma,Wordpress,CMS"
+    },
+    "targetUrl": "https://portal.dfqclub.com/",
+    "scraped": {
+      "success": true,
+      "status": 200,
+      "title": "DFQ Club &#8211; Portal",
+      "description": "",
+      "h1": [],
+      "h2": [],
+      "tech": {
+        "isWP": true,
+        "isWoo": true,
+        "isElementor": true,
+        "isShopify": false,
+        "isReact": false
+      }
+    }
+  }
+}
