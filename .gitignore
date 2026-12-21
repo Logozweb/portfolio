@@ -10,8 +10,7 @@ node_modules/
 # Production build artifacts
 cpanel-deploy/
 cpanel-production-build.zip
-pauladisa-v2/dist/
-dist/
+/dist/
 
 # SQLite databases & temp files
 *.tmp

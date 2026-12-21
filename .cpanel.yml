@@ -1,0 +1,15 @@
+---
+deployment:
+  tasks:
+    - export DEPLOYPATH=/home/paulmyha/public_html/pauladisa.com
+    - /bin/mkdir -p $DEPLOYPATH/dist $DEPLOYPATH/server $DEPLOYPATH/tmp $DEPLOYPATH/assets/img
+    - /bin/cp server.js $DEPLOYPATH/
+    - /bin/cp package.json $DEPLOYPATH/
+    - /bin/cp package-lock.json $DEPLOYPATH/
+    - /bin/cp og-preview.jpg $DEPLOYPATH/
+    - /bin/cp robots.txt $DEPLOYPATH/
+    - /bin/cp -R server/. $DEPLOYPATH/server/
+    - /bin/cp -R pauladisa-v2/dist/. $DEPLOYPATH/dist/
+    - /bin/cp -Ru assets/. $DEPLOYPATH/assets/
+    - '[ -f $DEPLOYPATH/data.db ] || /bin/cp data.db $DEPLOYPATH/'
+    - /bin/touch $DEPLOYPATH/tmp/restart.txt
