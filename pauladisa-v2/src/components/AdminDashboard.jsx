@@ -5,7 +5,7 @@ import {
   IcPlus, IcEdit, IcTrash, IcX, IcCheck,
   IcArrowUp, IcArrowDown, IcArrowTop, IcArrowBottom,
   IcSearch, IcEye, IcTarget, IcCheckCircle, IcTrendingUp,
-  IcArrow, IcBriefcase, IcAward, IcZap, IcStar, IcWhatsApp
+  IcArrow, IcBriefcase, IcAward, IcZap, IcStar, IcWhatsApp, IcBot
 } from '../icons'
 import {
   ServicesManager,
@@ -923,6 +923,44 @@ function EditModal({ work, onClose, onSaved, toast }) {
 
 function Settings({ toast }) {
   const [loading, setLoading] = useState(false)
+  const [aiEnabled, setAiEnabled] = useState(true)
+  const [aiLoading, setAiLoading] = useState(true)
+  const [aiSaving, setAiSaving] = useState(false)
+
+  useEffect(() => {
+    fetch('/api/settings/ai-chat', { credentials: 'same-origin' })
+      .then(r => (r.ok ? r.json() : { enabled: true }))
+      .then(data => setAiEnabled(data.enabled !== false))
+      .catch(() => {})
+      .finally(() => setAiLoading(false))
+  }, [])
+
+  const handleToggleAi = async () => {
+    const next = !aiEnabled
+    setAiSaving(true)
+    try {
+      const res = await fetch('/api/settings/ai-chat', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        credentials: 'same-origin',
+        body: JSON.stringify({ enabled: next }),
+      })
+      const j = await res.json()
+      if (res.ok && j.ok) {
+        setAiEnabled(j.enabled)
+        toast.show(
+          j.enabled ? 'Paul AI chatbot enabled on portfolio!' : 'Paul AI chatbot disabled.',
+          'ok'
+        )
+      } else {
+        toast.show(j.error || 'Failed to update AI chatbot status', 'err')
+      }
+    } catch {
+      toast.show('Network error updating AI chatbot status', 'err')
+    } finally {
+      setAiSaving(false)
+    }
+  }
 
   const handle = async (e) => {
     e.preventDefault()
@@ -976,6 +1014,44 @@ function Settings({ toast }) {
           {loading ? 'Saving…' : <><IcCheck style={{ width: 14, height: 14 }} /> Save Credentials</>}
         </button>
       </form>
+
+      <div style={{ marginTop: 32, paddingTop: 24, borderTop: '1px solid var(--border)' }}>
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 16 }}>
+          <div>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 6 }}>
+              <IcBot style={{ width: 18, height: 18, color: 'var(--cyan)' }} />
+              <h3 style={{ fontSize: 16, fontWeight: 700, margin: 0, color: 'var(--text)' }}>
+                Paul AI Assistant Chatbot
+              </h3>
+              <span
+                style={{
+                  fontSize: 11,
+                  fontWeight: 600,
+                  padding: '2px 9px',
+                  borderRadius: 999,
+                  background: aiEnabled ? 'rgba(34, 211, 238, 0.14)' : 'rgba(239, 68, 68, 0.14)',
+                  color: aiEnabled ? 'var(--cyan)' : '#ef4444',
+                  border: `1px solid ${aiEnabled ? 'rgba(34, 211, 238, 0.35)' : 'rgba(239, 68, 68, 0.35)'}`
+                }}
+              >
+                {aiLoading ? 'Loading…' : aiEnabled ? '● Enabled' : '● Disabled'}
+              </span>
+            </div>
+            <p style={{ fontSize: 13, color: 'var(--text-3)', margin: 0, lineHeight: 1.5, maxWidth: 560 }}>
+              Show or hide the floating Paul AI portfolio assistant widget on the live website and control access to the chat API.
+            </p>
+          </div>
+          <button
+            type="button"
+            className={`btn btn-sm ${aiEnabled ? 'btn-ghost' : 'btn-primary'}`}
+            style={aiEnabled ? { borderColor: '#ef4444', color: '#ef4444' } : {}}
+            disabled={aiLoading || aiSaving}
+            onClick={handleToggleAi}
+          >
+            {aiSaving ? 'Updating…' : aiEnabled ? 'Disable Paul AI Bot' : 'Enable Paul AI Bot'}
+          </button>
+        </div>
+      </div>
 
       <div style={{ marginTop: 32, paddingTop: 24, borderTop: '1px solid var(--border)' }}>
         <h3 style={{ fontSize: 16, fontWeight: 700, margin: '0 0 6px 0', color: 'var(--text)' }}>

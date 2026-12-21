@@ -30,6 +30,7 @@ export default function App() {
   const [authed, setAuthed] = useState(false)
   const [loading, setLoading] = useState(isAdminPath)
   const [preloaderActive, setPreloaderActive] = useState(!isAdminPath)
+  const [aiChatEnabled, setAiChatEnabled] = useState(false)
   const [activeProjectId, setActiveProjectId] = useState(() => {
     const m = window.location.pathname.match(/^\/(?:project|work)\/(\d+)/)
     return m ? Number(m[1]) : null
@@ -65,6 +66,15 @@ export default function App() {
     }
     checkAuth()
   }, [path, isAdminPath])
+
+  // Load public feature flags (e.g., Paul AI chatbot enabled/disabled)
+  useEffect(() => {
+    if (isAdminPath) return
+    fetch('/api/settings/public')
+      .then(r => (r.ok ? r.json() : { aiChatEnabled: true }))
+      .then(data => setAiChatEnabled(data.aiChatEnabled !== false))
+      .catch(() => setAiChatEnabled(true))
+  }, [isAdminPath])
 
   // Real-time visitor presence detection & WhatsApp notification beacon
   useEffect(() => {
@@ -149,7 +159,9 @@ export default function App() {
       </div>
 
       {/* Floating Interactive AI Portfolio Assistant */}
-      <AIAssistant onOpenProject={(id) => setActiveProjectId(id)} />
+      {aiChatEnabled && (
+        <AIAssistant onOpenProject={(id) => setActiveProjectId(id)} />
+      )}
     </>
   )
 }

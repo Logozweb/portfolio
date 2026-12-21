@@ -240,6 +240,7 @@ const initDB = async () => {
       db.run("INSERT OR IGNORE INTO settings (key, value) VALUES ('whatsapp_provider', 'callmebot')");
       db.run("INSERT OR IGNORE INTO settings (key, value) VALUES ('whatsapp_apikey', '')");
     }
+    db.run("INSERT OR IGNORE INTO settings (key, value) VALUES ('ai_chat_enabled', '1')");
   } catch (e) {
     console.error('Settings initialization notice:', e.message);
   }
@@ -896,9 +897,45 @@ app.post('/api/visitor-logs/clear', requireAuth, (req, res) => {
   }
 });
 
+// Public Site Settings (for frontend feature flags)
+app.get('/api/settings/public', (req, res) => {
+  try {
+    const aiChatEnabled = getSetting(db, 'ai_chat_enabled', '1') !== '0';
+    res.json({ aiChatEnabled });
+  } catch (err) {
+    res.json({ aiChatEnabled: true });
+  }
+});
+
+// Admin: Get AI Chat Toggle Status
+app.get('/api/settings/ai-chat', requireAuth, (req, res) => {
+  try {
+    const enabled = getSetting(db, 'ai_chat_enabled', '1') !== '0';
+    res.json({ enabled });
+  } catch (err) {
+    res.status(500).json({ error: 'Failed to read AI chat setting' });
+  }
+});
+
+// Admin: Toggle AI Chat Bot
+app.post('/api/settings/ai-chat', requireAuth, (req, res) => {
+  try {
+    const { enabled } = req.body || {};
+    const val = enabled ? '1' : '0';
+    setSetting(db, 'ai_chat_enabled', val);
+    saveDB();
+    res.json({ ok: true, enabled: val === '1' });
+  } catch (err) {
+    res.status(500).json({ error: 'Failed to update AI chat setting' });
+  }
+});
+
 // AI Assistant Chat API
 app.post('/api/chat', async (req, res) => {
   try {
+    if (getSetting(db, 'ai_chat_enabled', '1') === '0') {
+      return res.status(403).json({ error: 'Paul AI assistant is currently disabled.' });
+    }
     const { message, history } = req.body || {};
     if (!message || typeof message !== 'string') {
       return res.status(400).json({ error: 'Message is required' });
