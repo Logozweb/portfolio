@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react'
 import Magnetic from './Magnetic'
-import { IcChevL, IcChevR } from '../icons'
+import { IcChevL, IcChevR, IcArrowDown } from '../icons'
 
 const DEFAULT_EXPERIENCES = [
   {
@@ -76,7 +76,7 @@ const DEFAULT_EDUCATION = [
 
 const ITEMS_PER_PAGE = 4
 
-export default function Resume() {
+export default function Resume({ cvDownloadEnabled = true }) {
   const [experiences, setExperiences] = useState(DEFAULT_EXPERIENCES)
   const [certifications, setCertifications] = useState(DEFAULT_CERTIFICATIONS)
   const [education, setEducation] = useState(DEFAULT_EDUCATION)
@@ -119,8 +119,19 @@ export default function Resume() {
             <h2 className="ds-section-title">Experience & History</h2>
           </div>
 
-          <div className="ds-pagination-meta">
+          <div className="ds-pagination-meta" style={{ display: 'flex', alignItems: 'center', gap: 14, flexWrap: 'wrap' }}>
             <span>Showing {page * ITEMS_PER_PAGE + 1}–{Math.min((page + 1) * ITEMS_PER_PAGE, experiences.length)} of {experiences.length} positions</span>
+            {cvDownloadEnabled && (
+              <a
+                href="/api/resume/download"
+                download="Paul-Adisa-CV.pdf"
+                className="ds-copy-pill"
+                style={{ textDecoration: 'none', padding: '7px 14px', fontSize: 13 }}
+              >
+                <IcArrowDown style={{ width: 14, height: 14 }} />
+                <span>Download CV (PDF)</span>
+              </a>
+            )}
           </div>
         </div>
 

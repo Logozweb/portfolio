@@ -1,5 +1,5 @@
 import { useState, useEffect, lazy, Suspense } from 'react'
-import { useScrollSpy, useScrollReveal } from './hooks'
+import { useScrollSpy, useScrollReveal, resolveSystemTheme } from './hooks'
 import { useLenis } from './hooks/useLenis'
 import Navbar from './components/Navbar'
 import Hero from './components/Hero'
@@ -19,19 +19,42 @@ const AdminDashboard = lazy(() => import('./components/AdminDashboard'))
 
 const SECTIONS = ['home', 'about', 'resume', 'services', 'works', 'testimonials', 'contact']
 
-export default function App() {
-  // Activate luxury smooth inertia scroll & editorial scroll reveals
-  useLenis()
-  useScrollReveal()
+const DEFAULT_SITE_SETTINGS = {
+  aiChatEnabled: false,
+  worksDefaultView: 'list',
+  worksDefaultCategory: 'all',
+  worksPerPage: 8,
+  availabilityStatus: 'open_fulltime',
+  availabilityNote: 'Available immediately • Remote / Relocation',
+  cvDownloadEnabled: true,
+  cvFilePath: '/Paul Adisa.pdf',
+  defaultTheme: 'dark',
+  preloaderMode: 'on',
+  smoothScrollEnabled: true,
+  visibleSections: {
+    about: true,
+    resume: true,
+    services: true,
+    works: true,
+    testimonials: true,
+    contact: true,
+  },
+  maintenanceMode: false,
+  maintenanceMessage: 'Portfolio is currently undergoing scheduled updates. Please check back shortly or reach out via hello@pauladisa.com.',
+}
 
+export default function App() {
   const path = window.location.pathname
   const isAdminPath = path.startsWith(ADMIN_PATH) || path.includes(ADMIN_PATH)
   const [page, setPage] = useState(isAdminPath ? 'admin-login' : 'public')
   const [authed, setAuthed] = useState(false)
   const [loading, setLoading] = useState(isAdminPath)
   const [preloaderActive, setPreloaderActive] = useState(!isAdminPath)
-  const [aiChatEnabled, setAiChatEnabled] = useState(false)
-  const [worksDefaultView, setWorksDefaultView] = useState('list')
+  const [siteSettings, setSiteSettings] = useState(DEFAULT_SITE_SETTINGS)
+
+  // Activate luxury smooth inertia scroll & editorial scroll reveals
+  useLenis(siteSettings.smoothScrollEnabled)
+  useScrollReveal()
   const [activeProjectId, setActiveProjectId] = useState(() => {
     const m = window.location.pathname.match(/^\/(?:project|work)\/(\d+)/)
     return m ? Number(m[1]) : null
@@ -68,18 +91,31 @@ export default function App() {
     checkAuth()
   }, [path, isAdminPath])
 
-  // Load public feature flags (e.g., Paul AI chatbot enabled/disabled)
+  // Load public site settings (availability, CV, display defaults, visitor UX, maintenance mode)
   useEffect(() => {
     if (isAdminPath) return
     fetch('/api/settings/public')
-      .then(r => (r.ok ? r.json() : { aiChatEnabled: true, worksDefaultView: 'list' }))
+      .then(r => (r.ok ? r.json() : null))
       .then(data => {
-        setAiChatEnabled(data.aiChatEnabled !== false)
-        setWorksDefaultView(data.worksDefaultView === 'grid' ? 'grid' : 'list')
+        if (!data) return
+        setSiteSettings(prev => ({
+          ...prev,
+          ...data,
+          visibleSections: { ...prev.visibleSections, ...(data.visibleSections || {}) },
+        }))
+        if (data.preloaderMode === 'off') {
+          setPreloaderActive(false)
+        }
+        // Apply admin default theme only if visitor has not manually toggled theme
+        if (!localStorage.getItem('pa-theme-user') && data.defaultTheme) {
+          const resolved = resolveSystemTheme(data.defaultTheme)
+          document.documentElement.setAttribute('data-theme', resolved)
+          document.body.setAttribute('data-theme', resolved)
+          localStorage.setItem('pa-theme', resolved)
+        }
       })
       .catch(() => {
-        setAiChatEnabled(true)
-        setWorksDefaultView('list')
+        setSiteSettings(prev => ({ ...prev, aiChatEnabled: true }))
       })
   }, [isAdminPath])
 
@@ -139,11 +175,64 @@ export default function App() {
     )
   }
 
+  if (siteSettings.maintenanceMode && !isAdminPath) {
+    return (
+      <div style={{
+        minHeight: '100vh',
+        display: 'grid',
+        placeItems: 'center',
+        padding: 24,
+        background: 'var(--bg)',
+        color: 'var(--text)',
+        textAlign: 'center',
+      }}>
+        <div style={{
+          maxWidth: 540,
+          padding: '40px 32px',
+          borderRadius: 20,
+          border: '1px solid var(--border)',
+          background: 'rgba(255,255,255,0.03)',
+          boxShadow: '0 24px 64px rgba(0,0,0,0.35)'
+        }}>
+          <div style={{
+            display: 'inline-flex',
+            alignItems: 'center',
+            gap: 8,
+            padding: '6px 14px',
+            borderRadius: 999,
+            background: 'rgba(34, 211, 238, 0.12)',
+            color: 'var(--cyan)',
+            fontSize: 12,
+            fontWeight: 600,
+            marginBottom: 18
+          }}>
+            <span style={{ width: 8, height: 8, borderRadius: '50%', background: 'var(--cyan)' }} />
+            Updating Portfolio
+          </div>
+          <h1 style={{ fontSize: 28, fontWeight: 700, margin: '0 0 12px 0' }}>Paul Adisa</h1>
+          <p style={{ fontSize: 15, lineHeight: 1.7, color: 'var(--text-2)', margin: '0 0 24px 0' }}>
+            {siteSettings.maintenanceMessage || DEFAULT_SITE_SETTINGS.maintenanceMessage}
+          </p>
+          <div style={{ display: 'flex', justifyContent: 'center', gap: 12, flexWrap: 'wrap' }}>
+            <a href="mailto:hello@pauladisa.com" className="btn btn-primary btn-sm" style={{ textDecoration: 'none' }}>
+              Email hello@pauladisa.com
+            </a>
+            {siteSettings.cvDownloadEnabled && (
+              <a href="/api/resume/download" download="Paul-Adisa-CV.pdf" className="btn btn-ghost btn-sm" style={{ textDecoration: 'none' }}>
+                Download CV (PDF)
+              </a>
+            )}
+          </div>
+        </div>
+      </div>
+    )
+  }
+
   return (
     <>
       {/* Dennis Snellenberg Multilingual Curve Preloader */}
-      {preloaderActive && (
-        <Preloader onComplete={() => setPreloaderActive(false)} />
+      {preloaderActive && siteSettings.preloaderMode !== 'off' && (
+        <Preloader mode={siteSettings.preloaderMode} onComplete={() => setPreloaderActive(false)} />
       )}
 
       {/* Fluid Magnetic Cursor */}
@@ -151,23 +240,33 @@ export default function App() {
 
       <Navbar active={activeSection} />
       <div className="page">
-        <Hero />
+        <Hero
+          availabilityStatus={siteSettings.availabilityStatus}
+          availabilityNote={siteSettings.availabilityNote}
+          cvDownloadEnabled={siteSettings.cvDownloadEnabled}
+        />
         <Suspense fallback={pageFallback}>
-          <About />
-          <Resume />
-          <Services />
-          <Works
-            activeProjectId={activeProjectId}
-            onProjectClosed={() => setActiveProjectId(null)}
-            defaultViewMode={worksDefaultView}
-          />
-          <Testimonials />
-          <Contact />
+          {siteSettings.visibleSections.about !== false && <About />}
+          {siteSettings.visibleSections.resume !== false && (
+            <Resume cvDownloadEnabled={siteSettings.cvDownloadEnabled} />
+          )}
+          {siteSettings.visibleSections.services !== false && <Services />}
+          {siteSettings.visibleSections.works !== false && (
+            <Works
+              activeProjectId={activeProjectId}
+              onProjectClosed={() => setActiveProjectId(null)}
+              defaultViewMode={siteSettings.worksDefaultView}
+              defaultCategory={siteSettings.worksDefaultCategory}
+              projectsPerPage={siteSettings.worksPerPage}
+            />
+          )}
+          {siteSettings.visibleSections.testimonials !== false && <Testimonials />}
+          {siteSettings.visibleSections.contact !== false && <Contact />}
         </Suspense>
       </div>
 
       {/* Floating Interactive AI Portfolio Assistant */}
-      {aiChatEnabled && (
+      {siteSettings.aiChatEnabled && (
         <AIAssistant onOpenProject={(id) => setActiveProjectId(id)} />
       )}
     </>

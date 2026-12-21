@@ -19,21 +19,36 @@ function getSortValue(item) {
   return Number.isFinite(parsed) ? parsed : Number.MAX_SAFE_INTEGER
 }
 
-export default function Works({ activeProjectId, onProjectClosed, defaultViewMode = 'list' }) {
+export default function Works({
+  activeProjectId,
+  onProjectClosed,
+  defaultViewMode = 'list',
+  defaultCategory = 'all',
+  projectsPerPage = 8,
+}) {
+  const perPage = [6, 8, 12].includes(Number(projectsPerPage)) ? Number(projectsPerPage) : 8
   const [all, setAll] = useState(null)
-  const [filter, setFilter] = useState('all')
+  const [filter, setFilter] = useState(['all', 'web', 'app', 'seo', 'mobile'].includes(defaultCategory) ? defaultCategory : 'all')
   const [currentPage, setCurrentPage] = useState(0)
   const [selectedProject, setSelectedProject] = useState(null)
   const [activeHoverProject, setActiveHoverProject] = useState(null)
   const [isHoveringList, setIsHoveringList] = useState(false)
   const [viewMode, setViewMode] = useState(defaultViewMode === 'grid' ? 'grid' : 'list') // 'list' or 'grid'
   const userToggledViewRef = useRef(false)
+  const userToggledCatRef = useRef(false)
 
   useEffect(() => {
     if (!userToggledViewRef.current && (defaultViewMode === 'list' || defaultViewMode === 'grid')) {
       setViewMode(defaultViewMode)
     }
   }, [defaultViewMode])
+
+  useEffect(() => {
+    if (!userToggledCatRef.current && ['all', 'web', 'app', 'seo', 'mobile'].includes(defaultCategory)) {
+      setFilter(defaultCategory)
+      setCurrentPage(0)
+    }
+  }, [defaultCategory])
 
   // Cursor following floating preview modal
   const cursorRef = useRef(null)
@@ -159,38 +174,39 @@ export default function Works({ activeProjectId, onProjectClosed, defaultViewMod
 
   // Reset page when category changes
   const handleFilterChange = (val) => {
+    userToggledCatRef.current = true
     setFilter(val)
     setCurrentPage(0)
   }
 
-  // Pagination calculation: 10 on the first page of 'all' tab; 8 per page for subsequent pages & category tabs
+  // Pagination calculation: 10 on the first page of 'all' tab; perPage for subsequent pages & category tabs
   const totalPages = useMemo(() => {
     if (filter === 'all') {
       if (filtered.length <= 10) return 1
-      return 1 + Math.ceil((filtered.length - 10) / PROJECTS_PER_PAGE)
+      return 1 + Math.ceil((filtered.length - 10) / perPage)
     }
-    return Math.max(1, Math.ceil(filtered.length / PROJECTS_PER_PAGE))
-  }, [filter, filtered.length])
+    return Math.max(1, Math.ceil(filtered.length / perPage))
+  }, [filter, filtered.length, perPage])
 
   const paginatedProjects = useMemo(() => {
     if (filter === 'all') {
       if (currentPage === 0) {
         return filtered.slice(0, 10)
       }
-      const start = 10 + (currentPage - 1) * PROJECTS_PER_PAGE
-      return filtered.slice(start, start + PROJECTS_PER_PAGE)
+      const start = 10 + (currentPage - 1) * perPage
+      return filtered.slice(start, start + perPage)
     }
-    const start = currentPage * PROJECTS_PER_PAGE
-    return filtered.slice(start, start + PROJECTS_PER_PAGE)
-  }, [filter, filtered, currentPage])
+    const start = currentPage * perPage
+    return filtered.slice(start, start + perPage)
+  }, [filter, filtered, currentPage, perPage])
 
   const showingStart = filter === 'all'
-    ? (currentPage === 0 ? (filtered.length > 0 ? 1 : 0) : 10 + (currentPage - 1) * PROJECTS_PER_PAGE + 1)
-    : (filtered.length > 0 ? currentPage * PROJECTS_PER_PAGE + 1 : 0)
+    ? (currentPage === 0 ? (filtered.length > 0 ? 1 : 0) : 10 + (currentPage - 1) * perPage + 1)
+    : (filtered.length > 0 ? currentPage * perPage + 1 : 0)
 
   const showingEnd = filter === 'all'
-    ? (currentPage === 0 ? Math.min(10, filtered.length) : Math.min(10 + currentPage * PROJECTS_PER_PAGE, filtered.length))
-    : Math.min((currentPage + 1) * PROJECTS_PER_PAGE, filtered.length)
+    ? (currentPage === 0 ? Math.min(10, filtered.length) : Math.min(10 + currentPage * perPage, filtered.length))
+    : Math.min((currentPage + 1) * perPage, filtered.length)
 
   const handlePageChange = (newPage) => {
     setCurrentPage(newPage)

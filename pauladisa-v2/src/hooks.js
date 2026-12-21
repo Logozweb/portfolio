@@ -1,16 +1,27 @@
 import { useState, useEffect, useRef, useCallback } from 'react'
 
 /* ── useTheme ───────────────────────────────── */
+export function resolveSystemTheme(mode) {
+  if (mode === 'light' || mode === 'dark') return mode
+  if (typeof window !== 'undefined' && window.matchMedia) {
+    return window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'
+  }
+  return 'dark'
+}
+
 export function useTheme() {
   const [theme, setTheme] = useState(() => localStorage.getItem('pa-theme') || 'dark')
   useEffect(() => {
     const val = theme === 'light' ? 'light' : 'dark'
     document.documentElement.setAttribute('data-theme', val)
     document.body.setAttribute('data-theme', val)
-    localStorage.setItem('pa-theme', theme)
+    localStorage.setItem('pa-theme', val)
   }, [theme])
-  const toggle = useCallback(() => setTheme(t => t === 'dark' ? 'light' : 'dark'), [])
-  return { theme, toggle }
+  const toggle = useCallback(() => {
+    localStorage.setItem('pa-theme-user', '1')
+    setTheme(t => (t === 'dark' ? 'light' : 'dark'))
+  }, [])
+  return { theme, toggle, setTheme }
 }
 
 /* ── useScrollSpy ───────────────────────────── */

@@ -13,12 +13,20 @@ const WORDS = [
   'Welcome'
 ]
 
-export default function Preloader({ onComplete }) {
+export default function Preloader({ onComplete, mode = 'on' }) {
+  const words = mode === 'fast' ? ['Hello', 'Welcome'] : WORDS
   const [index, setIndex] = useState(0)
   const [dimension, setDimension] = useState({ width: 0, height: 0 })
   const [exiting, setExiting] = useState(false)
-  const [done, setDone] = useState(false)
+  const [done, setDone] = useState(mode === 'off')
   const pathRef = useRef(null)
+
+  useEffect(() => {
+    if (mode === 'off') {
+      setDone(true)
+      if (onComplete) onComplete()
+    }
+  }, [mode, onComplete])
 
   // Track window dimensions for the SVG curve
   useEffect(() => {
@@ -35,24 +43,25 @@ export default function Preloader({ onComplete }) {
 
   // Words cycling animation with comfortable reading speed for mobile & desktop
   useEffect(() => {
-    if (index >= WORDS.length - 1) {
+    if (mode === 'off') return
+    if (index >= words.length - 1) {
       // Allow user to comfortably view final word ("Welcome") before exit curve
       const timeout = setTimeout(() => {
         setExiting(true)
-      }, 600)
+      }, mode === 'fast' ? 220 : 600)
       return () => clearTimeout(timeout)
     }
 
     // Give first Yoruba greeting ("Bawo ni o") 0.8s (800ms) as requested,
     // and subsequent greetings retain their 300ms speed
-    const duration = index === 0 ? 800 : 300
+    const duration = mode === 'fast' ? 180 : (index === 0 ? 800 : 300)
 
     const interval = setTimeout(() => {
       setIndex(prev => prev + 1)
     }, duration)
 
     return () => clearTimeout(interval)
-  }, [index])
+  }, [index, mode, words.length])
 
   // Animate SVG curve when exiting
   useEffect(() => {
@@ -60,7 +69,7 @@ export default function Preloader({ onComplete }) {
 
     const { width, height } = dimension
     const startTime = performance.now()
-    const duration = 800 // 800ms exit transition
+    const duration = mode === 'fast' ? 420 : 800 // exit transition
 
     let animId
     const step = (now) => {
@@ -90,7 +99,7 @@ export default function Preloader({ onComplete }) {
 
     animId = requestAnimationFrame(step)
     return () => cancelAnimationFrame(animId)
-  }, [exiting, dimension, onComplete])
+  }, [exiting, dimension, onComplete, mode])
 
   if (done) return null
 

@@ -4,7 +4,17 @@ import Magnetic from './Magnetic'
 import Globe3D from './Globe3D'
 import { IcArrow, IcCopy, IcCheck, IcArrowDown } from '../icons'
 
-export default function Hero() {
+const AVAILABILITY_LABELS = {
+  open_fulltime: { label: 'Open to Full-Time Roles', color: '#22c55e' },
+  available_freelance: { label: 'Available for Freelance / Contract', color: '#22d3ee' },
+  limited: { label: 'Booked / Limited Availability', color: '#f59e0b' },
+}
+
+export default function Hero({
+  availabilityStatus = 'open_fulltime',
+  availabilityNote = 'Available immediately • Remote / Relocation',
+  cvDownloadEnabled = true,
+}) {
   const [lagosTime, setLagosTime] = useState('')
   const [copied, setCopied] = useState(false)
   const [scrollY, setScrollY] = useState(0)
@@ -136,6 +146,36 @@ export default function Hero() {
 
         {/* Center Quick Magnetic Pill Actions */}
         <div className="ds-flank-actions">
+          {availabilityStatus !== 'hidden' && AVAILABILITY_LABELS[availabilityStatus] && (
+            <a
+              href="#contact"
+              onClick={scrollToContact}
+              className="ds-copy-pill"
+              title={availabilityNote || AVAILABILITY_LABELS[availabilityStatus].label}
+              style={{
+                borderColor: `${AVAILABILITY_LABELS[availabilityStatus].color}55`,
+                background: `${AVAILABILITY_LABELS[availabilityStatus].color}14`,
+                textDecoration: 'none',
+                gap: 8
+              }}
+            >
+              <span
+                style={{
+                  width: 8,
+                  height: 8,
+                  borderRadius: '50%',
+                  background: AVAILABILITY_LABELS[availabilityStatus].color,
+                  boxShadow: `0 0 8px ${AVAILABILITY_LABELS[availabilityStatus].color}`,
+                  flexShrink: 0
+                }}
+              />
+              <span>
+                <strong>{AVAILABILITY_LABELS[availabilityStatus].label}</strong>
+                {availabilityNote ? ` · ${availabilityNote}` : ''}
+              </span>
+            </a>
+          )}
+
           <Magnetic strength={0.35}>
             <button
               className={`ds-copy-pill ${copied ? 'copied' : ''}`}
@@ -146,6 +186,21 @@ export default function Hero() {
               <span>{copied ? 'Copied!' : 'hello@pauladisa.com'}</span>
             </button>
           </Magnetic>
+
+          {cvDownloadEnabled && (
+            <Magnetic strength={0.35}>
+              <a
+                href="/api/resume/download"
+                className="ds-copy-pill"
+                download="Paul-Adisa-CV.pdf"
+                title="Download Paul Adisa CV (PDF)"
+                style={{ textDecoration: 'none' }}
+              >
+                <IcArrowDown />
+                <span>Download CV</span>
+              </a>
+            </Magnetic>
+          )}
 
           <Magnetic strength={0.35}>
             <a href="#works" className="ds-works-pill" onClick={scrollToWorks}>

@@ -14,6 +14,7 @@ import {
   TestimonialsManager
 } from './AdminEntities'
 import WhatsAppAlertsManager from './WhatsAppAlertsManager'
+import SiteSettingsManager from './SiteSettingsManager'
 
 function Toast({ toast }) {
   if (!toast) return null
@@ -1361,11 +1362,11 @@ export default function AdminDashboard({ onLogout }) {
           <>
             <div className="admin-topbar">
               <div>
-                <h1>Account Settings</h1>
-                <p>Update your admin credentials securely.</p>
+                <h1>Portfolio &amp; Site Settings</h1>
+                <p>Manage recruiter hiring status, CV uploads, portfolio defaults, visitor experience, and account security.</p>
               </div>
             </div>
-            <Settings toast={toast} />
+            <SiteSettingsManager toast={toast} />
           </>
         )}
       </main>

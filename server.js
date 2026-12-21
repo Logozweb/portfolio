@@ -242,6 +242,18 @@ const initDB = async () => {
     }
     db.run("INSERT OR IGNORE INTO settings (key, value) VALUES ('ai_chat_enabled', '1')");
     db.run("INSERT OR IGNORE INTO settings (key, value) VALUES ('works_default_view', 'list')");
+    db.run("INSERT OR IGNORE INTO settings (key, value) VALUES ('works_default_category', 'all')");
+    db.run("INSERT OR IGNORE INTO settings (key, value) VALUES ('works_per_page', '8')");
+    db.run("INSERT OR IGNORE INTO settings (key, value) VALUES ('availability_status', 'open_fulltime')");
+    db.run("INSERT OR IGNORE INTO settings (key, value) VALUES ('availability_note', 'Available immediately • Remote / Relocation')");
+    db.run("INSERT OR IGNORE INTO settings (key, value) VALUES ('cv_download_enabled', '1')");
+    db.run("INSERT OR IGNORE INTO settings (key, value) VALUES ('cv_file_path', '/Paul Adisa.pdf')");
+    db.run("INSERT OR IGNORE INTO settings (key, value) VALUES ('default_theme', 'dark')");
+    db.run("INSERT OR IGNORE INTO settings (key, value) VALUES ('preloader_mode', 'on')");
+    db.run("INSERT OR IGNORE INTO settings (key, value) VALUES ('smooth_scroll_enabled', '1')");
+    db.run(`INSERT OR IGNORE INTO settings (key, value) VALUES ('visible_sections', '{"about":true,"resume":true,"services":true,"works":true,"testimonials":true,"contact":true}')`);
+    db.run("INSERT OR IGNORE INTO settings (key, value) VALUES ('maintenance_mode', '0')");
+    db.run("INSERT OR IGNORE INTO settings (key, value) VALUES ('maintenance_message', 'Portfolio is currently undergoing scheduled updates. Please check back shortly or reach out via hello@pauladisa.com.')");
   } catch (e) {
     console.error('Settings initialization notice:', e.message);
   }
@@ -898,15 +910,183 @@ app.post('/api/visitor-logs/clear', requireAuth, (req, res) => {
   }
 });
 
+const resumeStorage = multer.diskStorage({
+  destination: (_req, _file, cb) => {
+    try {
+      const dest = path.join(ROOT, 'assets', 'resume');
+      if (!fs.existsSync(dest)) fs.mkdirSync(dest, { recursive: true });
+      cb(null, dest);
+    } catch (err) {
+      cb(err);
+    }
+  },
+  filename: (_req, _file, cb) => {
+    cb(null, 'Paul-Adisa-CV.pdf');
+  }
+});
+
+const uploadPdf = multer({
+  storage: resumeStorage,
+  limits: { fileSize: 15 * 1024 * 1024 },
+  fileFilter: (_req, file, cb) => {
+    if (file.mimetype === 'application/pdf' || file.originalname.toLowerCase().endsWith('.pdf')) {
+      cb(null, true);
+    } else {
+      cb(new Error('Only PDF files are allowed'));
+    }
+  }
+});
+
+const DEFAULT_VISIBLE_SECTIONS = {
+  about: true,
+  resume: true,
+  services: true,
+  works: true,
+  testimonials: true,
+  contact: true
+};
+
+function getSiteSettings(database) {
+  let visibleSections = { ...DEFAULT_VISIBLE_SECTIONS };
+  try {
+    const rawSec = getSetting(database, 'visible_sections', '');
+    if (rawSec) {
+      visibleSections = { ...DEFAULT_VISIBLE_SECTIONS, ...JSON.parse(rawSec) };
+    }
+  } catch {}
+
+  const rawView = getSetting(database, 'works_default_view', 'list');
+  const rawCat = getSetting(database, 'works_default_category', 'all');
+  const rawPerPage = parseInt(getSetting(database, 'works_per_page', '8'), 10);
+  const rawAvail = getSetting(database, 'availability_status', 'open_fulltime');
+  const rawTheme = getSetting(database, 'default_theme', 'dark');
+  const rawPreloader = getSetting(database, 'preloader_mode', 'on');
+
+  return {
+    aiChatEnabled: getSetting(database, 'ai_chat_enabled', '1') !== '0',
+    worksDefaultView: rawView === 'grid' ? 'grid' : 'list',
+    worksDefaultCategory: ['all', 'web', 'app', 'seo', 'mobile'].includes(rawCat) ? rawCat : 'all',
+    worksPerPage: [6, 8, 12].includes(rawPerPage) ? rawPerPage : 8,
+    availabilityStatus: ['open_fulltime', 'available_freelance', 'limited', 'hidden'].includes(rawAvail) ? rawAvail : 'open_fulltime',
+    availabilityNote: getSetting(database, 'availability_note', 'Available immediately • Remote / Relocation'),
+    cvDownloadEnabled: getSetting(database, 'cv_download_enabled', '1') !== '0',
+    cvFilePath: getSetting(database, 'cv_file_path', '/Paul Adisa.pdf'),
+    defaultTheme: ['dark', 'light', 'system'].includes(rawTheme) ? rawTheme : 'dark',
+    preloaderMode: ['on', 'fast', 'off'].includes(rawPreloader) ? rawPreloader : 'on',
+    smoothScrollEnabled: getSetting(database, 'smooth_scroll_enabled', '1') !== '0',
+    visibleSections,
+    maintenanceMode: getSetting(database, 'maintenance_mode', '0') === '1',
+    maintenanceMessage: getSetting(database, 'maintenance_message', 'Portfolio is currently undergoing scheduled updates. Please check back shortly or reach out via hello@pauladisa.com.')
+  };
+}
+
 // Public Site Settings (for frontend feature flags)
 app.get('/api/settings/public', (req, res) => {
   try {
-    const aiChatEnabled = getSetting(db, 'ai_chat_enabled', '1') !== '0';
-    const rawView = getSetting(db, 'works_default_view', 'list');
-    const worksDefaultView = rawView === 'grid' ? 'grid' : 'list';
-    res.json({ aiChatEnabled, worksDefaultView });
+    res.json(getSiteSettings(db));
   } catch (err) {
-    res.json({ aiChatEnabled: true, worksDefaultView: 'list' });
+    res.json({
+      aiChatEnabled: true,
+      worksDefaultView: 'list',
+      worksDefaultCategory: 'all',
+      worksPerPage: 8,
+      availabilityStatus: 'open_fulltime',
+      availabilityNote: 'Available immediately • Remote / Relocation',
+      cvDownloadEnabled: true,
+      cvFilePath: '/Paul Adisa.pdf',
+      defaultTheme: 'dark',
+      preloaderMode: 'on',
+      smoothScrollEnabled: true,
+      visibleSections: DEFAULT_VISIBLE_SECTIONS,
+      maintenanceMode: false,
+      maintenanceMessage: ''
+    });
+  }
+});
+
+// Admin: Get Full Site Settings
+app.get('/api/settings/site', requireAuth, (req, res) => {
+  try {
+    res.json(getSiteSettings(db));
+  } catch (err) {
+    res.status(500).json({ error: 'Failed to read site settings' });
+  }
+});
+
+// Admin: Save Full Site Settings
+app.post('/api/settings/site', requireAuth, (req, res) => {
+  try {
+    const b = req.body || {};
+    if (b.aiChatEnabled !== undefined) setSetting(db, 'ai_chat_enabled', b.aiChatEnabled ? '1' : '0');
+    if (b.worksDefaultView !== undefined) setSetting(db, 'works_default_view', b.worksDefaultView === 'grid' ? 'grid' : 'list');
+    if (b.worksDefaultCategory !== undefined && ['all', 'web', 'app', 'seo', 'mobile'].includes(b.worksDefaultCategory)) {
+      setSetting(db, 'works_default_category', b.worksDefaultCategory);
+    }
+    if (b.worksPerPage !== undefined) {
+      const n = parseInt(b.worksPerPage, 10);
+      if ([6, 8, 12].includes(n)) setSetting(db, 'works_per_page', String(n));
+    }
+    if (b.availabilityStatus !== undefined && ['open_fulltime', 'available_freelance', 'limited', 'hidden'].includes(b.availabilityStatus)) {
+      setSetting(db, 'availability_status', b.availabilityStatus);
+    }
+    if (b.availabilityNote !== undefined) setSetting(db, 'availability_note', String(b.availabilityNote).slice(0, 160));
+    if (b.cvDownloadEnabled !== undefined) setSetting(db, 'cv_download_enabled', b.cvDownloadEnabled ? '1' : '0');
+    if (b.defaultTheme !== undefined && ['dark', 'light', 'system'].includes(b.defaultTheme)) {
+      setSetting(db, 'default_theme', b.defaultTheme);
+    }
+    if (b.preloaderMode !== undefined && ['on', 'fast', 'off'].includes(b.preloaderMode)) {
+      setSetting(db, 'preloader_mode', b.preloaderMode);
+    }
+    if (b.smoothScrollEnabled !== undefined) setSetting(db, 'smooth_scroll_enabled', b.smoothScrollEnabled ? '1' : '0');
+    if (b.visibleSections && typeof b.visibleSections === 'object') {
+      const cleanSec = { ...DEFAULT_VISIBLE_SECTIONS };
+      Object.keys(DEFAULT_VISIBLE_SECTIONS).forEach(k => {
+        if (b.visibleSections[k] !== undefined) cleanSec[k] = Boolean(b.visibleSections[k]);
+      });
+      setSetting(db, 'visible_sections', JSON.stringify(cleanSec));
+    }
+    if (b.maintenanceMode !== undefined) setSetting(db, 'maintenance_mode', b.maintenanceMode ? '1' : '0');
+    if (b.maintenanceMessage !== undefined) setSetting(db, 'maintenance_message', String(b.maintenanceMessage).slice(0, 400));
+
+    saveDB();
+    res.json({ ok: true, settings: getSiteSettings(db) });
+  } catch (err) {
+    console.error('Failed to save site settings:', err);
+    res.status(500).json({ error: 'Failed to save site settings' });
+  }
+});
+
+// Admin: Upload / Replace CV PDF
+app.post('/api/settings/cv-upload', requireAuth, uploadPdf.single('cv'), (req, res) => {
+  try {
+    if (!req.file) return res.status(400).json({ error: 'Please select a PDF file.' });
+    const relPath = '/assets/resume/Paul-Adisa-CV.pdf';
+    setSetting(db, 'cv_file_path', relPath);
+    saveDB();
+    res.json({ ok: true, cvFilePath: relPath, filename: req.file.originalname });
+  } catch (err) {
+    res.status(500).json({ error: err.message || 'CV upload failed' });
+  }
+});
+
+// Public: Download CV PDF
+app.get('/api/resume/download', (req, res) => {
+  try {
+    const customPdf = path.join(ROOT, 'assets', 'resume', 'Paul-Adisa-CV.pdf');
+    const rootPdf = path.join(ROOT, 'Paul Adisa.pdf');
+    const distPdf = path.join(REACT_DIST, 'Paul Adisa.pdf');
+    const target = fs.existsSync(customPdf)
+      ? customPdf
+      : fs.existsSync(rootPdf)
+      ? rootPdf
+      : distPdf;
+
+    if (!fs.existsSync(target)) {
+      return res.status(404).send('Resume PDF not found');
+    }
+    res.download(target, 'Paul-Adisa-CV.pdf');
+  } catch (err) {
+    res.status(500).send('Download error');
   }
 });
 
