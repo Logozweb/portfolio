@@ -166,6 +166,9 @@ const initDB = async () => {
     if (!existingCols.includes('all_order')) {
       try { db.run('ALTER TABLE works ADD COLUMN all_order INTEGER DEFAULT 0'); } catch (e) {}
     }
+    if (!existingCols.includes('show_in_all')) {
+      try { db.run('ALTER TABLE works ADD COLUMN show_in_all INTEGER DEFAULT 1'); } catch (e) {}
+    }
   } catch (e) {
     console.log('Migration check skipped:', e.message);
   }
@@ -1193,6 +1196,18 @@ app.post('/api/works', requireAuth, upload.single('image'), async (req, res) => 
   } catch (e) {
     console.error(e);
     res.status(500).json({ error: 'Server error' });
+  }
+});
+
+app.post('/api/works/:id/toggle-all', requireAuth, (req, res) => {
+  try {
+    const id = parseInt(req.params.id);
+    const val = req.body && req.body.show_in_all !== undefined ? (req.body.show_in_all ? 1 : 0) : 1;
+    db.run('UPDATE works SET show_in_all = ? WHERE id = ?', [val, id]);
+    saveDB();
+    res.json({ ok: true, id, show_in_all: val });
+  } catch (e) {
+    res.status(500).json({ error: 'DB error' });
   }
 });
 

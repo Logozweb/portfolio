@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react'
 import Marquee from './Marquee'
 import Magnetic from './Magnetic'
 import Globe3D from './Globe3D'
-import { IcArrow, IcCopy, IcCheck, IcArrowDown } from '../icons'
+import { IcArrowDown } from '../icons'
 
 const AVAILABILITY_LABELS = {
   open_fulltime: { label: 'Open to Full-Time Roles', color: '#22c55e' },
@@ -16,7 +16,6 @@ export default function Hero({
   cvDownloadEnabled = true,
 }) {
   const [lagosTime, setLagosTime] = useState('')
-  const [copied, setCopied] = useState(false)
   const [scrollY, setScrollY] = useState(0)
   const [mousePos, setMousePos] = useState({ x: 0, y: 0 })
 
@@ -64,14 +63,6 @@ export default function Hero({
     const timer = setInterval(updateTime, 1000)
     return () => clearInterval(timer)
   }, [])
-
-  const handleCopyEmail = async () => {
-    try {
-      await navigator.clipboard.writeText('hello@pauladisa.com')
-      setCopied(true)
-      setTimeout(() => setCopied(false), 2000)
-    } catch {}
-  }
 
   const scrollToContact = (e) => {
     e.preventDefault()
@@ -175,17 +166,6 @@ export default function Hero({
               </span>
             </a>
           )}
-
-          <Magnetic strength={0.35}>
-            <button
-              className={`ds-copy-pill ${copied ? 'copied' : ''}`}
-              onClick={handleCopyEmail}
-              title="Copy direct email address"
-            >
-              {copied ? <IcCheck /> : <IcCopy />}
-              <span>{copied ? 'Copied!' : 'hello@pauladisa.com'}</span>
-            </button>
-          </Magnetic>
 
           {cvDownloadEnabled && (
             <Magnetic strength={0.35}>

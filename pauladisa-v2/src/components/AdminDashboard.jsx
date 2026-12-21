@@ -194,6 +194,27 @@ function ProjectsBoard({ works, onEdit, onDelete, onSaveOrder }) {
     }
   }
 
+  // Toggle whether a project is included in the All Projects tab
+  const handleToggleInAll = async (work) => {
+    const currentlyIncluded = work.show_in_all !== 0 && work.show_in_all !== false
+    const nextVal = !currentlyIncluded
+    // Optimistically update local items list
+    setItems(prev => prev.map(item => item.id === work.id ? { ...item, show_in_all: nextVal ? 1 : 0 } : item))
+    try {
+      const res = await fetch(`/api/works/${work.id}/toggle-all`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        credentials: 'same-origin',
+        body: JSON.stringify({ show_in_all: nextVal }),
+      })
+      if (!res.ok) throw new Error('Failed')
+    } catch {
+      // Revert on failure
+      setItems(prev => prev.map(item => item.id === work.id ? { ...item, show_in_all: currentlyIncluded ? 1 : 0 } : item))
+      alert('Failed to update All Tab visibility')
+    }
+  }
+
   // Save order to server
   const handleSaveOrder = async () => {
     setLoading(true)
@@ -334,8 +355,8 @@ function ProjectsBoard({ works, onEdit, onDelete, onSaveOrder }) {
           display: 'flex',
           alignItems: 'center',
           gap: 12,
-          background: 'rgba(245, 158, 11, 0.08)',
-          border: '1px solid rgba(245, 158, 11, 0.25)',
+          background: 'rgba(34, 211, 238, 0.08)',
+          border: '1px solid rgba(34, 211, 238, 0.25)',
           borderRadius: 'var(--r-sm)',
           padding: '12px 18px',
           marginBottom: 18,
@@ -344,7 +365,7 @@ function ProjectsBoard({ works, onEdit, onDelete, onSaveOrder }) {
         }}>
           <span style={{ fontSize: 18 }}>★</span>
           <div>
-            <strong style={{ color: 'var(--amber)' }}>ALL Tab First Page Showcase:</strong> The top <strong>10 projects</strong> ranked here (marked with <strong>★ Page 1</strong>) will be featured on the first page of the live portfolio's <strong>ALL</strong> tab, dynamically intertwined per reload. Change rank or use the arrows to select which projects appear first!
+            <strong style={{ color: 'var(--cyan)' }}>All Projects Tab Controls:</strong> Projects appear on the live <strong>All Projects</strong> tab in the exact order you arrange here (no random shuffling), paginated by your Settings. Use the <strong>In All Tab</strong> switch on any card to include or exclude a project from the All Projects tab.
           </div>
         </div>
       )}
@@ -399,6 +420,33 @@ function ProjectsBoard({ works, onEdit, onDelete, onSaveOrder }) {
                       </a>
                     )}
                   </div>
+                  {activeCat === 'all' && (
+                    <label
+                      style={{
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                        gap: 8,
+                        marginTop: 10,
+                        padding: '5px 10px',
+                        borderRadius: 999,
+                        fontSize: 12,
+                        fontWeight: 600,
+                        cursor: 'pointer',
+                        background: w.show_in_all !== 0 ? 'rgba(34, 211, 238, 0.12)' : 'rgba(239, 68, 68, 0.12)',
+                        color: w.show_in_all !== 0 ? 'var(--cyan)' : '#ef4444',
+                        border: `1px solid ${w.show_in_all !== 0 ? 'rgba(34, 211, 238, 0.35)' : 'rgba(239, 68, 68, 0.35)'}`,
+                      }}
+                      title="Include or exclude this project from the All Projects tab on the live portfolio"
+                    >
+                      <input
+                        type="checkbox"
+                        checked={w.show_in_all !== 0 && w.show_in_all !== false}
+                        onChange={() => handleToggleInAll(w)}
+                        style={{ accentColor: 'var(--cyan)', width: 14, height: 14, cursor: 'pointer' }}
+                      />
+                      <span>{w.show_in_all !== 0 ? 'Shown in All Tab' : 'Hidden from All Tab'}</span>
+                    </label>
+                  )}
                 </div>
 
                 {/* Interactive Order & Arrangement Control Bar */}

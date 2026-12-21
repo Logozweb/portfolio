@@ -135,42 +135,26 @@ export default function Works({
     })
   }, [works])
 
-  // Ordered works for ALL tab (sorted by all_order set in Admin Dashboard, falling back to sort_order)
+  // Ordered works for ALL tab:
+  // 1. Respects show_in_all (1 / null = included, 0 = excluded from All Projects tab)
+  // 2. Sorted strictly by admin all_order, falling back to sort_order and title (no random shuffle)
   const allOrderedWorks = useMemo(() => {
-    return [...works].sort((a, b) => {
-      const aAll = Number.isFinite(Number(a.all_order)) && Number(a.all_order) > 0 ? Number(a.all_order) : 99999
-      const bAll = Number.isFinite(Number(b.all_order)) && Number(b.all_order) > 0 ? Number(b.all_order) : 99999
-      if (aAll !== bAll) return aAll - bAll
-      const diff = getSortValue(a) - getSortValue(b)
-      if (diff !== 0) return diff
-      return (a.title || '').localeCompare(b.title || '')
-    })
+    return [...works]
+      .filter(w => w.show_in_all !== 0 && w.show_in_all !== false)
+      .sort((a, b) => {
+        const aAll = Number.isFinite(Number(a.all_order)) && Number(a.all_order) > 0 ? Number(a.all_order) : 99999
+        const bAll = Number.isFinite(Number(b.all_order)) && Number(b.all_order) > 0 ? Number(b.all_order) : 99999
+        if (aAll !== bAll) return aAll - bAll
+        const diff = getSortValue(a) - getSortValue(b)
+        if (diff !== 0) return diff
+        return (a.title || '').localeCompare(b.title || '')
+      })
   }, [works])
 
-  // Dynamic composition for 'all' tab generated once per page load/reload:
-  // 1. Takes the top 10 projects selected in the Admin Dashboard for the ALL tab (ranks #1 to #10)
-  // 2. Intertwines / randomly shuffles those 10 projects for the first page
-  // 3. Appends all remaining projects in their exact admin all_order sequence
-  const dynamicAllWorks = useMemo(() => {
-    if (!allOrderedWorks.length) return []
-
-    const top10 = allOrderedWorks.slice(0, 10)
-    const rest = allOrderedWorks.slice(10)
-
-    // Intertwine / randomly shuffle the 10 selected projects for page 1
-    const shuffledTop10 = [...top10]
-    for (let i = shuffledTop10.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [shuffledTop10[i], shuffledTop10[j]] = [shuffledTop10[j], shuffledTop10[i]];
-    }
-
-    return [...shuffledTop10, ...rest]
-  }, [allOrderedWorks])
-
   const filtered = useMemo(() => {
-    if (filter === 'all') return dynamicAllWorks
+    if (filter === 'all') return allOrderedWorks
     return orderedWorks.filter(w => w.category === filter)
-  }, [filter, dynamicAllWorks, orderedWorks])
+  }, [filter, allOrderedWorks, orderedWorks])
 
   // Reset page when category changes
   const handleFilterChange = (val) => {
@@ -179,34 +163,18 @@ export default function Works({
     setCurrentPage(0)
   }
 
-  // Pagination calculation: 10 on the first page of 'all' tab; perPage for subsequent pages & category tabs
+  // Unified pagination calculation obeying admin projectsPerPage on all tabs including All Projects
   const totalPages = useMemo(() => {
-    if (filter === 'all') {
-      if (filtered.length <= 10) return 1
-      return 1 + Math.ceil((filtered.length - 10) / perPage)
-    }
     return Math.max(1, Math.ceil(filtered.length / perPage))
-  }, [filter, filtered.length, perPage])
+  }, [filtered.length, perPage])
 
   const paginatedProjects = useMemo(() => {
-    if (filter === 'all') {
-      if (currentPage === 0) {
-        return filtered.slice(0, 10)
-      }
-      const start = 10 + (currentPage - 1) * perPage
-      return filtered.slice(start, start + perPage)
-    }
     const start = currentPage * perPage
     return filtered.slice(start, start + perPage)
-  }, [filter, filtered, currentPage, perPage])
+  }, [filtered, currentPage, perPage])
 
-  const showingStart = filter === 'all'
-    ? (currentPage === 0 ? (filtered.length > 0 ? 1 : 0) : 10 + (currentPage - 1) * perPage + 1)
-    : (filtered.length > 0 ? currentPage * perPage + 1 : 0)
-
-  const showingEnd = filter === 'all'
-    ? (currentPage === 0 ? Math.min(10, filtered.length) : Math.min(10 + currentPage * perPage, filtered.length))
-    : Math.min((currentPage + 1) * perPage, filtered.length)
+  const showingStart = filtered.length > 0 ? currentPage * perPage + 1 : 0
+  const showingEnd = Math.min((currentPage + 1) * perPage, filtered.length)
 
   const handlePageChange = (newPage) => {
     setCurrentPage(newPage)
