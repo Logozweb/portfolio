@@ -5,7 +5,7 @@ import {
   IcPlus, IcEdit, IcTrash, IcX, IcCheck,
   IcArrowUp, IcArrowDown, IcArrowTop, IcArrowBottom,
   IcSearch, IcEye, IcTarget, IcCheckCircle, IcTrendingUp,
-  IcArrow, IcBriefcase, IcAward, IcZap, IcStar, IcWhatsApp, IcBot
+  IcArrow, IcBriefcase, IcAward, IcZap, IcStar, IcWhatsApp, IcBot, IcList, IcGrid
 } from '../icons'
 import {
   ServicesManager,
@@ -926,6 +926,9 @@ function Settings({ toast }) {
   const [aiEnabled, setAiEnabled] = useState(true)
   const [aiLoading, setAiLoading] = useState(true)
   const [aiSaving, setAiSaving] = useState(false)
+  const [defaultView, setDefaultView] = useState('list')
+  const [viewLoading, setViewLoading] = useState(true)
+  const [viewSaving, setViewSaving] = useState(false)
 
   useEffect(() => {
     fetch('/api/settings/ai-chat', { credentials: 'same-origin' })
@@ -933,7 +936,44 @@ function Settings({ toast }) {
       .then(data => setAiEnabled(data.enabled !== false))
       .catch(() => {})
       .finally(() => setAiLoading(false))
+
+    fetch('/api/settings/works-view', { credentials: 'same-origin' })
+      .then(r => (r.ok ? r.json() : { defaultView: 'list' }))
+      .then(data => setDefaultView(data.defaultView === 'grid' ? 'grid' : 'list'))
+      .catch(() => {})
+      .finally(() => setViewLoading(false))
   }, [])
+
+  const handleSetDefaultView = async (mode) => {
+    if (mode === defaultView || viewSaving) return
+    setViewSaving(true)
+    try {
+      const res = await fetch('/api/settings/works-view', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        credentials: 'same-origin',
+        body: JSON.stringify({ defaultView: mode }),
+      })
+      const text = await res.text()
+      let j = {}
+      try { j = JSON.parse(text) } catch {
+        if (text.includes('Cannot POST')) {
+          toast.show('Server route not loaded yet. Click "Restart Application Server" below to reload Node.js.', 'err')
+          return
+        }
+      }
+      if (res.ok && j.ok) {
+        setDefaultView(j.defaultView)
+        toast.show(`Default project display set to ${j.defaultView === 'grid' ? 'Grid View' : 'List View'}!`, 'ok')
+      } else {
+        toast.show(j.error || `Failed to update default view (${res.status})`, 'err')
+      }
+    } catch {
+      toast.show('Network error updating default project view', 'err')
+    } finally {
+      setViewSaving(false)
+    }
+  }
 
   const handleToggleAi = async () => {
     const next = !aiEnabled
@@ -1059,6 +1099,53 @@ function Settings({ toast }) {
           >
             {aiSaving ? 'Updating…' : aiEnabled ? 'Disable Paul AI Bot' : 'Enable Paul AI Bot'}
           </button>
+        </div>
+      </div>
+
+      <div style={{ marginTop: 32, paddingTop: 24, borderTop: '1px solid var(--border)' }}>
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 16 }}>
+          <div>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 6 }}>
+              <IcGrid style={{ width: 18, height: 18, color: 'var(--cyan)' }} />
+              <h3 style={{ fontSize: 16, fontWeight: 700, margin: 0, color: 'var(--text)' }}>
+                Portfolio Projects Default Display
+              </h3>
+              <span
+                style={{
+                  fontSize: 11,
+                  fontWeight: 600,
+                  padding: '2px 9px',
+                  borderRadius: 999,
+                  background: 'rgba(34, 211, 238, 0.14)',
+                  color: 'var(--cyan)',
+                  border: '1px solid rgba(34, 211, 238, 0.35)'
+                }}
+              >
+                {viewLoading ? 'Loading…' : defaultView === 'grid' ? 'Grid View' : 'List View'}
+              </span>
+            </div>
+            <p style={{ fontSize: 13, color: 'var(--text-3)', margin: 0, lineHeight: 1.5, maxWidth: 560 }}>
+              Choose whether visitors see your Selected Projects section in List View or Grid View by default on initial page load.
+            </p>
+          </div>
+          <div style={{ display: 'flex', gap: 8 }}>
+            <button
+              type="button"
+              className={`btn btn-sm ${defaultView === 'list' ? 'btn-primary' : 'btn-ghost'}`}
+              disabled={viewLoading || viewSaving}
+              onClick={() => handleSetDefaultView('list')}
+            >
+              <IcList style={{ width: 14, height: 14 }} /> List View
+            </button>
+            <button
+              type="button"
+              className={`btn btn-sm ${defaultView === 'grid' ? 'btn-primary' : 'btn-ghost'}`}
+              disabled={viewLoading || viewSaving}
+              onClick={() => handleSetDefaultView('grid')}
+            >
+              <IcGrid style={{ width: 14, height: 14 }} /> Grid View
+            </button>
+          </div>
         </div>
       </div>
 

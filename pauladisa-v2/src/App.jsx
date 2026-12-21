@@ -31,6 +31,7 @@ export default function App() {
   const [loading, setLoading] = useState(isAdminPath)
   const [preloaderActive, setPreloaderActive] = useState(!isAdminPath)
   const [aiChatEnabled, setAiChatEnabled] = useState(false)
+  const [worksDefaultView, setWorksDefaultView] = useState('list')
   const [activeProjectId, setActiveProjectId] = useState(() => {
     const m = window.location.pathname.match(/^\/(?:project|work)\/(\d+)/)
     return m ? Number(m[1]) : null
@@ -71,9 +72,15 @@ export default function App() {
   useEffect(() => {
     if (isAdminPath) return
     fetch('/api/settings/public')
-      .then(r => (r.ok ? r.json() : { aiChatEnabled: true }))
-      .then(data => setAiChatEnabled(data.aiChatEnabled !== false))
-      .catch(() => setAiChatEnabled(true))
+      .then(r => (r.ok ? r.json() : { aiChatEnabled: true, worksDefaultView: 'list' }))
+      .then(data => {
+        setAiChatEnabled(data.aiChatEnabled !== false)
+        setWorksDefaultView(data.worksDefaultView === 'grid' ? 'grid' : 'list')
+      })
+      .catch(() => {
+        setAiChatEnabled(true)
+        setWorksDefaultView('list')
+      })
   }, [isAdminPath])
 
   // Real-time visitor presence detection & WhatsApp notification beacon
@@ -152,6 +159,7 @@ export default function App() {
           <Works
             activeProjectId={activeProjectId}
             onProjectClosed={() => setActiveProjectId(null)}
+            defaultViewMode={worksDefaultView}
           />
           <Testimonials />
           <Contact />

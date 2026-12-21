@@ -241,6 +241,7 @@ const initDB = async () => {
       db.run("INSERT OR IGNORE INTO settings (key, value) VALUES ('whatsapp_apikey', '')");
     }
     db.run("INSERT OR IGNORE INTO settings (key, value) VALUES ('ai_chat_enabled', '1')");
+    db.run("INSERT OR IGNORE INTO settings (key, value) VALUES ('works_default_view', 'list')");
   } catch (e) {
     console.error('Settings initialization notice:', e.message);
   }
@@ -901,9 +902,34 @@ app.post('/api/visitor-logs/clear', requireAuth, (req, res) => {
 app.get('/api/settings/public', (req, res) => {
   try {
     const aiChatEnabled = getSetting(db, 'ai_chat_enabled', '1') !== '0';
-    res.json({ aiChatEnabled });
+    const rawView = getSetting(db, 'works_default_view', 'list');
+    const worksDefaultView = rawView === 'grid' ? 'grid' : 'list';
+    res.json({ aiChatEnabled, worksDefaultView });
   } catch (err) {
-    res.json({ aiChatEnabled: true });
+    res.json({ aiChatEnabled: true, worksDefaultView: 'list' });
+  }
+});
+
+// Admin: Get Default Works View Mode
+app.get('/api/settings/works-view', requireAuth, (req, res) => {
+  try {
+    const rawView = getSetting(db, 'works_default_view', 'list');
+    res.json({ defaultView: rawView === 'grid' ? 'grid' : 'list' });
+  } catch (err) {
+    res.status(500).json({ error: 'Failed to read works view setting' });
+  }
+});
+
+// Admin: Set Default Works View Mode ('list' or 'grid')
+app.post('/api/settings/works-view', requireAuth, (req, res) => {
+  try {
+    const { defaultView } = req.body || {};
+    const val = defaultView === 'grid' ? 'grid' : 'list';
+    setSetting(db, 'works_default_view', val);
+    saveDB();
+    res.json({ ok: true, defaultView: val });
+  } catch (err) {
+    res.status(500).json({ error: 'Failed to update works view setting' });
   }
 });
 

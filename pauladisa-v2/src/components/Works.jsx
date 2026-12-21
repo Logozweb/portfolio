@@ -19,14 +19,21 @@ function getSortValue(item) {
   return Number.isFinite(parsed) ? parsed : Number.MAX_SAFE_INTEGER
 }
 
-export default function Works({ activeProjectId, onProjectClosed }) {
+export default function Works({ activeProjectId, onProjectClosed, defaultViewMode = 'list' }) {
   const [all, setAll] = useState(null)
   const [filter, setFilter] = useState('all')
   const [currentPage, setCurrentPage] = useState(0)
   const [selectedProject, setSelectedProject] = useState(null)
   const [activeHoverProject, setActiveHoverProject] = useState(null)
   const [isHoveringList, setIsHoveringList] = useState(false)
-  const [viewMode, setViewMode] = useState('list') // 'list' or 'grid'
+  const [viewMode, setViewMode] = useState(defaultViewMode === 'grid' ? 'grid' : 'list') // 'list' or 'grid'
+  const userToggledViewRef = useRef(false)
+
+  useEffect(() => {
+    if (!userToggledViewRef.current && (defaultViewMode === 'list' || defaultViewMode === 'grid')) {
+      setViewMode(defaultViewMode)
+    }
+  }, [defaultViewMode])
 
   // Cursor following floating preview modal
   const cursorRef = useRef(null)
@@ -245,7 +252,7 @@ export default function Works({ activeProjectId, onProjectClosed }) {
         <div className="ds-view-switcher" role="tablist" aria-label="Layout view">
           <button
             className={`ds-switch-btn ${viewMode === 'list' ? 'active' : ''}`}
-            onClick={() => setViewMode('list')}
+            onClick={() => { userToggledViewRef.current = true; setViewMode('list') }}
             title="List View"
             aria-label="List View"
           >
@@ -254,7 +261,7 @@ export default function Works({ activeProjectId, onProjectClosed }) {
           </button>
           <button
             className={`ds-switch-btn ${viewMode === 'grid' ? 'active' : ''}`}
-            onClick={() => setViewMode('grid')}
+            onClick={() => { userToggledViewRef.current = true; setViewMode('grid') }}
             title="Grid View"
             aria-label="Grid View"
           >
