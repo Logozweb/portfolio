@@ -13,3 +13,4 @@ deployment:
     - /bin/cp -Ru assets/. $DEPLOYPATH/assets/
     - '[ -f $DEPLOYPATH/data.db ] || /bin/cp data.db $DEPLOYPATH/'
     - /bin/touch $DEPLOYPATH/tmp/restart.txt
+    - /usr/bin/pkill -u paulmyha -f "lsnode:/home/paulmyha/public_html/pauladisa.com" || /usr/bin/pkill -u paulmyha -f "pauladisa.com/server.js" || true

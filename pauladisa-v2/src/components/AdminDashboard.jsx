@@ -945,7 +945,16 @@ function Settings({ toast }) {
         credentials: 'same-origin',
         body: JSON.stringify({ enabled: next }),
       })
-      const j = await res.json()
+      const text = await res.text()
+      let j = {}
+      try {
+        j = JSON.parse(text)
+      } catch {
+        if (text.includes('Cannot POST')) {
+          toast.show('Server route not loaded yet. Click "Restart Application Server" below to reload Node.js.', 'err')
+          return
+        }
+      }
       if (res.ok && j.ok) {
         setAiEnabled(j.enabled)
         toast.show(
@@ -953,7 +962,7 @@ function Settings({ toast }) {
           'ok'
         )
       } else {
-        toast.show(j.error || 'Failed to update AI chatbot status', 'err')
+        toast.show(j.error || `Failed to update AI chatbot status (${res.status})`, 'err')
       }
     } catch {
       toast.show('Network error updating AI chatbot status', 'err')
