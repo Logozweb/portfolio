@@ -40,6 +40,7 @@ export default function SiteSettingsManager({ toast }) {
     worksDefaultView: 'list',
     worksDefaultCategory: 'all',
     worksPerPage: 8,
+    worksAllPerPage: 9,
     availabilityStatus: 'open_fulltime',
     availabilityNote: 'Available immediately • Remote / Relocation',
     cvDownloadEnabled: true,
@@ -396,10 +397,32 @@ export default function SiteSettingsManager({ toast }) {
                 </div>
 
                 <div className="field">
-                  <label>Projects Per Page</label>
+                  <label>All Projects Tab Per Page</label>
+                  <select
+                    value={site.worksAllPerPage}
+                    onChange={(e) => saveSiteSettings({ worksAllPerPage: Number(e.target.value) }, `All Projects tab set to ${e.target.value} per page!`)}
+                    style={{
+                      padding: '12px 14px',
+                      borderRadius: 'var(--r-sm)',
+                      border: '1px solid var(--border)',
+                      background: 'rgba(255,255,255,.04)',
+                      color: 'var(--text)',
+                      fontSize: 14,
+                      fontFamily: 'var(--font)',
+                      width: '100%',
+                    }}
+                  >
+                    <option value={6}>6 per page</option>
+                    <option value={9}>9 per page (Default)</option>
+                    <option value={12}>12 per page</option>
+                  </select>
+                </div>
+
+                <div className="field">
+                  <label>Other Category Tabs Per Page</label>
                   <select
                     value={site.worksPerPage}
-                    onChange={(e) => saveSiteSettings({ worksPerPage: Number(e.target.value) }, `Projects per page set to ${e.target.value}!`)}
+                    onChange={(e) => saveSiteSettings({ worksPerPage: Number(e.target.value) }, `Category tabs set to ${e.target.value} per page!`)}
                     style={{
                       padding: '12px 14px',
                       borderRadius: 'var(--r-sm)',

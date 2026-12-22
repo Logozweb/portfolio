@@ -247,6 +247,7 @@ const initDB = async () => {
     db.run("INSERT OR IGNORE INTO settings (key, value) VALUES ('works_default_view', 'list')");
     db.run("INSERT OR IGNORE INTO settings (key, value) VALUES ('works_default_category', 'all')");
     db.run("INSERT OR IGNORE INTO settings (key, value) VALUES ('works_per_page', '8')");
+    db.run("INSERT OR IGNORE INTO settings (key, value) VALUES ('works_all_per_page', '9')");
     db.run("INSERT OR IGNORE INTO settings (key, value) VALUES ('availability_status', 'open_fulltime')");
     db.run("INSERT OR IGNORE INTO settings (key, value) VALUES ('availability_note', 'Available immediately • Remote / Relocation')");
     db.run("INSERT OR IGNORE INTO settings (key, value) VALUES ('cv_download_enabled', '1')");
@@ -961,6 +962,7 @@ function getSiteSettings(database) {
   const rawView = getSetting(database, 'works_default_view', 'list');
   const rawCat = getSetting(database, 'works_default_category', 'all');
   const rawPerPage = parseInt(getSetting(database, 'works_per_page', '8'), 10);
+  const rawAllPerPage = parseInt(getSetting(database, 'works_all_per_page', '9'), 10);
   const rawAvail = getSetting(database, 'availability_status', 'open_fulltime');
   const rawTheme = getSetting(database, 'default_theme', 'dark');
   const rawPreloader = getSetting(database, 'preloader_mode', 'on');
@@ -970,6 +972,7 @@ function getSiteSettings(database) {
     worksDefaultView: rawView === 'grid' ? 'grid' : 'list',
     worksDefaultCategory: ['all', 'web', 'app', 'seo', 'mobile'].includes(rawCat) ? rawCat : 'all',
     worksPerPage: [6, 8, 12].includes(rawPerPage) ? rawPerPage : 8,
+    worksAllPerPage: [6, 9, 12].includes(rawAllPerPage) ? rawAllPerPage : 9,
     availabilityStatus: ['open_fulltime', 'available_freelance', 'limited', 'hidden'].includes(rawAvail) ? rawAvail : 'open_fulltime',
     availabilityNote: getSetting(database, 'availability_note', 'Available immediately • Remote / Relocation'),
     cvDownloadEnabled: getSetting(database, 'cv_download_enabled', '1') !== '0',
@@ -993,6 +996,7 @@ app.get('/api/settings/public', (req, res) => {
       worksDefaultView: 'list',
       worksDefaultCategory: 'all',
       worksPerPage: 8,
+      worksAllPerPage: 9,
       availabilityStatus: 'open_fulltime',
       availabilityNote: 'Available immediately • Remote / Relocation',
       cvDownloadEnabled: true,
@@ -1028,6 +1032,10 @@ app.post('/api/settings/site', requireAuth, (req, res) => {
     if (b.worksPerPage !== undefined) {
       const n = parseInt(b.worksPerPage, 10);
       if ([6, 8, 12].includes(n)) setSetting(db, 'works_per_page', String(n));
+    }
+    if (b.worksAllPerPage !== undefined) {
+      const n = parseInt(b.worksAllPerPage, 10);
+      if ([6, 9, 12].includes(n)) setSetting(db, 'works_all_per_page', String(n));
     }
     if (b.availabilityStatus !== undefined && ['open_fulltime', 'available_freelance', 'limited', 'hidden'].includes(b.availabilityStatus)) {
       setSetting(db, 'availability_status', b.availabilityStatus);

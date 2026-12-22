@@ -25,8 +25,10 @@ export default function Works({
   defaultViewMode = 'list',
   defaultCategory = 'all',
   projectsPerPage = 8,
+  allProjectsPerPage = 9,
 }) {
   const perPage = [6, 8, 12].includes(Number(projectsPerPage)) ? Number(projectsPerPage) : 8
+  const allPerPage = [6, 9, 12].includes(Number(allProjectsPerPage)) ? Number(allProjectsPerPage) : 9
   const [all, setAll] = useState(null)
   const [filter, setFilter] = useState(['all', 'web', 'app', 'seo', 'mobile'].includes(defaultCategory) ? defaultCategory : 'all')
   const [currentPage, setCurrentPage] = useState(0)
@@ -163,18 +165,20 @@ export default function Works({
     setCurrentPage(0)
   }
 
-  // Unified pagination calculation obeying admin projectsPerPage on all tabs including All Projects
+  // Unified pagination calculation: All Projects tab uses allPerPage (6/9/12); other tabs use perPage (6/8/12)
+  const activePerPage = filter === 'all' ? allPerPage : perPage
+
   const totalPages = useMemo(() => {
-    return Math.max(1, Math.ceil(filtered.length / perPage))
-  }, [filtered.length, perPage])
+    return Math.max(1, Math.ceil(filtered.length / activePerPage))
+  }, [filtered.length, activePerPage])
 
   const paginatedProjects = useMemo(() => {
-    const start = currentPage * perPage
-    return filtered.slice(start, start + perPage)
-  }, [filtered, currentPage, perPage])
+    const start = currentPage * activePerPage
+    return filtered.slice(start, start + activePerPage)
+  }, [filtered, currentPage, activePerPage])
 
-  const showingStart = filtered.length > 0 ? currentPage * perPage + 1 : 0
-  const showingEnd = Math.min((currentPage + 1) * perPage, filtered.length)
+  const showingStart = filtered.length > 0 ? currentPage * activePerPage + 1 : 0
+  const showingEnd = Math.min((currentPage + 1) * activePerPage, filtered.length)
 
   const handlePageChange = (newPage) => {
     setCurrentPage(newPage)

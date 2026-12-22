@@ -24,6 +24,7 @@ const DEFAULT_SITE_SETTINGS = {
   worksDefaultView: 'list',
   worksDefaultCategory: 'all',
   worksPerPage: 8,
+  worksAllPerPage: 9,
   availabilityStatus: 'open_fulltime',
   availabilityNote: 'Available immediately • Remote / Relocation',
   cvDownloadEnabled: true,
@@ -258,6 +259,7 @@ export default function App() {
               defaultViewMode={siteSettings.worksDefaultView}
               defaultCategory={siteSettings.worksDefaultCategory}
               projectsPerPage={siteSettings.worksPerPage}
+              allProjectsPerPage={siteSettings.worksAllPerPage}
             />
           )}
           {siteSettings.visibleSections.testimonials !== false && <Testimonials />}
