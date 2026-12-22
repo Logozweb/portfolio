@@ -189,8 +189,23 @@ const initDB = async () => {
     year TEXT,
     title TEXT NOT NULL,
     issuer TEXT NOT NULL,
+    image_path TEXT,
+    verify_url TEXT,
+    credential_id TEXT,
+    description TEXT,
     sort_order INTEGER DEFAULT 0
   )`);
+
+  // Migration: Add image_path, verify_url, credential_id, description to existing certifications table
+  try {
+    const certColRes = db.exec("PRAGMA table_info(certifications)");
+    const certCols = certColRes[0]?.values.map(r => r[1]) || [];
+    ['image_path', 'verify_url', 'credential_id', 'description'].forEach(col => {
+      if (!certCols.includes(col)) {
+        try { db.run(`ALTER TABLE certifications ADD COLUMN ${col} TEXT`); } catch (e) {}
+      }
+    });
+  } catch (e) {}
 
   db.run(`CREATE TABLE IF NOT EXISTS education (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -1435,15 +1450,47 @@ app.delete('/api/experiences/:id', requireAuth, (req, res) => {
 // ==========================================
 // CERTIFICATIONS CRUD API
 // ==========================================
+const certStorage = multer.diskStorage({
+  destination: (_req, _file, cb) => {
+    try {
+      const dest = path.join(IMG_DIR, 'certifications');
+      if (!fs.existsSync(dest)) fs.mkdirSync(dest, { recursive: true });
+      cb(null, dest);
+    } catch (err) {
+      cb(err);
+    }
+  },
+  filename: (_req, file, cb) => {
+    const safe = Date.now() + '-' + file.originalname.replace(/[^\w.\- ]+/g, '');
+    cb(null, safe);
+  }
+});
+
+const uploadCert = multer({
+  storage: certStorage,
+  limits: { fileSize: 10 * 1024 * 1024 },
+  fileFilter: (_req, file, cb) => {
+    if (file.mimetype.startsWith('image/')) {
+      cb(null, true);
+    } else {
+      cb(new Error('Only images allowed'));
+    }
+  }
+});
+
 app.get('/api/certifications', (_req, res) => {
   try {
-    const result = db.exec('SELECT id, year, title, issuer, sort_order FROM certifications ORDER BY sort_order ASC, id ASC');
+    const result = db.exec('SELECT id, year, title, issuer, image_path, verify_url, credential_id, description, sort_order FROM certifications ORDER BY sort_order ASC, id ASC');
     const items = result.length > 0 ? result[0].values.map(row => ({
       id: row[0],
       year: row[1],
       title: row[2],
       issuer: row[3],
-      sort_order: row[4]
+      image_path: row[4] || '',
+      verify_url: row[5] || '',
+      credential_id: row[6] || '',
+      description: row[7] || '',
+      sort_order: row[8]
     })) : [];
     res.json(items);
   } catch (e) {
@@ -1451,37 +1498,75 @@ app.get('/api/certifications', (_req, res) => {
   }
 });
 
-app.post('/api/certifications', requireAuth, (req, res) => {
+app.post('/api/certifications', requireAuth, uploadCert.single('image'), async (req, res) => {
   try {
-    const { year, title, issuer, sort_order } = req.body;
+    const { year, title, issuer, verify_url, credential_id, description, sort_order } = req.body || {};
     if (!title || !issuer) return res.status(400).json({ error: 'Title and Issuer are required' });
     const order = parseInt(sort_order) || 0;
+    let imgRel = req.body.image_path || '';
+    if (req.file) {
+      await optimizeImageFile(req.file.path);
+      imgRel = path.relative(ROOT, req.file.path).replace(/\\/g, '/');
+    }
     db.run(
-      'INSERT INTO certifications (year, title, issuer, sort_order) VALUES (?, ?, ?, ?)',
-      [year || '', title, issuer, order]
+      'INSERT INTO certifications (year, title, issuer, image_path, verify_url, credential_id, description, sort_order) VALUES (?, ?, ?, ?, ?, ?, ?, ?)',
+      [year || '', title, issuer, imgRel, verify_url || '', credential_id || '', description || '', order]
     );
     saveDB();
     const result = db.exec('SELECT last_insert_rowid() as id');
     const id = result[0].values[0][0];
-    res.json({ id, year, title, issuer, sort_order: order });
+    res.json({
+      id,
+      year: year || '',
+      title,
+      issuer,
+      image_path: imgRel,
+      verify_url: verify_url || '',
+      credential_id: credential_id || '',
+      description: description || '',
+      sort_order: order
+    });
   } catch (e) {
+    console.error(e);
     res.status(500).json({ error: 'DB error' });
   }
 });
 
-app.put('/api/certifications/:id', requireAuth, (req, res) => {
+app.put('/api/certifications/:id', requireAuth, uploadCert.single('image'), async (req, res) => {
   try {
     const id = parseInt(req.params.id);
-    const { year, title, issuer, sort_order } = req.body;
+    const { year, title, issuer, verify_url, credential_id, description, sort_order, existing_image_path } = req.body || {};
     if (!title || !issuer) return res.status(400).json({ error: 'Title and Issuer are required' });
     const order = parseInt(sort_order) || 0;
+
+    let imgRel = existing_image_path || '';
+    if (!imgRel) {
+      const cur = db.exec('SELECT image_path FROM certifications WHERE id = ? LIMIT 1', [id]);
+      if (cur.length > 0 && cur[0].values.length > 0) imgRel = cur[0].values[0][0] || '';
+    }
+    if (req.file) {
+      await optimizeImageFile(req.file.path);
+      imgRel = path.relative(ROOT, req.file.path).replace(/\\/g, '/');
+    }
+
     db.run(
-      'UPDATE certifications SET year = ?, title = ?, issuer = ?, sort_order = ? WHERE id = ?',
-      [year || '', title, issuer, order, id]
+      'UPDATE certifications SET year = ?, title = ?, issuer = ?, image_path = ?, verify_url = ?, credential_id = ?, description = ?, sort_order = ? WHERE id = ?',
+      [year || '', title, issuer, imgRel, verify_url || '', credential_id || '', description || '', order, id]
     );
     saveDB();
-    res.json({ id, year, title, issuer, sort_order: order });
+    res.json({
+      id,
+      year: year || '',
+      title,
+      issuer,
+      image_path: imgRel,
+      verify_url: verify_url || '',
+      credential_id: credential_id || '',
+      description: description || '',
+      sort_order: order
+    });
   } catch (e) {
+    console.error(e);
     res.status(500).json({ error: 'DB error' });
   }
 });

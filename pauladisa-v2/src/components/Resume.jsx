@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react'
 import Magnetic from './Magnetic'
-import { IcChevL, IcChevR, IcArrowDown } from '../icons'
+import { IcChevL, IcChevR, IcArrowDown, IcX, IcArrow, IcAward } from '../icons'
+import { resolveUrl } from '../utils/paths'
 
 const DEFAULT_EXPERIENCES = [
   {
@@ -75,6 +76,7 @@ const DEFAULT_EDUCATION = [
 ]
 
 const ITEMS_PER_PAGE = 4
+const CERTS_PER_PAGE = 5
 
 export default function Resume({ cvDownloadEnabled = true }) {
   const [experiences, setExperiences] = useState(DEFAULT_EXPERIENCES)
@@ -82,6 +84,8 @@ export default function Resume({ cvDownloadEnabled = true }) {
   const [education, setEducation] = useState(DEFAULT_EDUCATION)
   const [expandedExp, setExpandedExp] = useState(0)
   const [page, setPage] = useState(0)
+  const [certPage, setCertPage] = useState(0)
+  const [selectedCert, setSelectedCert] = useState(null)
 
   useEffect(() => {
     fetch('/api/experiences')
@@ -109,6 +113,21 @@ export default function Resume({ cvDownloadEnabled = true }) {
   const toggleExp = (actualIndex) => {
     setExpandedExp(prev => prev === actualIndex ? null : actualIndex)
   }
+
+  const certTotalPages = Math.max(1, Math.ceil(certifications.length / CERTS_PER_PAGE))
+  const currentCerts = certifications.slice(certPage * CERTS_PER_PAGE, (certPage + 1) * CERTS_PER_PAGE)
+
+  useEffect(() => {
+    if (!selectedCert) return
+    const prevOverflow = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    const onKey = (e) => { if (e.key === 'Escape') setSelectedCert(null) }
+    window.addEventListener('keydown', onKey)
+    return () => {
+      document.body.style.overflow = prevOverflow
+      window.removeEventListener('keydown', onKey)
+    }
+  }, [selectedCert])
 
   return (
     <section id="resume" className="ds-resume-section">
@@ -223,16 +242,94 @@ export default function Resume({ cvDownloadEnabled = true }) {
         {/* Certifications Section from Updated CV */}
         <div className="ds-credentials-section">
           <div className="ds-credentials-block">
-            <span className="ds-section-sub">VERIFIED CERTIFICATIONS</span>
-            <div className="ds-certs-grid">
-              {certifications.map((cert, idx) => (
-                <div key={cert.id || idx} className="ds-cert-card">
-                  <span className="ds-cert-year">{cert.year}</span>
-                  <h4 className="ds-cert-title">{cert.title}</h4>
-                  <p className="ds-cert-issuer">{cert.issuer}</p>
-                </div>
-              ))}
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 12 }}>
+              <span className="ds-section-sub">VERIFIED CERTIFICATIONS</span>
+              {certTotalPages > 1 && (
+                <span style={{ fontSize: 12, color: 'var(--text-3)' }}>
+                  Showing {certPage * CERTS_PER_PAGE + 1}–{Math.min((certPage + 1) * CERTS_PER_PAGE, certifications.length)} of {certifications.length}
+                </span>
+              )}
             </div>
+
+            <div className="ds-certs-grid">
+              {currentCerts.map((cert, idx) => {
+                const bgUrl = cert.image_path ? resolveUrl(`/${cert.image_path.replace(/^\/+/, '')}`) : ''
+                return (
+                  <div
+                    key={cert.id || idx}
+                    role="button"
+                    tabIndex={0}
+                    className={`ds-cert-card ${bgUrl ? 'has-cert-bg' : ''}`}
+                    onClick={() => setSelectedCert(cert)}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault()
+                        setSelectedCert(cert)
+                      }
+                    }}
+                    aria-label={`View ${cert.title} certificate`}
+                  >
+                    {bgUrl && (
+                      <>
+                        <div className="ds-cert-bg" style={{ backgroundImage: `url("${bgUrl}")` }} />
+                        <div className="ds-cert-scrim" />
+                      </>
+                    )}
+                    <div className="ds-cert-content">
+                      <span className="ds-cert-year">{cert.year}</span>
+                      <h4 className="ds-cert-title">{cert.title}</h4>
+                      <p className="ds-cert-issuer">{cert.issuer}</p>
+                      <span className="ds-cert-cta">
+                        <span>{cert.verify_url ? 'View & Verify' : 'View Certificate'}</span>
+                        <IcArrow size={13} />
+                      </span>
+                    </div>
+                  </div>
+                )
+              })}
+            </div>
+
+            {certTotalPages > 1 && (
+              <div className="ds-resume-pagination" style={{ marginTop: 24 }}>
+                <div className="ds-page-indicator">
+                  <span>Page 0{certPage + 1}</span>
+                  <span className="ds-page-total"> / 0{certTotalPages}</span>
+                </div>
+                <div className="ds-pagination-pills">
+                  {Array.from({ length: certTotalPages }).map((_, i) => (
+                    <button
+                      key={i}
+                      type="button"
+                      className={`ds-page-btn ${certPage === i ? 'active' : ''}`}
+                      onClick={() => setCertPage(i)}
+                      aria-label={`Go to certifications page ${i + 1}`}
+                    >
+                      {i + 1}
+                    </button>
+                  ))}
+                </div>
+                <div className="ds-pagination-arrows">
+                  <button
+                    type="button"
+                    className="ds-page-arrow-btn"
+                    onClick={() => setCertPage(p => Math.max(0, p - 1))}
+                    disabled={certPage === 0}
+                    aria-label="Previous certifications"
+                  >
+                    <IcChevL />
+                  </button>
+                  <button
+                    type="button"
+                    className="ds-page-arrow-btn"
+                    onClick={() => setCertPage(p => Math.min(certTotalPages - 1, p + 1))}
+                    disabled={certPage === certTotalPages - 1}
+                    aria-label="Next certifications"
+                  >
+                    <IcChevR />
+                  </button>
+                </div>
+              </div>
+            )}
           </div>
 
           {/* Education & Academic Credentials */}
@@ -250,6 +347,115 @@ export default function Resume({ cvDownloadEnabled = true }) {
           </div>
         </div>
       </div>
+
+      {/* Certification Detail & Verification Popup Modal */}
+      {selectedCert && (
+        <div
+          className="modal-backdrop-large"
+          data-lenis-prevent="true"
+          onWheel={e => e.stopPropagation()}
+          onTouchMove={e => e.stopPropagation()}
+          onClick={e => e.target === e.currentTarget && setSelectedCert(null)}
+        >
+          <div
+            className="modal-large"
+            data-lenis-prevent="true"
+            onClick={e => e.stopPropagation()}
+          >
+            <div className="project-detail-header">
+              <div>
+                <div className="project-detail-title">{selectedCert.title}</div>
+                <div className="project-detail-meta">
+                  <span className="work-cat web">
+                    <IcAward />
+                    VERIFIED CERTIFICATION
+                  </span>
+                  {selectedCert.year && (
+                    <span className="project-client-badge">
+                      Issued: <strong>{selectedCert.year}</strong>
+                    </span>
+                  )}
+                  {selectedCert.issuer && (
+                    <span className="project-client-badge">
+                      By: <strong>{selectedCert.issuer}</strong>
+                    </span>
+                  )}
+                  {selectedCert.credential_id && (
+                    <span className="project-client-badge">
+                      ID: <strong>{selectedCert.credential_id}</strong>
+                    </span>
+                  )}
+                </div>
+              </div>
+              <button className="nav-icon-btn" onClick={() => setSelectedCert(null)} aria-label="Close certificate modal">
+                <IcX />
+              </button>
+            </div>
+
+            {selectedCert.image_path ? (
+              <div
+                className="project-detail-hero"
+                style={{
+                  background: 'rgba(0,0,0,0.35)',
+                  borderRadius: 14,
+                  padding: 12,
+                  display: 'flex',
+                  justifyContent: 'center',
+                  alignItems: 'center',
+                  maxHeight: 480,
+                }}
+              >
+                <img
+                  src={resolveUrl(`/${selectedCert.image_path.replace(/^\/+/, '')}`)}
+                  alt={selectedCert.title}
+                  style={{ maxHeight: 456, width: '100%', objectFit: 'contain', borderRadius: 10 }}
+                  loading="eager"
+                />
+              </div>
+            ) : (
+              <div
+                style={{
+                  padding: '36px 24px',
+                  borderRadius: 14,
+                  border: '1px dashed var(--border)',
+                  textAlign: 'center',
+                  color: 'var(--text-3)',
+                  marginBottom: 18,
+                  fontSize: 14,
+                }}
+              >
+                Certificate image not uploaded yet.
+              </div>
+            )}
+
+            {selectedCert.description && (
+              <div className="project-detail-content" style={{ marginTop: 18 }}>
+                <p style={{ margin: 0, lineHeight: 1.7, color: 'var(--text-2)', fontSize: 15 }}>
+                  {selectedCert.description}
+                </p>
+              </div>
+            )}
+
+            <div className="project-detail-footer" style={{ marginTop: 24, display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 12 }}>
+              <button type="button" className="btn btn-ghost btn-sm" onClick={() => setSelectedCert(null)}>
+                Close
+              </button>
+              {selectedCert.verify_url && (
+                <a
+                  href={selectedCert.verify_url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn btn-primary btn-sm"
+                  style={{ textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: 8 }}
+                >
+                  <span>Verify Credential</span>
+                  <IcArrow size={15} />
+                </a>
+              )}
+            </div>
+          </div>
+        </div>
+      )}
     </section>
   )
 }

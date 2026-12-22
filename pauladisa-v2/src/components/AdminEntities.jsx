@@ -563,20 +563,13 @@ export function CredentialsManager({ toast }) {
     e.preventDefault()
     setLoading(true)
     const fd = new FormData(e.target)
-    const data = {
-      year: fd.get('year'),
-      title: fd.get('title'),
-      issuer: fd.get('issuer'),
-      sort_order: parseInt(fd.get('sort_order')) || 0
-    }
     try {
       const isEdit = modalCert && modalCert.id
       const url = isEdit ? `/api/certifications/${modalCert.id}` : '/api/certifications'
       const res = await fetch(url, {
         method: isEdit ? 'PUT' : 'POST',
-        headers: { 'Content-Type': 'application/json' },
         credentials: 'same-origin',
-        body: JSON.stringify(data)
+        body: fd
       })
       if (res.ok) {
         toast.show(`Certification ${isEdit ? 'updated' : 'added'}!`, 'ok')
@@ -664,11 +657,25 @@ export function CredentialsManager({ toast }) {
             <div style={{ padding: 24, textAlign: 'center', color: 'var(--text-3)' }}>No certifications listed.</div>
           ) : (
             certs.map(c => (
-              <div key={c.id} className="board-item" style={{ padding: '12px 16px' }}>
+              <div key={c.id} className="board-item" style={{ padding: '12px 16px', gap: 12 }}>
+                {c.image_path ? (
+                  <img
+                    src={`/${c.image_path}`}
+                    alt={c.title}
+                    style={{ width: 52, height: 38, objectFit: 'cover', borderRadius: 6, border: '1px solid var(--border)', flexShrink: 0 }}
+                  />
+                ) : null}
                 <span className="chip cyan" style={{ fontWeight: 700, fontSize: 12 }}>{c.year}</span>
                 <div style={{ flex: 1, minWidth: 0 }}>
                   <div style={{ fontWeight: 700, fontSize: 14, color: 'var(--text)' }}>{c.title}</div>
-                  <div style={{ fontSize: 12, color: 'var(--text-3)' }}>Issued by: {c.issuer}</div>
+                  <div style={{ fontSize: 12, color: 'var(--text-3)', display: 'flex', gap: 10, flexWrap: 'wrap' }}>
+                    <span>Issued by: {c.issuer}</span>
+                    {c.verify_url && (
+                      <a href={c.verify_url} target="_blank" rel="noopener noreferrer" style={{ color: 'var(--cyan)', textDecoration: 'none', fontWeight: 600 }}>
+                        Verify Link ↗
+                      </a>
+                    )}
+                  </div>
                 </div>
                 <div className="board-item-actions">
                   <button className="act-btn" onClick={() => setModalCert(c)}>
@@ -726,7 +733,8 @@ export function CredentialsManager({ toast }) {
           title={modalCert.id ? 'Edit Certification' : 'Add New Certification'}
           onClose={() => setModalCert(null)}
         >
-          <form className="modal-form" onSubmit={handleSaveCert}>
+          <form className="modal-form" onSubmit={handleSaveCert} encType="multipart/form-data">
+            <input type="hidden" name="existing_image_path" value={modalCert.image_path || ''} />
             <div className="admin-form-grid">
               <div className="field">
                 <label>Year *</label>
@@ -743,9 +751,55 @@ export function CredentialsManager({ toast }) {
               <input name="title" defaultValue={modalCert.title || ''} required placeholder="e.g. Microsoft Azure Essentials" />
             </div>
 
+            <div className="admin-form-grid" style={{ marginTop: 12 }}>
+              <div className="field">
+                <label>Issuing Organization / Platform *</label>
+                <input name="issuer" defaultValue={modalCert.issuer || ''} required placeholder="e.g. Microsoft & LinkedIn" />
+              </div>
+              <div className="field">
+                <label>Credential ID (optional)</label>
+                <input name="credential_id" defaultValue={modalCert.credential_id || ''} placeholder="e.g. UC-12345678" />
+              </div>
+            </div>
+
             <div className="field" style={{ marginTop: 12 }}>
-              <label>Issuing Organization / Platform *</label>
-              <input name="issuer" defaultValue={modalCert.issuer || ''} required placeholder="e.g. Microsoft & LinkedIn" />
+              <label>Verification URL (optional)</label>
+              <input name="verify_url" type="url" defaultValue={modalCert.verify_url || ''} placeholder="https://www.credly.com/badges/..." />
+            </div>
+
+            <div className="field" style={{ marginTop: 12 }}>
+              <label>Certificate Image (optional — used as card background &amp; popup preview)</label>
+              <input name="image" type="file" accept="image/*" />
+              {modalCert.image_path && (
+                <div style={{ marginTop: 8 }}>
+                  <img
+                    src={`/${modalCert.image_path}`}
+                    alt={modalCert.title || 'Certificate'}
+                    style={{ height: 64, borderRadius: 8, objectFit: 'cover', border: '1px solid var(--border)' }}
+                  />
+                </div>
+              )}
+            </div>
+
+            <div className="field" style={{ marginTop: 12 }}>
+              <label>Summary / Notes (optional)</label>
+              <textarea
+                name="description"
+                rows={3}
+                defaultValue={modalCert.description || ''}
+                placeholder="Key skills, topics covered, or credential details..."
+                style={{
+                  padding: '10px 12px',
+                  borderRadius: 'var(--r-sm)',
+                  border: '1px solid var(--border)',
+                  background: 'rgba(255,255,255,.04)',
+                  color: 'var(--text)',
+                  fontSize: 13.5,
+                  fontFamily: 'var(--font)',
+                  width: '100%',
+                  resize: 'vertical',
+                }}
+              />
             </div>
 
             <div className="modal-footer" style={{ marginTop: 20 }}>
