@@ -290,7 +290,7 @@ export default function Resume({ cvDownloadEnabled = true }) {
             </div>
 
             {certTotalPages > 1 && (
-              <div className="ds-resume-pagination" style={{ marginTop: 24 }}>
+              <div className="ds-pagination-bar" style={{ marginTop: 28 }}>
                 <div className="ds-page-indicator">
                   <span>Page 0{certPage + 1}</span>
                   <span className="ds-page-total"> / 0{certTotalPages}</span>
