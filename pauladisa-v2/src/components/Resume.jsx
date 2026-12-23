@@ -363,7 +363,7 @@ export default function Resume({ cvDownloadEnabled = true }) {
             onClick={e => e.stopPropagation()}
           >
             <div className="project-detail-header">
-              <div>
+              <div style={{ minWidth: 0, flex: 1 }}>
                 <div className="project-detail-title">{selectedCert.title}</div>
                 <div className="project-detail-meta">
                   <span className="work-cat web">

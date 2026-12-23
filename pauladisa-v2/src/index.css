@@ -1453,11 +1453,21 @@ ul { list-style: none; }
   gap: 16px;
 }
 
+.project-detail-header > div:first-child {
+  min-width: 0;
+  flex: 1;
+}
+
+.project-detail-header .nav-icon-btn {
+  flex-shrink: 0;
+}
+
 .project-detail-title {
   font-family: var(--font-d);
   font-size: 28px;
   font-weight: 700;
   margin-bottom: 8px;
+  overflow-wrap: anywhere;
   background: var(--grad-1);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -1467,9 +1477,18 @@ ul { list-style: none; }
 .project-detail-meta {
   display: flex;
   align-items: center;
-  gap: 12px;
+  flex-wrap: wrap;
+  gap: 8px 12px;
   font-size: 13px;
   color: var(--text-2);
+  max-width: 100%;
+}
+
+.project-detail-meta .project-client-badge,
+.project-detail-meta .work-cat {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
 
 .project-client {
@@ -1678,12 +1697,19 @@ ul { list-style: none; }
 
   .modal-large {
     border-radius: 14px;
+    overflow-x: hidden;
   }
 
   .project-detail-header,
   .project-detail-content {
-    padding-left: 20px;
-    padding-right: 20px;
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .project-detail-header {
+    padding-top: 20px;
+    padding-bottom: 18px;
+    gap: 10px;
   }
 
   .project-detail-footer {
