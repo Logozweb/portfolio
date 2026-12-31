@@ -97,17 +97,17 @@ export default function Contact() {
             <form onSubmit={handleSubmit} className="ds-form">
               <div className="ds-form-grid">
                 <div className="ds-form-field">
-                  <label>Your Name *</label>
-                  <input name="name" autoComplete="name" required placeholder="John Doe" />
+                  <label htmlFor="contact-name">Your Name *</label>
+                  <input id="contact-name" name="name" autoComplete="name" required placeholder="John Doe" />
                 </div>
                 <div className="ds-form-field">
-                  <label>Your Email *</label>
-                  <input name="email" type="email" autoComplete="email" required placeholder="john@example.com" />
+                  <label htmlFor="contact-email">Your Email *</label>
+                  <input id="contact-email" name="email" type="email" autoComplete="email" required placeholder="john@example.com" />
                 </div>
               </div>
               <div className="ds-form-field" style={{ marginTop: 14 }}>
-                <label>Message / Project Scope *</label>
-                <textarea name="message" required rows="4" placeholder="Tell me about what you're building, timeline, and goals…" />
+                <label htmlFor="contact-message">Message / Project Scope *</label>
+                <textarea id="contact-message" name="message" required rows="4" placeholder="Tell me about what you're building, timeline, and goals…" />
               </div>
               <button type="submit" className="ds-form-submit-btn" disabled={loading}>
                 {loading ? 'Sending…' : (

@@ -1,8 +1,9 @@
 import { useEffect, useRef } from 'react'
+import { createPortal } from 'react-dom'
 
 /**
- * Accessible native <dialog> modal wrapper using showModal(), closedby="any"
- * with Safari pointer-bounds light-dismiss fallback, and CSS overscroll containment.
+ * Accessible native <dialog> modal wrapper rendered via Portal to document.body
+ * so it is never affected by parent content-visibility or transform contexts.
  */
 export default function NativeModal({ open, onClose, labelledBy, className = 'modal-large ds-native-dialog', children }) {
   const dialogRef = useRef(null)
@@ -11,9 +12,12 @@ export default function NativeModal({ open, onClose, labelledBy, className = 'mo
     const dialog = dialogRef.current
     if (!dialog) return
 
-    if (open && !dialog.open) {
-      dialog.showModal()
-    } else if (!open && dialog.open) {
+    if (open) {
+      if (!dialog.open) {
+        dialog.showModal()
+      }
+      dialog.scrollTop = 0
+    } else if (dialog.open) {
       dialog.close()
     }
   }, [open])
@@ -21,7 +25,7 @@ export default function NativeModal({ open, onClose, labelledBy, className = 'mo
   // Fallback light-dismiss for browsers without native closedby support (e.g. Safari)
   useEffect(() => {
     const dialog = dialogRef.current
-    if (!dialog || 'closedBy' in HTMLDialogElement.prototype) return
+    if (!dialog || !open || 'closedBy' in HTMLDialogElement.prototype) return
 
     const outside = (e) => {
       const r = dialog.getBoundingClientRect()
@@ -45,9 +49,9 @@ export default function NativeModal({ open, onClose, labelledBy, className = 'mo
     }
   }, [open])
 
-  if (!open) return null
+  if (!open || typeof document === 'undefined') return null
 
-  return (
+  return createPortal(
     <dialog
       ref={dialogRef}
       className={className}
@@ -62,6 +66,7 @@ export default function NativeModal({ open, onClose, labelledBy, className = 'mo
       }}
     >
       {children}
-    </dialog>
+    </dialog>,
+    document.body
   )
 }

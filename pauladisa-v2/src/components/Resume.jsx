@@ -232,7 +232,7 @@ export default function Resume({ cvDownloadEnabled = true }) {
         <div className="ds-credentials-section">
           <div className="ds-credentials-block">
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 12 }}>
-              <span className="ds-section-sub">VERIFIED CERTIFICATIONS</span>
+              <h3 className="ds-section-sub" style={{ margin: 0 }}>VERIFIED CERTIFICATIONS</h3>
               {certTotalPages > 1 && (
                 <span style={{ fontSize: 12, color: 'var(--text-3)' }}>
                   Showing {certPage * CERTS_PER_PAGE + 1}–{Math.min((certPage + 1) * CERTS_PER_PAGE, certifications.length)} of {certifications.length}
@@ -323,7 +323,7 @@ export default function Resume({ cvDownloadEnabled = true }) {
 
           {/* Education & Academic Credentials */}
           <div className="ds-credentials-block" style={{ marginTop: 48 }}>
-            <span className="ds-section-sub">EDUCATION</span>
+            <h3 className="ds-section-sub" style={{ margin: 0 }}>EDUCATION</h3>
             <div className="ds-edu-grid">
               {education.map((edu, idx) => (
                 <div key={edu.id || idx} className="ds-edu-card">

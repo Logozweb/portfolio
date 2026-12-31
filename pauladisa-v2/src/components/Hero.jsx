@@ -76,6 +76,9 @@ export default function Hero({
 
   return (
     <section className="ds-hero" id="home" onMouseMove={handleMouseMove}>
+      <h1 className="sr-only">
+        Paul Adisa — Full-Stack Web Developer, WordPress Architect &amp; Technical SEO Engineer
+      </h1>
       {/* Background Accent Gradients */}
       <div className="ds-hero-glow-orb" />
 

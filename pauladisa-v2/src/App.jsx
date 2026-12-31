@@ -237,11 +237,14 @@ export default function App() {
         <Preloader mode={siteSettings.preloaderMode} onComplete={() => setPreloaderActive(false)} />
       )}
 
+      {/* Skip link for keyboard & screen-reader accessibility */}
+      <a href="#main-content" className="skip-link">Skip to main content</a>
+
       {/* Fluid Magnetic Cursor */}
       <MagneticCursor />
 
       <Navbar active={activeSection} />
-      <div className="page">
+      <main id="main-content" className="page">
         <Hero
           availabilityStatus={siteSettings.availabilityStatus}
           availabilityNote={siteSettings.availabilityNote}
@@ -266,7 +269,7 @@ export default function App() {
           {siteSettings.visibleSections.testimonials !== false && <Testimonials />}
           {siteSettings.visibleSections.contact !== false && <Contact />}
         </Suspense>
-      </div>
+      </main>
 
       {/* Floating Interactive AI Portfolio Assistant */}
       {siteSettings.aiChatEnabled && (

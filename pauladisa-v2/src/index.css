@@ -1424,26 +1424,36 @@ ul { list-style: none; }
   color-scheme: light;
 }
 
-/* Native <dialog> modal styling & scroll containment */
-dialog.ds-native-dialog:modal {
-  max-width: min(1100px, calc(100vw - 24px));
-  max-height: calc(100dvh - 32px);
-  width: 100%;
-  margin: auto;
+/* Accessibility Utilities */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
   padding: 0;
-  color: var(--text);
-  overflow-y: auto;
-  overflow-x: hidden;
-  overscroll-behavior: contain;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
 }
 
-dialog.ds-native-dialog::backdrop {
-  background: rgba(5, 8, 16, 0.78);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  overflow: hidden;
-  overscroll-behavior: contain;
-  animation: fadeIn .25s var(--ease);
+.skip-link {
+  position: fixed;
+  top: -100px;
+  left: 16px;
+  z-index: 20000;
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: var(--cyan);
+  color: #060810;
+  font-weight: 700;
+  font-size: 13px;
+  text-decoration: none;
+  transition: top 0.2s ease;
+}
+
+.skip-link:focus {
+  top: 16px;
 }
 
 /* Defer off-screen rendering for below-the-fold sections (CWV / INP) */
@@ -1467,6 +1477,34 @@ dialog.ds-native-dialog::backdrop {
   animation: slideUp .35s var(--ease);
   position: relative;
   box-sizing: border-box;
+}
+
+/* Native <dialog> modal overrides (placed after .modal-large so margin/position win) */
+dialog.ds-native-dialog:modal,
+dialog.ds-native-dialog[open] {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  display: block;
+  opacity: 1;
+  max-width: min(1100px, calc(100vw - 24px));
+  max-height: calc(100dvh - 32px);
+  width: 100%;
+  padding: 0;
+  background: var(--bg2);
+  color: var(--text);
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  animation: fadeIn .2s var(--ease);
+}
+
+dialog.ds-native-dialog::backdrop {
+  background: rgba(5, 8, 16, 0.78);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  overflow: hidden;
+  overscroll-behavior: contain;
 }
 
 @keyframes fadeIn {
