@@ -248,6 +248,8 @@ export default function Works({
         {/* View Switcher: List vs Grid */}
         <div className="ds-view-switcher" role="tablist" aria-label="Layout view">
           <button
+            role="tab"
+            aria-selected={viewMode === 'list'}
             className={`ds-switch-btn ${viewMode === 'list' ? 'active' : ''}`}
             onClick={() => { userToggledViewRef.current = true; setViewMode('list') }}
             title="List View"
@@ -257,6 +259,8 @@ export default function Works({
             <span className="ds-switch-label">List</span>
           </button>
           <button
+            role="tab"
+            aria-selected={viewMode === 'grid'}
             className={`ds-switch-btn ${viewMode === 'grid' ? 'active' : ''}`}
             onClick={() => { userToggledViewRef.current = true; setViewMode('grid') }}
             title="Grid View"
@@ -332,7 +336,7 @@ export default function Works({
           {paginatedProjects.map(w => (
             <article key={w.id} className="ds-grid-card" onClick={() => setSelectedProject(w)}>
               <div className="ds-card-img-wrap">
-                <img src={resolveUrl(w.image_path)} alt={w.title} loading="lazy" />
+                <img src={resolveUrl(w.image_path)} alt={w.title} width="800" height="520" loading="lazy" decoding="async" />
                 <div className="ds-card-overlay">
                   <span>View Case Study</span>
                   <IcArrow size={16} />

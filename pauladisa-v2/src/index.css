@@ -12,8 +12,8 @@
   --border:    rgba(255,255,255,.08);
   --border-h:  rgba(255,255,255,.18);
   --text:      #f0f2f8;
-  --text-2:    #a8b4cc;
-  --text-3:    #5c6b88;
+  --text-2:    #b4c0d8;
+  --text-3:    #8f9eb8;
   --cyan:      #00e5ff;
   --violet:    #9b6dff;
   --pink:      #ff4d9d;
@@ -5051,10 +5051,10 @@ html.lenis, html.lenis body {
 .ds-cert-bg {
   position: absolute;
   inset: -2px;
+  width: calc(100% + 4px);
+  height: calc(100% + 4px);
+  object-fit: cover;
   border-radius: inherit;
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
   filter: blur(1px);
   transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
   z-index: 0;

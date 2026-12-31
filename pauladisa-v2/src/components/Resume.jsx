@@ -242,13 +242,14 @@ export default function Resume({ cvDownloadEnabled = true }) {
 
             <div className="ds-certs-grid">
               {currentCerts.map((cert, idx) => {
-                const bgUrl = cert.image_path ? resolveUrl(`/${cert.image_path.replace(/^\/+/, '')}`) : ''
+                const fullUrl = cert.image_path ? resolveUrl(`/${cert.image_path.replace(/^\/+/, '')}`) : ''
+                const webp400Url = fullUrl ? fullUrl.replace(/\.(png|jpe?g|webp)$/i, '-400.webp') : ''
                 return (
                   <div
                     key={cert.id || idx}
                     role="button"
                     tabIndex={0}
-                    className={`ds-cert-card ${bgUrl ? 'has-cert-bg' : ''}`}
+                    className={`ds-cert-card ${fullUrl ? 'has-cert-bg' : ''}`}
                     onClick={() => setSelectedCert(cert)}
                     onKeyDown={(e) => {
                       if (e.key === 'Enter' || e.key === ' ') {
@@ -258,9 +259,21 @@ export default function Resume({ cvDownloadEnabled = true }) {
                     }}
                     aria-label={`View ${cert.title} certificate`}
                   >
-                    {bgUrl && (
+                    {fullUrl && (
                       <>
-                        <div className="ds-cert-bg" style={{ backgroundImage: `url("${bgUrl}")` }} />
+                        <img
+                          src={webp400Url}
+                          onError={(e) => {
+                            if (e.currentTarget.src !== fullUrl) e.currentTarget.src = fullUrl
+                          }}
+                          alt=""
+                          aria-hidden="true"
+                          loading="lazy"
+                          decoding="async"
+                          width="400"
+                          height="280"
+                          className="ds-cert-bg"
+                        />
                         <div className="ds-cert-scrim" />
                       </>
                     )}

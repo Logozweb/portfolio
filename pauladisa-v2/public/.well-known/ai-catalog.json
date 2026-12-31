@@ -1,0 +1,38 @@
+{
+  "version": "1.0",
+  "name": "Paul Adisa Portfolio",
+  "description": "Full-Stack Web Developer, WordPress Specialist, and Technical SEO Engineer portfolio and case studies.",
+  "url": "https://pauladisa.com",
+  "contact": {
+    "email": "hello@pauladisa.com"
+  },
+  "resources": [
+    {
+      "name": "Portfolio Projects Catalog",
+      "type": "api",
+      "url": "https://pauladisa.com/api/works",
+      "method": "GET",
+      "description": "Returns all published portfolio projects across Websites, Web Apps, SEO, and Mobile Apps."
+    },
+    {
+      "name": "Services",
+      "type": "api",
+      "url": "https://pauladisa.com/api/services",
+      "method": "GET",
+      "description": "Returns engineering and consulting services offered by Paul Adisa."
+    },
+    {
+      "name": "Verified Certifications",
+      "type": "api",
+      "url": "https://pauladisa.com/api/certifications",
+      "method": "GET",
+      "description": "Returns verified professional certifications and credential links."
+    },
+    {
+      "name": "Resume PDF",
+      "type": "document",
+      "url": "https://pauladisa.com/api/resume/download",
+      "description": "Downloadable PDF resume."
+    }
+  ]
+}

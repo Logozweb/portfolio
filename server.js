@@ -536,6 +536,34 @@ Sitemap: https://www.pauladisa.com/sitemap.xml
 `);
 });
 
+app.get('/llms.txt', (_req, res) => {
+  const llmsPath = path.join(REACT_DIST, 'llms.txt');
+  if (fs.existsSync(llmsPath)) {
+    res.type('text/markdown; charset=utf-8');
+    return res.sendFile(llmsPath);
+  }
+  res.type('text/markdown; charset=utf-8');
+  res.send('# Paul Adisa — Full-Stack Web Developer & WordPress Specialist\n\n- Portfolio: https://pauladisa.com\n- Works API: https://pauladisa.com/api/works\n- Services API: https://pauladisa.com/api/services\n- Contact: hello@pauladisa.com\n');
+});
+
+app.get(['/.well-known/ai-catalog.json', '/.well-known/ard.json'], (_req, res) => {
+  const ardPath = path.join(REACT_DIST, '.well-known', 'ai-catalog.json');
+  if (fs.existsSync(ardPath)) {
+    res.type('application/json; charset=utf-8');
+    return res.sendFile(ardPath);
+  }
+  res.json({
+    version: '1.0',
+    name: 'Paul Adisa Portfolio',
+    url: 'https://pauladisa.com',
+    resources: [
+      { name: 'Portfolio Projects Catalog', type: 'api', url: 'https://pauladisa.com/api/works', method: 'GET' },
+      { name: 'Services', type: 'api', url: 'https://pauladisa.com/api/services', method: 'GET' },
+      { name: 'Verified Certifications', type: 'api', url: 'https://pauladisa.com/api/certifications', method: 'GET' }
+    ]
+  });
+});
+
 // Dynamic Sitemap Generation for Google & Bing Indexing
 app.get('/sitemap.xml', (req, res) => {
   try {

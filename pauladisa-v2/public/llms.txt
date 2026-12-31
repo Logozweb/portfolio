@@ -1,0 +1,16 @@
+# Paul Adisa — Full-Stack Web Developer & WordPress Specialist
+
+> Full-Stack Web Developer, WordPress Architect, and Technical SEO Engineer based in Lagos, Nigeria. 90+ projects delivered across Nigeria, the United Kingdom, and the United States with 95–100 Google PageSpeed scores.
+
+## Key Sections
+- [Selected Projects](https://pauladisa.com/#works): Websites, Web Apps, Technical SEO, and Mobile Apps.
+- [Services](https://pauladisa.com/#services): Full-Stack Web Development, Backend & REST APIs, CRM & Automation Pipelines, Custom WordPress Plugins, Technical SEO, and E-Commerce.
+- [Resume & Credentials](https://pauladisa.com/#resume): Work experience, verified certifications, and education.
+- [Download CV (PDF)](https://pauladisa.com/api/resume/download): Latest resume in PDF format.
+- [Contact](https://pauladisa.com/#contact): Direct contact form, email (`hello@pauladisa.com`), and Calendly booking.
+
+## API & Machine-Readable Endpoints
+- `GET /api/works`: Public JSON catalog of portfolio case studies.
+- `GET /api/services`: Public JSON list of services offered.
+- `GET /api/certifications`: Public JSON list of verified certifications.
+- `GET /sitemap.xml`: XML sitemap of all pages and project case studies.

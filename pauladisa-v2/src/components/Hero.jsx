@@ -93,15 +93,17 @@ export default function Hero({
         }}
       >
         <picture className="ds-hero-picture">
-          <source media="(max-width: 640px)" srcSet="/My Pic-mobile.png" />
+          <source media="(max-width: 640px)" type="image/avif" srcSet="/My Pic-mobile-640.avif" />
+          <source media="(max-width: 640px)" type="image/webp" srcSet="/My Pic-mobile-640.webp" />
+          <source type="image/avif" srcSet="/My Pic-640.avif 640w, /My Pic-960.avif 960w" sizes="(max-width: 640px) 88vw, 580px" />
+          <source type="image/webp" srcSet="/My Pic-640.webp 640w, /My Pic-960.webp 960w" sizes="(max-width: 640px) 88vw, 580px" />
           <img
-            src="/My Pic.png"
-            srcSet="/My Pic-mobile.png 960w, /My Pic.png 2400w"
-            sizes="(max-width: 640px) 88vw, 580px"
+            src="/My Pic-640.webp"
+            width="480"
+            height="693"
             onError={(e) => {
-              // Fallback to jpg if png is not yet placed
-              if (!e.target.src.endsWith('/My%20Pic.jpg') && !e.target.src.endsWith('/My Pic.jpg')) {
-                e.target.src = '/My Pic.jpg'
+              if (!e.target.src.endsWith('/My%20Pic.png') && !e.target.src.endsWith('/My Pic.png')) {
+                e.target.src = '/My Pic.png'
               }
             }}
             alt="Paul Adisa — Freelance Developer"
