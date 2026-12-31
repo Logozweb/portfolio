@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react'
 import Magnetic from './Magnetic'
 import { IcChevL, IcChevR, IcArrowDown, IcX, IcArrow, IcAward } from '../icons'
 import { resolveUrl } from '../utils/paths'
+import NativeModal from './NativeModal'
 
 const DEFAULT_EXPERIENCES = [
   {
@@ -116,18 +117,6 @@ export default function Resume({ cvDownloadEnabled = true }) {
 
   const certTotalPages = Math.max(1, Math.ceil(certifications.length / CERTS_PER_PAGE))
   const currentCerts = certifications.slice(certPage * CERTS_PER_PAGE, (certPage + 1) * CERTS_PER_PAGE)
-
-  useEffect(() => {
-    if (!selectedCert) return
-    const prevOverflow = document.body.style.overflow
-    document.body.style.overflow = 'hidden'
-    const onKey = (e) => { if (e.key === 'Escape') setSelectedCert(null) }
-    window.addEventListener('keydown', onKey)
-    return () => {
-      document.body.style.overflow = prevOverflow
-      window.removeEventListener('keydown', onKey)
-    }
-  }, [selectedCert])
 
   return (
     <section id="resume" className="ds-resume-section">
@@ -349,22 +338,16 @@ export default function Resume({ cvDownloadEnabled = true }) {
       </div>
 
       {/* Certification Detail & Verification Popup Modal */}
-      {selectedCert && (
-        <div
-          className="modal-backdrop-large"
-          data-lenis-prevent="true"
-          onWheel={e => e.stopPropagation()}
-          onTouchMove={e => e.stopPropagation()}
-          onClick={e => e.target === e.currentTarget && setSelectedCert(null)}
-        >
-          <div
-            className="modal-large"
-            data-lenis-prevent="true"
-            onClick={e => e.stopPropagation()}
-          >
+      <NativeModal
+        open={Boolean(selectedCert)}
+        onClose={() => setSelectedCert(null)}
+        labelledBy="cert-modal-title"
+      >
+        {selectedCert && (
+          <>
             <div className="project-detail-header">
               <div style={{ minWidth: 0, flex: 1 }}>
-                <div className="project-detail-title">{selectedCert.title}</div>
+                <h2 id="cert-modal-title" className="project-detail-title">{selectedCert.title}</h2>
                 <div className="project-detail-meta">
                   <span className="work-cat web">
                     <IcAward />
@@ -453,9 +436,9 @@ export default function Resume({ cvDownloadEnabled = true }) {
                 </a>
               )}
             </div>
-          </div>
-        </div>
-      )}
+          </>
+        )}
+      </NativeModal>
     </section>
   )
 }

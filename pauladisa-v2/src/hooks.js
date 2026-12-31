@@ -9,12 +9,21 @@ export function resolveSystemTheme(mode) {
   return 'dark'
 }
 
+export function syncColorSchemeMeta(scheme) {
+  if (typeof document === 'undefined') return
+  const meta = document.querySelector('meta[name="color-scheme"]')
+  if (meta) {
+    meta.setAttribute('content', scheme === 'light' || scheme === 'dark' ? scheme : 'light dark')
+  }
+}
+
 export function useTheme() {
   const [theme, setTheme] = useState(() => localStorage.getItem('pa-theme') || 'dark')
   useEffect(() => {
     const val = theme === 'light' ? 'light' : 'dark'
     document.documentElement.setAttribute('data-theme', val)
     document.body.setAttribute('data-theme', val)
+    syncColorSchemeMeta(val)
     localStorage.setItem('pa-theme', val)
   }, [theme])
   const toggle = useCallback(() => {

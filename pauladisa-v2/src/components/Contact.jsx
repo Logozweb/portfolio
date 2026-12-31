@@ -98,11 +98,11 @@ export default function Contact() {
               <div className="ds-form-grid">
                 <div className="ds-form-field">
                   <label>Your Name *</label>
-                  <input name="name" required placeholder="John Doe" />
+                  <input name="name" autoComplete="name" required placeholder="John Doe" />
                 </div>
                 <div className="ds-form-field">
                   <label>Your Email *</label>
-                  <input name="email" type="email" required placeholder="john@example.com" />
+                  <input name="email" type="email" autoComplete="email" required placeholder="john@example.com" />
                 </div>
               </div>
               <div className="ds-form-field" style={{ marginTop: 14 }}>

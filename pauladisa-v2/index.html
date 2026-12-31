@@ -41,11 +41,19 @@
   <link rel="manifest" href="/site.webmanifest"/>
   <meta name="msapplication-TileColor" content="#0b0c10"/>
   <meta name="theme-color" content="#0b0c10"/>
+  <meta name="color-scheme" content="light dark"/>
+  <script>
+    try {
+      var savedTheme = localStorage.getItem('pa-theme');
+      if (savedTheme === 'light' || savedTheme === 'dark') {
+        document.querySelector('meta[name="color-scheme"]').content = savedTheme;
+      }
+    } catch (e) {}
+  </script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" onload="this.rel='stylesheet'"/>
-  <noscript><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet"/></noscript>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap"/>
 
   <!-- Structured Data (JSON-LD) for Google Rich Snippets -->
   <script type="application/ld+json">

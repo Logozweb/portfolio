@@ -1,5 +1,5 @@
 import { useState, useEffect, lazy, Suspense } from 'react'
-import { useScrollSpy, useScrollReveal, resolveSystemTheme } from './hooks'
+import { useScrollSpy, useScrollReveal, resolveSystemTheme, syncColorSchemeMeta } from './hooks'
 import { useLenis } from './hooks/useLenis'
 import Navbar from './components/Navbar'
 import Hero from './components/Hero'
@@ -112,6 +112,7 @@ export default function App() {
           const resolved = resolveSystemTheme(data.defaultTheme)
           document.documentElement.setAttribute('data-theme', resolved)
           document.body.setAttribute('data-theme', resolved)
+          syncColorSchemeMeta(data.defaultTheme === 'system' ? 'light dark' : resolved)
           localStorage.setItem('pa-theme', resolved)
         }
       })

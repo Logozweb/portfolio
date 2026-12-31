@@ -5,16 +5,15 @@ import {
   IcLinkedIn, IcWhatsApp, IcTwitter
 } from '../icons'
 import { resolveUrl } from '../utils/paths'
+import { SafeHtml } from '../utils/sanitize'
+import NativeModal from './NativeModal'
 
 export default function ProjectDetails({ project, onClose }) {
   const [activeTab, setActiveTab] = useState('overview')
   const [copiedLink, setCopiedLink] = useState(false)
 
-  // Prevent body scroll and sync URL
+  // Sync URL with opened project
   useEffect(() => {
-    const prevOverflow = document.body.style.overflow
-    document.body.style.overflow = 'hidden'
-
     if (project?.id) {
       const targetUrl = `/project/${project.id}`
       if (window.location.pathname !== targetUrl) {
@@ -28,7 +27,6 @@ export default function ProjectDetails({ project, onClose }) {
     window.addEventListener('popstate', handlePopState)
 
     return () => {
-      document.body.style.overflow = prevOverflow
       window.removeEventListener('popstate', handlePopState)
     }
   }, [project, onClose])
@@ -79,22 +77,11 @@ export default function ProjectDetails({ project, onClose }) {
   }
 
   return (
-    <div
-      className="modal-backdrop-large"
-      data-lenis-prevent="true"
-      onWheel={e => e.stopPropagation()}
-      onTouchMove={e => e.stopPropagation()}
-      onClick={e => e.target === e.currentTarget && onClose()}
-    >
-      <div
-        className="modal-large"
-        data-lenis-prevent="true"
-        onClick={e => e.stopPropagation()}
-      >
+    <NativeModal open={Boolean(project)} onClose={onClose} labelledBy="project-modal-title">
         {/* Header */}
         <div className="project-detail-header">
           <div>
-            <div className="project-detail-title">{project.title}</div>
+            <h2 id="project-modal-title" className="project-detail-title">{project.title}</h2>
             <div className="project-detail-meta">
               <span className={`work-cat ${project.category}`}>
                 {project.category === 'web' && <IcGlobe />}
@@ -183,7 +170,7 @@ export default function ProjectDetails({ project, onClose }) {
               <div className="detail-section">
                 <h3>Project Overview</h3>
                 {project.description ? (
-                  <div className="detail-text" dangerouslySetInnerHTML={{ __html: project.description }} />
+                  <SafeHtml html={project.description} className="detail-text" />
                 ) : (
                   <p className="detail-empty">No description provided.</p>
                 )}
@@ -203,7 +190,7 @@ export default function ProjectDetails({ project, onClose }) {
               <div className="detail-section">
                 <h3><IcTarget /> Challenge Faced</h3>
                 {project.challenge ? (
-                  <div className="detail-text" dangerouslySetInnerHTML={{ __html: project.challenge }} />
+                  <SafeHtml html={project.challenge} className="detail-text" />
                 ) : (
                   <p className="detail-empty">No challenge details provided.</p>
                 )}
@@ -216,7 +203,7 @@ export default function ProjectDetails({ project, onClose }) {
               <div className="detail-section">
                 <h3><IcCheckCircle /> Solution Implemented</h3>
                 {project.solution ? (
-                  <div className="detail-text" dangerouslySetInnerHTML={{ __html: project.solution }} />
+                  <SafeHtml html={project.solution} className="detail-text" />
                 ) : (
                   <p className="detail-empty">No solution details provided.</p>
                 )}
@@ -229,7 +216,7 @@ export default function ProjectDetails({ project, onClose }) {
               <div className="detail-section">
                 <h3><IcTrendingUp /> Final Outcome</h3>
                 {project.outcome ? (
-                  <div className="detail-text" dangerouslySetInnerHTML={{ __html: project.outcome }} />
+                  <SafeHtml html={project.outcome} className="detail-text" />
                 ) : (
                   <p className="detail-empty">No outcome details provided.</p>
                 )}
@@ -266,8 +253,7 @@ export default function ProjectDetails({ project, onClose }) {
             Discuss Similar Project
           </a>
         </div>
-      </div>
-    </div>
+    </NativeModal>
   )
 }
 

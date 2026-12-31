@@ -103,8 +103,15 @@ export default function Works({
     }
   }, [works, activeProjectId])
 
-  // Mouse trail animation for Dennis Snellenberg floating preview
+  // Mouse trail animation for Dennis Snellenberg floating preview (paused when not hovering or tab hidden)
   useEffect(() => {
+    if (!isHoveringList) {
+      if (cursorRef.current) {
+        cursorRef.current.style.transform = `translate3d(${pos.current.x}px, ${pos.current.y}px, 0) translate(-50%, -50%) scale(0)`
+      }
+      return
+    }
+
     const handleMouseMove = (e) => {
       targetPos.current = { x: e.clientX, y: e.clientY }
     }
@@ -112,11 +119,13 @@ export default function Works({
 
     let animId
     const loop = () => {
-      pos.current.x += (targetPos.current.x - pos.current.x) * 0.18
-      pos.current.y += (targetPos.current.y - pos.current.y) * 0.18
+      if (document.visibilityState === 'visible') {
+        pos.current.x += (targetPos.current.x - pos.current.x) * 0.18
+        pos.current.y += (targetPos.current.y - pos.current.y) * 0.18
 
-      if (cursorRef.current) {
-        cursorRef.current.style.transform = `translate3d(${pos.current.x}px, ${pos.current.y}px, 0) translate(-50%, -50%) scale(${isHoveringList ? 1 : 0})`
+        if (cursorRef.current) {
+          cursorRef.current.style.transform = `translate3d(${pos.current.x}px, ${pos.current.y}px, 0) translate(-50%, -50%) scale(1)`
+        }
       }
       animId = requestAnimationFrame(loop)
     }
@@ -130,7 +139,7 @@ export default function Works({
 
   // Ordered works for category tabs (sorted by category sort_order)
   const orderedWorks = useMemo(() => {
-    return [...works].sort((a, b) => {
+    return works.toSorted((a, b) => {
       const diff = getSortValue(a) - getSortValue(b)
       if (diff !== 0) return diff
       return (a.title || '').localeCompare(b.title || '')

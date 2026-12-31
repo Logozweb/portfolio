@@ -95,6 +95,7 @@ export default function AIAssistant({ onOpenProject }) {
   const handleKeyDown = (e) => {
     if (e.key === 'Enter' && !e.shiftKey) {
       e.preventDefault()
+      if (e.nativeEvent?.isComposing || e.keyCode === 229) return
       handleSend()
     }
   }

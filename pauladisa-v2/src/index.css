@@ -3,6 +3,7 @@
    ══════════════════════════════════════════════ */
 
 :root {
+  color-scheme: light dark;
   --bg:        #060810;
   --bg2:       #0a0d18;
   --glass:     rgba(255,255,255,.04);
@@ -1413,6 +1414,46 @@ ul { list-style: none; }
   overscroll-behavior-y: contain;
   box-sizing: border-box;
   animation: fadeIn .25s var(--ease);
+}
+
+:root:has(> head > meta[name="color-scheme"][content="dark"]) {
+  color-scheme: dark;
+}
+
+:root:has(> head > meta[name="color-scheme"][content="light"]) {
+  color-scheme: light;
+}
+
+/* Native <dialog> modal styling & scroll containment */
+dialog.ds-native-dialog:modal {
+  max-width: min(1100px, calc(100vw - 24px));
+  max-height: calc(100dvh - 32px);
+  width: 100%;
+  margin: auto;
+  padding: 0;
+  color: var(--text);
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+}
+
+dialog.ds-native-dialog::backdrop {
+  background: rgba(5, 8, 16, 0.78);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+  animation: fadeIn .25s var(--ease);
+}
+
+/* Defer off-screen rendering for below-the-fold sections (CWV / INP) */
+.ds-resume-section,
+.ds-services-section,
+.ds-works-section,
+.ds-testimonials-section,
+.ds-contact-footer {
+  content-visibility: auto;
+  contain-intrinsic-size: auto none auto 600px;
 }
 
 .modal-large {

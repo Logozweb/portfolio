@@ -681,19 +681,19 @@ export default function SiteSettingsManager({ toast }) {
           <form className="settings-form" onSubmit={handleCredentialsSave}>
             <div className="field">
               <label>Current Password *</label>
-              <input name="current_password" type="password" required placeholder="Your current password" />
+              <input name="current_password" type="password" autoComplete="current-password" required placeholder="Your current password" />
             </div>
             <div className="field">
               <label>New Username *</label>
-              <input name="new_username" required placeholder="admin" minLength={3} />
+              <input name="new_username" autoComplete="username" required placeholder="admin" minLength={3} />
             </div>
             <div className="field">
               <label>New Email *</label>
-              <input name="new_email" type="email" required placeholder="hello@pauladisa.com" />
+              <input name="new_email" type="email" autoComplete="email" required placeholder="hello@pauladisa.com" />
             </div>
             <div className="field">
               <label>New Password * (8+ chars, letters + numbers)</label>
-              <input name="new_password" type="password" required placeholder="NewPassword123!" />
+              <input name="new_password" type="password" autoComplete="new-password" required placeholder="NewPassword123!" />
             </div>
             <button type="submit" className="btn btn-primary btn-sm" disabled={acctLoading} style={{ alignSelf: 'flex-start' }}>
               {acctLoading ? 'Saving…' : <><IcCheck style={{ width: 14, height: 14 }} /> Save Credentials</>}
