@@ -1,38 +1,46 @@
 {
-  "version": "1.0",
-  "name": "Paul Adisa Portfolio",
-  "description": "Full-Stack Web Developer, WordPress Specialist, and Technical SEO Engineer portfolio and case studies.",
-  "url": "https://pauladisa.com",
-  "contact": {
-    "email": "hello@pauladisa.com"
+  "specVersion": "1.0",
+  "host": {
+    "displayName": "Paul Adisa Portfolio",
+    "identifier": "pauladisa.com"
   },
-  "resources": [
+  "entries": [
     {
-      "name": "Portfolio Projects Catalog",
-      "type": "api",
+      "identifier": "urn:air:pauladisa.com:api:works",
+      "displayName": "Portfolio Projects Catalog",
+      "type": "application/json",
       "url": "https://pauladisa.com/api/works",
-      "method": "GET",
-      "description": "Returns all published portfolio projects across Websites, Web Apps, SEO, and Mobile Apps."
+      "representativeQueries": [
+        "List Paul Adisa's web development and SEO projects",
+        "Get case studies for websites, web apps, and mobile apps"
+      ]
     },
     {
-      "name": "Services",
-      "type": "api",
+      "identifier": "urn:air:pauladisa.com:api:services",
+      "displayName": "Engineering & Consulting Services",
+      "type": "application/json",
       "url": "https://pauladisa.com/api/services",
-      "method": "GET",
-      "description": "Returns engineering and consulting services offered by Paul Adisa."
+      "representativeQueries": [
+        "What services does Paul Adisa offer?"
+      ]
     },
     {
-      "name": "Verified Certifications",
-      "type": "api",
+      "identifier": "urn:air:pauladisa.com:api:certifications",
+      "displayName": "Verified Certifications",
+      "type": "application/json",
       "url": "https://pauladisa.com/api/certifications",
-      "method": "GET",
-      "description": "Returns verified professional certifications and credential links."
+      "representativeQueries": [
+        "List Paul Adisa's verified certifications and credentials"
+      ]
     },
     {
-      "name": "Resume PDF",
-      "type": "document",
+      "identifier": "urn:air:pauladisa.com:doc:resume",
+      "displayName": "Paul Adisa Resume (PDF)",
+      "type": "application/pdf",
       "url": "https://pauladisa.com/api/resume/download",
-      "description": "Downloadable PDF resume."
+      "representativeQueries": [
+        "Download Paul Adisa's CV or resume"
+      ]
     }
   ]
 }

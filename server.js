@@ -553,13 +553,30 @@ app.get(['/.well-known/ai-catalog.json', '/.well-known/ard.json'], (_req, res) =
     return res.sendFile(ardPath);
   }
   res.json({
-    version: '1.0',
-    name: 'Paul Adisa Portfolio',
-    url: 'https://pauladisa.com',
-    resources: [
-      { name: 'Portfolio Projects Catalog', type: 'api', url: 'https://pauladisa.com/api/works', method: 'GET' },
-      { name: 'Services', type: 'api', url: 'https://pauladisa.com/api/services', method: 'GET' },
-      { name: 'Verified Certifications', type: 'api', url: 'https://pauladisa.com/api/certifications', method: 'GET' }
+    specVersion: '1.0',
+    host: {
+      displayName: 'Paul Adisa Portfolio',
+      identifier: 'pauladisa.com'
+    },
+    entries: [
+      {
+        identifier: 'urn:air:pauladisa.com:api:works',
+        displayName: 'Portfolio Projects Catalog',
+        type: 'application/json',
+        url: 'https://pauladisa.com/api/works'
+      },
+      {
+        identifier: 'urn:air:pauladisa.com:api:services',
+        displayName: 'Engineering & Consulting Services',
+        type: 'application/json',
+        url: 'https://pauladisa.com/api/services'
+      },
+      {
+        identifier: 'urn:air:pauladisa.com:api:certifications',
+        displayName: 'Verified Certifications',
+        type: 'application/json',
+        url: 'https://pauladisa.com/api/certifications'
+      }
     ]
   });
 });
